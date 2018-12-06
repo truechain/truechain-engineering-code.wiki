@@ -1,3 +1,4 @@
+
 $ getrue help
 NAME:
    getrue - the go-truechain command line interface
@@ -53,17 +54,14 @@ DEVELOPER CHAIN OPTIONS:
   
 SINGLENODE OPTIONS:
   --singlenode          single node model start
-
 ELECTION OPTIONS: 
   --election            enable election
-
 BPFT OPTIONS: 
   --bftip               committee node ip        
   --bftport             committee node port 
   --bftport2            committee node standby port
   --bftkey              committee generate privatekey
   --bftkeyhex           committee generate privatekey as hex (for testing)
-
 TRANSACTION POOL OPTIONS:
   --txpool.nolocals            Disables price exemptions for locally submitted transactions
   --txpool.journal value       Disk journal for local transaction to survive node restarts (default: "transactions.rlp")
@@ -75,14 +73,12 @@ TRANSACTION POOL OPTIONS:
   --txpool.accountqueue value  Maximum number of non-executable transaction slots permitted per account (default: 64)
   --txpool.globalqueue value   Maximum number of non-executable transaction slots for all accounts (default: 1024)
   --txpool.lifetime value      Maximum amount of time non-executable transaction are queued (default: 3h0m0s)
-
 FRUIT POOL OPTIONS:
   --fruitpool.journal                    Disk journal for local fruit to survive node restarts
   --fruitpool.rejournal       Time interval to regenerate the local fruit journal
   --fruitpool.count           Maximum amount of fruits in fruitPending
   --fruitpool.journal                    Disk journal for local fruit to survive node restarts
   --fruitpool.rejournal       Time interval to regenerate the local fruit journal
-
 PERFORMANCE TUNING OPTIONS:
   --cache value            Megabytes of memory allocated to internal caching (default: 1024)
   --cache.database value   Percentage of cache memory allowance to use for database io (default: 75)
@@ -169,6 +165,8 @@ DEPRECATED OPTIONS:
   
 MISC OPTIONS:
   --help, -h  show help
+  
 
 COPYRIGHT:
    Copyright 2017-2018 The go-truechain Authors
+
