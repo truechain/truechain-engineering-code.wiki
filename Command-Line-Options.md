@@ -1,19 +1,19 @@
-$ getrue help
+$ geth help
 NAME:
-   getrue - the go-truechain command line interface
+   geth - the go-ethereum command line interface
 
-   Copyright 2017-2018 The go-truechain Authors
+   Copyright 2013-2018 The go-ethereum Authors
 
 USAGE:
-   getrue [options] command [command options] [arguments...]
+   geth [options] command [command options] [arguments...]
    
 VERSION:
-   1.0.11-stable
+   1.8.11-stable
    
 COMMANDS:
    account           Manage accounts
    attach            Start an interactive JavaScript environment (connect to node)
-   bug               opens a window to report a bug on the getrue repo
+   bug               opens a window to report a bug on the geth repo
    console           Start an interactive JavaScript environment
    copydb            Create a local chain from a target chaindata folder
    dump              Dump a specific block from storage
@@ -25,15 +25,17 @@ COMMANDS:
    init              Bootstrap and initialize a new genesis block
    js                Execute the specified JavaScript files
    license           Display license information
+   makecache         Generate ethash verification cache (for testing)
+   makedag           Generate ethash mining DAG (for testing)
    monitor           Monitor and visualize node metrics
    removedb          Remove blockchain and state databases
    version           Print version numbers
-   wallet            Manage Truechain presale wallets
+   wallet            Manage Ethereum presale wallets
    help, h           Shows a list of commands or help for one command
    
-TRUCHAIN OPTIONS:
+ETHEREUM OPTIONS:
   --config value                    TOML configuration file
-  --datadir "/home/ligi/.truechain"  Data directory for the databases and keystore
+  --datadir "/home/ligi/.ethereum"  Data directory for the databases and keystore
   --keystore                        Directory for the keystore (default = inside the datadir)
   --nousb                           Disables monitoring for and managing USB hardware wallets
   --networkid value                 Network identifier (integer, 1=Frontier, 2=Morden (disused), 3=Ropsten, 4=Rinkeby) (default: 1)
@@ -41,7 +43,7 @@ TRUCHAIN OPTIONS:
   --rinkeby                         Rinkeby network: pre-configured proof-of-authority test network
   --syncmode "fast"                 Blockchain sync mode ("fast", "full", or "light")
   --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
-  --etruestats value                  Reporting URL of a ethstats service (nodename:secret@host:port)
+  --ethstats value                  Reporting URL of a ethstats service (nodename:secret@host:port)
   --identity value                  Custom node name
   --lightserv value                 Maximum percentage of time allowed for serving LES requests (0-90) (default: 0)
   --lightpeers value                Maximum number of LES client peers (default: 100)
@@ -51,16 +53,14 @@ DEVELOPER CHAIN OPTIONS:
   --dev               Ephemeral proof-of-authority network with a pre-funded developer account, mining enabled
   --dev.period value  Block period to use in developer mode (0 = mine only if transaction pending) (default: 0)
   
-SINGLENODE OPTIONS:
-  --singlenode          single node model start
-ELECTION OPTIONS: 
-  --election            enable election
-BPFT OPTIONS: 
-  --bftip               committee node ip        
-  --bftport             committee node port 
-  --bftport2            committee node standby port
-  --bftkey              committee generate privatekey
-  --bftkeyhex           committee generate privatekey as hex (for testing)
+ETHASH OPTIONS:
+  --ethash.cachedir                     Directory to store the ethash verification caches (default = inside the datadir)
+  --ethash.cachesinmem value            Number of recent ethash caches to keep in memory (16MB each) (default: 2)
+  --ethash.cachesondisk value           Number of recent ethash caches to keep on disk (16MB each) (default: 3)
+  --ethash.dagdir "/home/ligi/.ethash"  Directory to store the ethash mining DAGs (default = inside home folder)
+  --ethash.dagsinmem value              Number of recent ethash mining DAGs to keep in memory (1+GB each) (default: 1)
+  --ethash.dagsondisk value             Number of recent ethash mining DAGs to keep on disk (1+GB each) (default: 2)
+  
 TRANSACTION POOL OPTIONS:
   --txpool.nolocals            Disables price exemptions for locally submitted transactions
   --txpool.journal value       Disk journal for local transaction to survive node restarts (default: "transactions.rlp")
@@ -72,12 +72,7 @@ TRANSACTION POOL OPTIONS:
   --txpool.accountqueue value  Maximum number of non-executable transaction slots permitted per account (default: 64)
   --txpool.globalqueue value   Maximum number of non-executable transaction slots for all accounts (default: 1024)
   --txpool.lifetime value      Maximum amount of time non-executable transaction are queued (default: 3h0m0s)
-FRUIT POOL OPTIONS:
-  --fruitpool.journal                    Disk journal for local fruit to survive node restarts
-  --fruitpool.rejournal       Time interval to regenerate the local fruit journal
-  --fruitpool.count           Maximum amount of fruits in fruitPending
-  --fruitpool.journal                    Disk journal for local fruit to survive node restarts
-  --fruitpool.rejournal       Time interval to regenerate the local fruit journal
+  
 PERFORMANCE TUNING OPTIONS:
   --cache value            Megabytes of memory allocated to internal caching (default: 1024)
   --cache.database value   Percentage of cache memory allowance to use for database io (default: 75)
@@ -122,8 +117,6 @@ NETWORKING OPTIONS:
   
 MINER OPTIONS:
   --mine                    Enable mining
-  --minefruit               only mine fruit
-  --mine                    Enable mining
   --minerthreads value      Number of CPU threads to use for mining (default: 8)
   --etherbase value         Public address for block mining rewards (default = first account created) (default: "0")
   --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 4712388)
@@ -164,7 +157,7 @@ DEPRECATED OPTIONS:
   
 MISC OPTIONS:
   --help, -h  show help
+  
 
 COPYRIGHT:
-   Copyright 2017-2018 The go-truechain Authors
-
+   Copyright 2013-2018 The go-ethereum Authors
