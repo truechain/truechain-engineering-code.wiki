@@ -1,4 +1,3 @@
-
 $ getrue help
 NAME:
    getrue - the go-truechain command line interface
@@ -165,7 +164,6 @@ DEPRECATED OPTIONS:
   
 MISC OPTIONS:
   --help, -h  show help
-  
 
 COPYRIGHT:
    Copyright 2017-2018 The go-truechain Authors
