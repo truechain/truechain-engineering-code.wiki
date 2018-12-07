@@ -1,5 +1,3 @@
-# TruechainAPI
-
 The APIs supported by Truechain are mainly based on function modules: admin, miner, personal, etc. These APIs are provided using JSON-RPC.
 
 ## Enabling the management APIs
