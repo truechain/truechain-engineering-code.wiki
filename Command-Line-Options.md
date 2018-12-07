@@ -1,9 +1,9 @@
 ```
 $ getrue help
 NAME:
-   getrue - the go-truechain command line interface
+   getrue - the truechain command line interface
 
-   Copyright 2017-2018 The go-truechain Authors
+   Copyright 2017-2018 The truechain Authors
 
 USAGE:
    getrue [options] command [command options] [arguments...]
@@ -42,7 +42,7 @@ TRUCHAIN OPTIONS:
   --rinkeby                         Rinkeby network: pre-configured proof-of-authority test network
   --syncmode "fast"                 Blockchain sync mode ("fast", "full", or "light")
   --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
-  --etruestats value                Reporting URL of a ethstats service (nodename:secret@host:port)
+  --etruestats value                Reporting URL of a etruestats service (nodename:secret@host:port)
   --identity value                  Custom node name
   --lightserv value                 Maximum percentage of time allowed for serving LES requests (0-90) (default: 0)
   --lightpeers value                Maximum number of LES client peers (default: 100)
@@ -58,13 +58,13 @@ SINGLENODE OPTIONS:
 ELECTION OPTIONS: 
   --election             enable election
 
-BPFT OPTIONS: 
+BFT OPTIONS: 
   --bftip                committee node ip        
   --bftport              committee node port 
   --bftport2             committee node standby port
   --bftkey               committee generate privatekey
   --bftkeyhex            committee generate privatekey as hex (for testing)
-  --oldtbft              
+  --oldtbft              run tbft use http
 
 TRANSACTION POOL OPTIONS:
   --txpool.nolocals            Disables price exemptions for locally submitted transactions
@@ -113,8 +113,6 @@ API AND CONSOLE OPTIONS:
   
 NETWORKING OPTIONS:
   --bootnodes value     Comma separated enode URLs for P2P discovery bootstrap (set v4+v5 instead for light servers)
-  --bootnodesv4 value   Comma separated enode URLs for P2P v4 discovery bootstrap (light server, full nodes)
-  --bootnodesv5 value   Comma separated enode URLs for P2P v5 discovery bootstrap (light server, light nodes)
   --port value          Network listening port (default: 30303)
   --maxpeers value      Maximum number of network peers (network disabled if set to 0) (default: 25)
   --maxpendpeers value  Maximum number of pending connection attempts (defaults used if set to 0) (default: 0)
@@ -157,19 +155,10 @@ LOGGING AND DEBUGGING OPTIONS:
   --blockprofilerate value  Turn on block profiling with the given rate (default: 0)
   --cpuprofile value        Write CPU profile to the given file
   --trace value             Write execution trace to the given file
-  
-WHISPER (EXPERIMENTAL) OPTIONS:
-  --shh                       Enable Whisper
-  --shh.maxmessagesize value  Max message size accepted (default: 1048576)
-  --shh.pow value             Minimum POW accepted (default: 0.2)
-  
-DEPRECATED OPTIONS:
-  --fast   Enable fast syncing through state downloads (replaced by --syncmode)
-  --light  Enable light client mode (replaced by --syncmode)
-  
+
 MISC OPTIONS:
   --help, -h  show help
 
 COPYRIGHT:
-   Copyright 2017-2018 The go-truechain Authors
+   Copyright 2017-2018 The truechain Authors
 ```
