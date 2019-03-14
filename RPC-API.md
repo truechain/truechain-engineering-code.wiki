@@ -21,6 +21,7 @@
 |           sign           |
 |     sendTransaction      |
 |    sendRawTransaction    |
+| sendTrueRawTransaction   |
 |           call           |
 |       estimateGas        |
 |         getBlock         |
@@ -295,6 +296,8 @@ gasPrice: QUANTITY - (optional, default: To-Be-Determined) Integer of the gasPri
 value: QUANTITY - (optional) Integer of the value sent with this transaction
 data: DATA - The compiled code of a contract OR the hash of the invoked method signature and encoded parameters. For details see Truechain Contract ABI
 nonce: QUANTITY - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
+fee: QUANTITY - (optional when transaction need fee )  Integer of the fee sent with this transaction.
+payment: DATA, 20 Bytes - (optional when someone else pay for transaction gas) The address the transaction is gas payment.
 
 | Client  | Method invocation                        |
 | ------- | ---------------------------------------- |
@@ -323,10 +326,20 @@ The sender is responsible for signing the transaction and using the correct nonc
 | Console | `etrue.sendRawTransaction(params)`       |
 | RPC     | `{"method": "etrue_sendRawTransaction", "params": [params]}` |
 
+### etrue_sendTrueRawTransaction
+
+SendTrueRawTransaction will add the signed(sender signed and payment signed) transaction to the transaction pool.
+The sender and payment all are responsible for signing the transaction and using the correct nonce.
+
+| Client  | Method invocation                        |
+| ------- | ---------------------------------------- |
+| Console | `etrue.sendTrueRawTransaction(params)`       |
+| RPC     | `{"method": "etrue_sendTrueRawTransaction", "params":[params]}`|
+
 #### Example
 
 ```
-> etrue.sendRawTransaction({see above})
+> etrue.sendTrueRawTransaction({see above})
 "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
 ```
 
