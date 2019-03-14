@@ -9,7 +9,7 @@ USAGE:
    getrue [options] command [command options] [arguments...]
    
 VERSION:
-   0.9.1 -unstable
+   0.10.1 -unstable
    
 COMMANDS:
    account           Manage accounts
@@ -37,20 +37,17 @@ TRUCHAIN OPTIONS:
   --datadir "/home/ligi/.truechain" Data directory for the databases and keystore
   --keystore                        Directory for the keystore (default = inside the datadir)
   --nousb                           Disables monitoring for and managing USB hardware wallets
-  --networkid value                 Network identifier (integer, 1=Frontier, 2=Morden (disused), 3=Ropsten, 4=Rinkeby) (default: 1)
+  --networkid value                 Network identifier (integer, 1=Frontier, 2=Morden (disused), 3=Ropsten) (default: 1)
   --testnet                         Ropsten network: pre-configured proof-of-work test network
-  --rinkeby                         Rinkeby network: pre-configured proof-of-authority test network
-  --syncmode "fast"                 Blockchain sync mode ("fast", "full", or "light")
+  --devnet                          dev network: pre-configured proof-of-work develop network
+  --syncmode "fast"                 Blockchain sync mode ("fast", "full", "light",or "snapshot")
   --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
+  --stategc						  Delete block body and receipt
   --etruestats value                Reporting URL of a etruestats service (nodename:secret@host:port)
   --identity value                  Custom node name
   --lightserv value                 Maximum percentage of time allowed for serving LES requests (0-90) (default: 0)
   --lightpeers value                Maximum number of LES client peers (default: 100)
   --lightkdf                        Reduce key-derivation RAM & CPU usage at some expense of KDF strength
-  
-DEVELOPER CHAIN OPTIONS:
-  --dev                  Ephemeral proof-of-authority network with a pre-funded developer account, mining enabled
-  --dev.period value     Block period to use in developer mode (0 = mine only if transaction pending) (default: 0)
   
 SINGLENODE OPTIONS:
   --singlenode           single node model start
@@ -62,9 +59,9 @@ BFT OPTIONS:
   --bftip                committee node ip        
   --bftport              committee node port 
   --bftport2             committee node standby port
-  --bftkey               committee generate privatekey
-  --bftkeyhex            committee generate privatekey as hex (for testing)
-  --oldtbft              run tbft use http
+  --bftkey               committee generate bft_privatekey
+  --bftkeyhex            committee generate bft_privatekey as hex (for testing)
+  --oldbft               run bft use http
 
 TRANSACTION POOL OPTIONS:
   --txpool.nolocals            Disables price exemptions for locally submitted transactions
@@ -138,7 +135,9 @@ GAS PRICE ORACLE OPTIONS:
   --gpopercentile value  Suggested gas price is the given percentile of a set of recent transaction gas prices (default: 60)
   
 VIRTUAL MACHINE OPTIONS:
-  --vmdebug  Record information useful for VM and contract debugging
+  --vmdebug   Record information useful for VM and contract debugging
+  --vm.ewasm  External ewasm configuration (default = built-in interpreter)
+  --vm.evm    External EVM configuration (default = built-in interpreter)
   
 LOGGING AND DEBUGGING OPTIONS:
   --metrics                 Enable metrics collection and reporting
