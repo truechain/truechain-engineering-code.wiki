@@ -55,7 +55,8 @@ will give all enabled modules including the version number:
 | startWS  |     getBlockRlp     | setElection |   ecRecover   |         |           |         
 | stopRPC  |       goTrace       |             |               |         |           |         
 |  stopWS  |      memStats       |             |               |         |           |       
-|          |      seedHash       |             |               |         |           |        
+|          |      seedHash       |             |               |         |           | 
+|          |       setSnailHead       |             |               |         |           |        
 |          |       setHead       |             |               |         |           |       
 |          | setBlockProfileRate |             |               |         |           |   
 |          |       stacks        |             |               |         |           | 
@@ -841,6 +842,16 @@ Fetches and retrieves the seed hash of the block by number
 | Go      | `debug.SeedHash(number uint64) (string, error)` |
 | Console | `debug.seedHash(number, [options])`      |
 | RPC     | `{"method": "debug_seedHash", "params": [number]}` |
+
+### debug_setSnailHead
+
+Sets the current head of the local snail chain by snailBlock number. **Note**, this is a destructive action and may severely damage your snail chain. Use with *extreme* caution.
+
+| Client  | Method invocation                        |
+| ------- | ---------------------------------------- |
+| Go      | `debug.SetSnailHead(number uint64)`      |
+| Console | `debug.setSnailHead(number)`             |
+| RPC     | `{"method": "debug_setSnailHead", "params": [number]}` |
 
 ### debug_setHead
 
