@@ -393,8 +393,8 @@ Returns information about a block by hash or number
 
 | Client  | Method invocation                        |
 | ------- | ---------------------------------------- |
-| Console | `etrue.getBlock(hash || number)`         |
-| RPC     | `{"method": "etrue_getBlock", "params": [hash || number]}` |
+| Console | `etrue.getBlock(hash/number)`         |
+| RPC     | `{"method": "etrue_getBlock", "params": [hash/number]}`|
 
 #### Example
 
@@ -810,4 +810,3 @@ SnailBlockNumber returns the block number of the snailchain head.
 > etrue.snailBlockNumber
 227
 ```
-
