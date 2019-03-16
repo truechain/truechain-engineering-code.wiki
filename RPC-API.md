@@ -1,48 +1,79 @@
+# JSON RPC API
+
+[JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
+
+[JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
+
+## JSON-RPC Endpoint
+
+Default JSON-RPC endpoints:http://localhost:8545
+
+You can start the HTTP JSON-RPC with the `--rpc` flag
+```bash
+etrue --rpc
+```
+
+## The default block parameter
+
+The following methods have an extra default block parameter:
+
+- [etrue_getBalance](#etrue_getbalance)
+- [etrue_getCode](#etrue_getcode)
+- [etrue_getTransactionCount](#etrue_gettransactioncount)
+- [etrue_getStorageAt](#etrue_getstorageat)
+- [etrue_call](#etrue_call)
+
+When requests are made that act on the state of ethereum, the last default block parameter determines the height of the block.
+
+The following options are possible for the defaultBlock parameter:
+
+- `HEX String` - an integer block number
+- `String "earliest"` for the earliest/genesis block
+- `String "latest"` - for the latest mined block
+- `String "pending"` - for the pending state/transactions
 
 ## API List
 
-
-
-|          etrue           |
-| :----------------------: |
-|     protocolVersion      |
-|         syncing          |
-|         coinbase         |
-|          mining          |
-|         hashrate         |
-|         gasPrice         |
-|         accounts         |
-|       blockNumber        |
-|        getBalance        |
-|       getStorageAt       |
-|   getTransactionCount    |
-| getBlockTransactionCount |
-|         getCode          |
-|           sign           |
-|     sendTransaction      |
-|    sendRawTransaction    |
-| sendTrueRawTransaction   |
-|           call           |
-|       estimateGas        |
-|         getBlock         |
-|      getTransaction      |
-|  getTransactionReceipt   |
-|         compile          |
-|         getWork          |
-|       defaultBlock       |
-|   pendingTransactions    |
-|     committeeNumber      |
-|       fruitNumber        |
-|     rewardSnailBlock     |
-|     snailBlockNumber     |
-|       getCommittee       |
-|    getCommitteeNumber    |
-|     getCurrentState      |
-|         getFruit         |
-|      getRewardBlock      |
-|         getSnall         |
-|     snailBlockNumber     |
-|                          |
+|   [etrue](#etrue)         |
+| :-------------------------------------------:|
+| [protocolVersion](#etrue_protocolVersion)|
+|  [syncing](#etrue_sycning)|
+|         [coinbase](#etrue_coinbase)         |
+|          [mining](#etrue_mining)          |
+|         [hashrate](#etrue_hashrate)         |
+|         [gasPrice](#etrue_gasPrice)         |
+|         [accounts](#etrue_accounts)         |
+|       [blockNumber](#etrue_blockNumber)        |
+|        [getBalance](#etrue_getBalance)        |
+|       [getStorageAt](#etrue_getStorageAt)       |
+|   [getTransactionCount](#etrue_getTransactionCount)  |
+| [getBlockTransactionCount](#etrue_getBlockTransactionCount) |
+|         [getCode](#etrue_getCode)          |
+|           [sign](#etrue_sign)           |
+|     [sendTransaction](#etrue_sendTransaction)      |
+|    [sendRawTransaction](#etrue_sendRawTransaction)    |
+| [sendTrueRawTransaction](#etrue_sendTrueRawTransaction)   |
+|           [call](#etrue_call)           |
+|       [estimateGas](#etrue_estimateGas)        |
+|         [getBlock](#etrue_getBlock)         |
+|      [getTransaction](#etrue_getTransaction)      |
+|  [getTransactionReceipt](#etrue_getTransactionReceipt)   |
+|         [compile](#etrue_compile)          |
+|         [getWork](#etrue_getWork)          |
+|       [defaultBlock](#etrue_defaultBlock)       |
+|   [pendingTransactions](#etrue_pendingTransactions)    |
+|     [committeeNumber](#etrue_committeeNumber)      |
+|       [fruitNumber](#etrue_fruitNumber)        |
+|     [rewardSnailBlock](#etrue_rewardSnailBlock)     |
+|     [snailBlockNumber](#etrue_snailBlockNumber)     |
+|       [getCommittee](#etrue_getCommittee)       |
+|    [getCommitteeNumber](#etrue_getCommitteeNumber)    |
+|     [getCurrentState](#etrue_getCurrentState)      |
+|         [getFruit](#etrue_getFruit)         |
+|      [getRewardBlock](#etrue_getRewardBlock)      |
+|         [getSnall](#etrue_getSnall)         |
+|     [snailBlockNumber](#etrue_snailBlockNumber)     |
+|                            |
 
 
 ## Etrue
