@@ -76,6 +76,10 @@ The following options are possible for the defaultBlock parameter:
 |                            |
 
 
+
+## Eth
+In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
+
 ## Etrue
 
 ### etrue_protocolVersion
@@ -842,5 +846,3 @@ SnailBlockNumber returns the block number of the snailchain head.
 227
 ```
 
-## Eth
-In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
