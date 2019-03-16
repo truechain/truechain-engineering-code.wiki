@@ -23,7 +23,10 @@ or import). Without it you are not able to unlock your account.
 
 Note that exporting your key in unencrypted format is NOT supported.
 
-Keys are stored under `<DATADIR>/keystore`. Make sure you backup your keys regularly! If a custom datadir and keystore option are given the keystore
+Keys are stored under `<DATADIR>/keystore`. Make sure you backup your keys regularly! See
+[DATADIR backup & restore](https://github.com/truechain/truechain-engineering-code/wiki/Backup-&-restore)
+for more information.
+If a custom datadir and keystore option are given the keystore
 option takes preference over the datadir option.
 
 The newest format of the keyfiles is: `UTC--<created_at UTC ISO8601>-<address hex>`. The
