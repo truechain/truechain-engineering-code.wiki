@@ -34,45 +34,45 @@ The following options are possible for the defaultBlock parameter:
 
 ## API List
 
-|   [etrue](#etrue)         |
-| :-------------------------------------------:|
-| [protocolVersion](#etrue_protocolVersion)|
-|  [syncing](#etrue_sycning)|
-|         [coinbase](#etrue_coinbase)         |
-|          [mining](#etrue_mining)          |
-|         [hashrate](#etrue_hashrate)         |
-|         [gasPrice](#etrue_gasPrice)         |
-|         [accounts](#etrue_accounts)         |
-|       [blockNumber](#etrue_blockNumber)        |
-|        [getBalance](#etrue_getBalance)        |
-|       [getStorageAt](#etrue_getStorageAt)       |
-|   [getTransactionCount](#etrue_getTransactionCount)  |
-| [getBlockTransactionCount](#etrue_getBlockTransactionCount) |
-|         [getCode](#etrue_getCode)          |
-|           [sign](#etrue_sign)           |
-|     [sendTransaction](#etrue_sendTransaction)      |
-|    [sendRawTransaction](#etrue_sendRawTransaction)    |
-| [sendTrueRawTransaction](#etrue_sendTrueRawTransaction)   |
-|           [call](#etrue_call)           |
-|       [estimateGas](#etrue_estimateGas)        |
-|         [getBlock](#etrue_getBlock)         |
-|      [getTransaction](#etrue_getTransaction)      |
-|  [getTransactionReceipt](#etrue_getTransactionReceipt)   |
-|         [compile](#etrue_compile)          |
-|         [getWork](#etrue_getWork)          |
-|       [defaultBlock](#etrue_defaultBlock)       |
-|   [pendingTransactions](#etrue_pendingTransactions)    |
-|     [committeeNumber](#etrue_committeeNumber)      |
-|       [fruitNumber](#etrue_fruitNumber)        |
-|     [rewardSnailBlock](#etrue_rewardSnailBlock)     |
-|     [snailBlockNumber](#etrue_snailBlockNumber)     |
-|       [getCommittee](#etrue_getCommittee)       |
-|    [getCommitteeNumber](#etrue_getCommitteeNumber)    |
-|     [getCurrentState](#etrue_getCurrentState)      |
-|         [getFruit](#etrue_getFruit)         |
-|      [getRewardBlock](#etrue_getRewardBlock)      |
-|         [getSnall](#etrue_getSnall)         |
-|     [snailBlockNumber](#etrue_snailBlockNumber)     |
+|   [etrue](#etrue)   |   [eth](#eth) |
+| :------------------: | :-----------------: |
+| [protocolVersion](#etrue_protocolVersion)|[protocolVersion](#eth)|
+|  [syncing](#etrue_sycning)|[syncing](#eth)|
+|         [coinbase](#etrue_coinbase)   | [coinbase](#eth) |
+|          [mining](#etrue_mining)    |[mining](#eth)          |
+|         [hashrate](#etrue_hashrate) |[hashrate](#eth)         |
+|         [gasPrice](#etrue_gasPrice)     |[gasPrice](#eth)         |
+|         [accounts](#etrue_accounts)     |[accounts](#eth)         |
+|       [blockNumber](#etrue_blockNumber) |[blockNumber](#eth) |
+|    [getBalance](#etrue_getBalance)   | [getBalance](#eth) |
+|     [getStorageAt](#etrue_getStorageAt)   |[getStorageAt](#eth) |    
+|    [getTransactionCount](#etrue_getTransactionCount)   |   [getTransactionCount](#etrue_getTransactionCount)| 
+| [getBlockTransactionCount](#etrue_getBlockTransactionCount) |[getBlockTransactionCount](#eth) |
+|         [getCode](#etrue_getCode)          | [getCode](#eth)          |
+|           [sign](#etrue_sign)           | [sign](#eth)           |
+|     [sendTransaction](#etrue_sendTransaction)      | [sendTransaction](#eth)      |
+|    [sendRawTransaction](#etrue_sendRawTransaction)    |[sendRawTransaction](#eth)    |
+| [sendTrueRawTransaction](#etrue_sendTrueRawTransaction)   | -|
+|           [call](#etrue_call)   | [call](#eth)           |
+|       [estimateGas](#etrue_estimateGas)        | [estimateGas](#eth)        |
+|         [getBlock](#etrue_getBlock)         | [getBlock](#eth)         |
+|      [getTransaction](#etrue_getTransaction)      | [getTransaction](#eth)      |
+|  [getTransactionReceipt](#etrue_getTransactionReceipt)   |[getTransactionReceipt](#eth)   |
+|         [compile](#etrue_compile)          | [compile](#eth)          |
+|         [getWork](#etrue_getWork)          | [getWork](#eth)          |
+|       [defaultBlock](#etrue_defaultBlock)       |[defaultBlock](#eth)       |
+|   [pendingTransactions](#etrue_pendingTransactions) |[pendingTransactions](#eth)| 
+|     [committeeNumber](#etrue_committeeNumber)      |-  |
+|       [fruitNumber](#etrue_fruitNumber)        |-      |
+|     [rewardSnailBlock](#etrue_rewardSnailBlock)     |-     |
+|     [snailBlockNumber](#etrue_snailBlockNumber)     |-    |
+|       [getCommittee](#etrue_getCommittee)       | -   |
+|    [getCommitteeNumber](#etrue_getCommitteeNumber)    | - |
+|     [getCurrentState](#etrue_getCurrentState)      |-      |
+|         [getFruit](#etrue_getFruit)         |-|
+|      [getRewardBlock](#etrue_getRewardBlock)      |- |
+|         [getSnall](#etrue_getSnall)         | -     |
+|   [snailBlockNumber](#etrue_snailBlockNumber)   |-|
 |                            |
 
 
@@ -841,3 +841,6 @@ SnailBlockNumber returns the block number of the snailchain head.
 > etrue.snailBlockNumber
 227
 ```
+
+## Eth
+In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
