@@ -17,7 +17,7 @@ To configure the location of the data directory, the `--datadir` parameter can b
 
 ## Upgrades
 
-Sometimes the internal database formats need updating (for example, when upgrade from before 0.9.20). This can be run with the following command (getrue should not be otherwise running):
+Sometimes the internal database formats need updating. This can be run with the following command (getrue should not be otherwise running):
 
 ```
 getrue upgradedb
