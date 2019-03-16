@@ -3,7 +3,7 @@ $ getrue help
 NAME:
    getrue - the truechain command line interface
 
-   Copyright 2017-2018 The truechain Authors
+   Copyright 2018-2019 The truechain Authors
 
 USAGE:
    getrue [options] command [command options] [arguments...]
@@ -37,12 +37,12 @@ TRUCHAIN OPTIONS:
   --datadir "/home/ligi/.truechain" Data directory for the databases and keystore
   --keystore                        Directory for the keystore (default = inside the datadir)
   --nousb                           Disables monitoring for and managing USB hardware wallets
-  --networkid value                 Network identifier (integer, 1=Frontier, 2=Morden (disused), 3=Ropsten) (default: 1)
+  --networkid value                 Network identifier (default: 1)
   --testnet                         Ropsten network: pre-configured proof-of-work test network
   --devnet                          dev network: pre-configured proof-of-work develop network
   --syncmode "fast"                 Blockchain sync mode ("fast", "full", "light",or "snapshot")
   --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
-  --stategc						  Delete block body and receipt
+  --stategc			    Delete block body and receipt
   --etruestats value                Reporting URL of a etruestats service (nodename:secret@host:port)
   --identity value                  Custom node name
   --lightserv value                 Maximum percentage of time allowed for serving LES requests (0-90) (default: 0)
@@ -56,9 +56,9 @@ ELECTION OPTIONS:
   --election             enable election
 
 BFT OPTIONS: 
-  --bftip                committee node ip        
-  --bftport              committee node port 
-  --bftport2             committee node standby port
+  --bftip                committee node ip
+  --bftport              committee node port (default: 30310)
+  --bftport2             committee node standby port (default: 30311)
   --bftkey               committee generate bft_privatekey
   --bftkeyhex            committee generate bft_privatekey as hex (for testing)
   --oldbft               run bft use http
@@ -69,16 +69,16 @@ TRANSACTION POOL OPTIONS:
   --txpool.rejournal value     Time interval to regenerate the local transaction journal (default: 1h0m0s)
   --txpool.pricelimit value    Minimum gas price limit to enforce for acceptance into the pool (default: 1)
   --txpool.pricebump value     Price bump percentage to replace an already existing transaction (default: 10)
-  --txpool.accountslots value  Minimum number of executable transaction slots guaranteed per account (default: 16)
-  --txpool.globalslots value   Maximum number of executable transaction slots for all accounts (default: 4096)
-  --txpool.accountqueue value  Maximum number of non-executable transaction slots permitted per account (default: 64)
-  --txpool.globalqueue value   Maximum number of non-executable transaction slots for all accounts (default: 1024)
+  --txpool.accountslots value  Minimum number of executable transaction slots guaranteed per account (default: 16 * 5)
+  --txpool.globalslots value   Maximum number of executable transaction slots for all accounts (default: 4096 * 5)
+  --txpool.accountqueue value  Maximum number of non-executable transaction slots permitted per account (default: 64 * 5)
+  --txpool.globalqueue value   Maximum number of non-executable transaction slots for all accounts (default: 1024 * 5)
   --txpool.lifetime value      Maximum amount of time non-executable transaction are queued (default: 3h0m0s)
 
 FRUIT POOL OPTIONS:
-  --fruitpool.journal          Disk journal for local fruit to survive node restarts
-  --fruitpool.rejournal        Time interval to regenerate the local fruit journal
-  --fruitpool.count            Maximum amount of fruits in fruitPending
+  --fruitpool.journal          Disk journal for local fruit to survive node restarts (default: "fruits.rlp")
+  --fruitpool.rejournal        Time interval to regenerate the local fruit journal (default: 1h0m0s)
+  --fruitpool.count            Maximum amount of fruits in fruitPending (default: 8192)
 
 PERFORMANCE TUNING OPTIONS:
   --cache value            Megabytes of memory allocated to internal caching (default: 1024)
@@ -123,11 +123,10 @@ NETWORKING OPTIONS:
 MINER OPTIONS:
   --mine                    Enable mining
   --minefruit               only mine fruit
-  --mine                    Enable mining
   --minerthreads value      Number of CPU threads to use for mining (default: 8)
   --etherbase value         Public address for block mining rewards (default = first account created) (default: "0")
-  --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 4712388)
-  --gasprice "18000000000"  Minimal gas price to accept for mining a transactions
+  --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 10000000)
+  --gasprice "1000000"      Minimal gas price to accept for transactions by other nodes 
   --extradata value         Block extra data set by the miner (default = client version)
   
 GAS PRICE ORACLE OPTIONS:
@@ -159,5 +158,5 @@ MISC OPTIONS:
   --help, -h  show help
 
 COPYRIGHT:
-   Copyright 2017-2018 The truechain Authors
+   Copyright 2018-2019 The truechain Authors
 ```
