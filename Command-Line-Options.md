@@ -124,7 +124,7 @@ MINER OPTIONS:
   --mine                    Enable mining
   --minefruit               only mine fruit
   --minerthreads value      Number of CPU threads to use for mining (default: 8)
-  --etherbase value         Public address for block mining rewards (default = first account created) (default: "0")
+  --coinbase value          Public address for block mining rewards (default = first account created) (default: "0")
   --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 10000000)
   --gasprice "1000000"      Minimal gas price to accept for transactions by other nodes 
   --extradata value         Block extra data set by the miner (default = client version)
@@ -143,7 +143,7 @@ LOGGING AND DEBUGGING OPTIONS:
   --fakepow                 Disables proof-of-work verification
   --nocompaction            Disables db compaction after import
   --verbosity value         Logging verbosity: 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail (default: 3)
-  --vmodule value           Per-module verbosity: comma-separated list of <pattern>=<level> (e.g. eth/*=5,p2p=4)
+  --vmodule value           Per-module verbosity: comma-separated list of <pattern>=<level> (e.g. etrue/*=5,p2p=4)
   --backtrace value         Request a stack trace at a specific logging statement (e.g. "block.go:271")
   --debug                   Prepends log messages with call-site location (file and line number)
   --pprof                   Enable the pprof HTTP server
