@@ -809,7 +809,7 @@ Retrieves the state that corresponds to the block number and returns a list of a
 #### Example
 
 ```
-> debug.dumpBlock(10)
+> debug.dumpBlock("0xa")
 {
     fff7ac99c8e4feb60c9750054bdc14ce1857f181: {
       balance: "49358640978154672",
