@@ -290,6 +290,13 @@ Sets the extra data string that is included when this miner mines a block.
 | Console | `miner.setExtra(string)`                 |
 | RPC     | `{"method": "miner_setExtra", "params": [string]}` |
 
+#### Example
+
+```
+> miner.setExtra("it's my block")
+true
+```
+
 ### miner_setGasPrice
 
 Sets the minimal accepted gas price when mining transactions. Any transactions that are below this limit are excluded from the mining process.
@@ -299,6 +306,13 @@ Sets the minimal accepted gas price when mining transactions. Any transactions t
 | Go      | `miner.setGasPrice(number *rpc.HexNumber) bool` |
 | Console | `miner.setGasPrice(number)`              |
 | RPC     | `{"method": "miner_setGasPrice", "params": [number]}` |
+
+#### Example
+
+```
+> miner.setGasPrice(10000000)
+true
+```
 
 ### miner_start
 
@@ -310,6 +324,13 @@ Start the CPU mining process with the given number of threads and generate a new
 | Console | `miner.start(number)`                    |
 | RPC     | `{"method": "miner_start", "params": [number]}` |
 
+#### Example
+
+```
+> miner.start(8)
+null
+```
+
 ### miner_stop
 
 Stop the CPU mining operation.
@@ -320,6 +341,13 @@ Stop the CPU mining operation.
 | Console | `miner.stop()`                           |
 | RPC     | `{"method": "miner_stop", "params": []}` |
 
+#### Example
+
+```
+> miner.stop()
+true
+```
+
 ### miner_setCoinbase
 
 Sets the coinbase, where mining rewards will go.
@@ -327,8 +355,15 @@ Sets the coinbase, where mining rewards will go.
 | Client  | Method invocation                        |
 | ------- | ---------------------------------------- |
 | Go      | `miner.Setcoinbase(common.Address) bool` |
-| Console | `miner.setcoinbase(address)`             |
+| Console | `miner.setCoinbase(address)`             |
 | RPC     | `{"method": "miner_setcoinbase", "params": [address]}` |
+
+#### Example
+
+```
+> miner.setCoinbase("0xbea78fea68dba84363d0f9b79219ddf5991ccb2a")
+true
+```
 
 ### miner_setElection
 
