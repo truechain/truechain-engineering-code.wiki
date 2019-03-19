@@ -1,17 +1,273 @@
+**Contents**
+- [JSON RPC API](#json-rpc-api)
+  - [JavaScript API](#javascript-api)
+  - [JSON-RPC Endpoint](#json-rpc-endpoint)
+    - [Go](#go)
+  - [JSON-RPC support](#json-rpc-support)
+  - [The default block parameter](#the-default-block-parameter)
+  - [Curl Examples Explained](#curl-examples-explained)
+  - [JSON-RPC methods](#json-rpc-methods)
+  - [JSON RPC API Reference](#json-rpc-api-reference)
+      - [web3_clientVersion](#web3_clientversion)
+        - [Parameters](#parameters)
+        - [Returns](#returns)
+        - [Example](#example)
+      - [web3_sha3](#web3_sha3)
+        - [Parameters](#parameters-1)
+        - [Returns](#returns-1)
+        - [Example](#example-1)
+      - [net_version](#net_version)
+        - [Parameters](#parameters-2)
+        - [Returns](#returns-2)
+        - [Example](#example-2)
+      - [net_listening](#net_listening)
+        - [Parameters](#parameters-3)
+        - [Returns](#returns-3)
+        - [Example](#example-3)
+      - [net_peerCount](#net_peercount)
+        - [Parameters](#parameters-4)
+        - [Returns](#returns-4)
+        - [Example](#example-4)
+      - [etrue_protocolVersion](#etrue_protocolversion)
+        - [Parameters](#parameters-5)
+        - [Returns](#returns-5)
+        - [Example](#example-5)
+      - [etrue_syncing](#etrue_syncing)
+        - [Parameters](#parameters-6)
+        - [Returns](#returns-6)
+        - [Example](#example-6)
+      - [etrue_coinbase](#etrue_coinbase)
+        - [Parameters](#parameters-7)
+        - [Returns](#returns-7)
+        - [Example](#example-7)
+      - [etrue_mining](#etrue_mining)
+        - [Parameters](#parameters-8)
+        - [Returns](#returns-8)
+        - [Example](#example-8)
+      - [etrue_hashrate](#etrue_hashrate)
+        - [Parameters](#parameters-9)
+        - [Returns](#returns-9)
+        - [Example](#example-9)
+      - [etrue_gasPrice](#etrue_gasprice)
+        - [Parameters](#parameters-10)
+        - [Returns](#returns-10)
+        - [Example](#example-10)
+      - [etrue_accounts](#etrue_accounts)
+        - [Parameters](#parameters-11)
+        - [Returns](#returns-11)
+        - [Example](#example-11)
+      - [etrue_blockNumber](#etrue_blocknumber)
+        - [Parameters](#parameters-12)
+        - [Returns](#returns-12)
+        - [Example](#example-12)
+      - [etrue_getBalance](#etrue_getbalance)
+        - [Parameters](#parameters-13)
+        - [Returns](#returns-13)
+        - [Example](#example-13)
+      - [etrue_getStorageAt](#etrue_getstorageat)
+        - [Parameters](#parameters-14)
+        - [Returns](#returns-14)
+        - [Example](#example-14)
+      - [etrue_getTransactionCount](#etrue_gettransactioncount)
+        - [Parameters](#parameters-15)
+        - [Returns](#returns-15)
+        - [Example](#example-15)
+      - [etrue_getBlockTransactionCountByHash](#etrue_getblocktransactioncountbyhash)
+        - [Parameters](#parameters-16)
+        - [Returns](#returns-16)
+        - [Example](#example-16)
+      - [etrue_getBlockTransactionCountByNumber](#etrue_getblocktransactioncountbynumber)
+        - [Parameters](#parameters-17)
+        - [Returns](#returns-17)
+        - [Example](#example-17)
+      - [etrue_getCode](#etrue_getcode)
+        - [Parameters](#parameters-20)
+        - [Returns](#returns-20)
+        - [Example](#example-20)
+      - [etrue_sign](#etrue_sign)
+        - [Parameters](#parameters-21)
+        - [Returns](#returns-21)
+        - [Example](#example-21)
+      - [etrue_sendTransaction](#etrue_sendtransaction)
+        - [Parameters](#parameters-22)
+        - [Returns](#returns-22)
+        - [Example](#example-22)
+      - [etrue_sendRawTransaction](#etrue_sendrawtransaction)
+        - [Parameters](#parameters-23)
+        - [Returns](#returns-23)
+        - [Example](#example-23)
+      - [etrue_call](#etrue_call)
+        - [Parameters](#parameters-24)
+        - [Returns](#returns-24)
+        - [Example](#example-24)
+      - [etrue_estimateGas](#etrue_estimategas)
+        - [Parameters](#parameters-25)
+        - [Returns](#returns-25)
+        - [Example](#example-25)
+      - [etrue_getBlockByHash](#etrue_getblockbyhash)
+        - [Parameters](#parameters-26)
+        - [Returns](#returns-26)
+        - [Example](#example-26)
+      - [etrue_getBlockByNumber](#etrue_getblockbynumber)
+        - [Parameters](#parameters-27)
+        - [Returns](#returns-27)
+        - [Example](#example-27)
+      - [etrue_getTransactionByHash](#etrue_gettransactionbyhash)
+        - [Parameters](#parameters-28)
+        - [Returns](#returns-28)
+        - [Example](#example-28)
+      - [etrue_getTransactionByBlockHashAndIndex](#etrue_gettransactionbyblockhashandindex)
+        - [Parameters](#parameters-29)
+        - [Returns](#returns-29)
+        - [Example](#example-29)
+      - [etrue_getTransactionByBlockNumberAndIndex](#etrue_gettransactionbyblocknumberandindex)
+        - [Parameters](#parameters-30)
+        - [Returns](#returns-30)
+        - [Example](#example-30)
+      - [etrue_getTransactionReceipt](#etrue_gettransactionreceipt)
+        - [Parameters](#parameters-31)
+        - [Returns](#returns-31)
+        - [Example](#example-31) 
+      - [etrue_newFilter](#etrue_newfilter)
+        - [A note on specifying topic filters:](#a-note-on-specifying-topic-filters)
+        - [Parameters](#parameters-38)
+        - [Returns](#returns-38)
+        - [Example](#example-38)
+      - [etrue_newBlockFilter](#etrue_newblockfilter)
+        - [Parameters](#parameters-39)
+        - [Returns](#returns-39)
+        - [Example](#example-39)
+      - [etrue_newPendingTransactionFilter](#etrue_newpendingtransactionfilter)
+        - [Parameters](#parameters-40)
+        - [Returns](#returns-40)
+        - [Example](#example-40)
+      - [etrue_uninstallFilter](#etrue_uninstallfilter)
+        - [Parameters](#parameters-41)
+        - [Returns](#returns-41)
+        - [Example](#example-41)
+      - [etrue_getFilterChanges](#etrue_getfilterchanges)
+        - [Parameters](#parameters-42)
+        - [Returns](#returns-42)
+        - [Example](#example-42)
+      - [etrue_getFilterLogs](#etrue_getfilterlogs)
+        - [Parameters](#parameters-43)
+        - [Returns](#returns-43)
+        - [Example](#example-43)
+      - [etrue_getLogs](#etrue_getlogs)
+        - [Parameters](#parameters-44)
+        - [Returns](#returns-44)
+        - [Example](#example-44)
+      - [etrue_getWork](#etrue_getwork)
+        - [Parameters](#parameters-45)
+        - [Returns](#returns-45)
+        - [Example](#example-45)
+      - [etrue_submitWork](#etrue_submitwork)
+        - [Parameters](#parameters-46)
+        - [Returns](#returns-46)
+        - [Example](#example-46)
+      - [etrue_submitHashrate](#etrue_submithashrate)
+        - [Parameters](#parameters-47)
+        - [Returns](#returns-47)
+        - [Example](#example-47)
+      - [db_putString](#db_putstring)
+        - [Parameters](#parameters-48)
+        - [Returns](#returns-48)
+        - [Example](#example-48)
+      - [db_getString](#db_getstring)
+        - [Parameters](#parameters-49)
+        - [Returns](#returns-49)
+        - [Example](#example-49)
+      - [db_putHex](#db_puthex)
+        - [Parameters](#parameters-50)
+        - [Returns](#returns-50)
+        - [Example](#example-50)
+      - [db_getHex](#db_gethex)
+        - [Parameters](#parameters-51)
+        - [Returns](#returns-51)
+        - [Example](#example-51)
+      - [shh_version](#shh_version)
+        - [Parameters](#parameters-52)
+        - [Returns](#returns-52)
+        - [Example](#example-52)
+      - [shh_post](#shh_post)
+        - [Parameters](#parameters-53)
+        - [Returns](#returns-53)
+        - [Example](#example-53)
+      - [shh_newIdentity](#shh_newidentity)
+        - [Parameters](#parameters-54)
+        - [Returns](#returns-54)
+        - [Example](#example-54)
+      - [shh_hasIdentity](#shh_hasidentity)
+        - [Parameters](#parameters-55)
+        - [Returns](#returns-55)
+        - [Example](#example-55)
+      - [shh_newGroup](#shh_newgroup)
+        - [Parameters](#parameters-56)
+        - [Returns](#returns-56)
+        - [Example](#example-56)
+      - [shh_addToGroup](#shh_addtogroup)
+        - [Parameters](#parameters-57)
+        - [Returns](#returns-57)
+        - [Example](#example-57)
+      - [shh_newFilter](#shh_newfilter)
+        - [Parameters](#parameters-58)
+        - [Returns](#returns-58)
+        - [Example](#example-58)
+      - [shh_uninstallFilter](#shh_uninstallfilter)
+        - [Parameters](#parameters-59)
+        - [Returns](#returns-59)
+        - [Example](#example-59)
+      - [shh_getFilterChanges](#shh_getfilterchanges)
+        - [Parameters](#parameters-60)
+        - [Returns](#returns-60)
+        - [Example](#example-60)
+      - [shh_getMessages](#shh_getmessages)
+        - [Parameters](#parameters-61)
+        - [Returns](#returns-61)
+        - [Example](#example-61)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # JSON RPC API
 
 [JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
 
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
+Getrue  has experimental pub/sub support. See [this](https://github.com/truechain/truechain-engineering-code/wiki/RPC-PUB-SUB) page for more information.
+
+
+## JavaScript API
+
+To talk to an truechain node from inside a JavaScript application use the [web3.js](https://github.com/truechain/web3.js) library, which gives a convenient interface for the RPC methods.
+
 ## JSON-RPC Endpoint
 
-Default JSON-RPC endpoints:http://localhost:8545
+Default JSON-RPC endpoints:
+http://localhost:8545 
+
+
+### Go
 
 You can start the HTTP JSON-RPC with the `--rpc` flag
 ```bash
-etrue --rpc
+getrue  --rpc
 ```
+
+change the default port (8545) and listing address (localhost) with:
+
+```bash
+getrue  --rpc --rpcaddr <ip> --rpcport <portnumber>
+```
+
+If accessing the RPC from a browser, CORS will need to be enabled with the appropriate domain set. Otherwise, JavaScript calls are limit by the same-origin policy and requests will fail:
+
+```bash
+getrue  --rpc --rpccorsdomain "http://localhost:3000"
+```
+
+## JSON-RPC support
+JSON-RPC 2.0/ Batch requests/  HTTP/  IPC/  WS
 
 ## The default block parameter
 
@@ -23,7 +279,7 @@ The following methods have an extra default block parameter:
 - [etrue_getStorageAt](#etrue_getstorageat)
 - [etrue_call](#etrue_call)
 
-When requests are made that act on the state of ethereum, the last default block parameter determines the height of the block.
+When requests are made that act on the state of truechain, the last default block parameter determines the height of the block.
 
 The following options are possible for the defaultBlock parameter:
 
@@ -32,22 +288,29 @@ The following options are possible for the defaultBlock parameter:
 - `String "latest"` - for the latest mined block
 - `String "pending"` - for the pending state/transactions
 
-## API List
+## Curl Examples Explained
 
-|   [etrue](#etrue)   |   [eth](#eth) |
-| :------------------: | :-----------------: |
-| [protocolVersion](#etrue_protocolVersion)|[protocolVersion](#eth)|
-|  [syncing](#etrue_sycning)|[syncing](#eth)|
-|         [coinbase](#etrue_coinbase)   | [coinbase](#eth) |
-|          [mining](#etrue_mining)    |[mining](#eth)          |
-|         [hashrate](#etrue_hashrate) |[hashrate](#eth)         |
-|         [gasPrice](#etrue_gasPrice)     |[gasPrice](#eth)         |
-|         [accounts](#etrue_accounts)     |[accounts](#eth)         |
-|       [blockNumber](#etrue_blockNumber) |[blockNumber](#eth) |
-|    [getBalance](#etrue_getBalance)   | [getBalance](#eth) |
-|     [getStorageAt](#etrue_getStorageAt)   |[getStorageAt](#eth) |    
-|    [getTransactionCount](#etrue_getTransactionCount)   |   [getTransactionCount](#etrue_getTransactionCount)| 
-| [getBlockTransactionCount](#etrue_getBlockTransactionCount) |[getBlockTransactionCount](#eth) |
+The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
+
+The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:8545
+
+## JSON-RPC methods
+
+|   [etrue](#etrue)   |   [eth](#eth) |[web3](#web3) |[net](#net) |[db](#db)|[shh](#shh)|
+| :------------------: | :-----------------: |:-----------------: |:-----------------: |:-----------------: |:-----------------: |
+| [protocolVersion](#etrue_protocolVersion)|[protocolVersion](#eth)|[clientVersion](#web3_clientVersion)|[version](#net_version)|[putString](#db_putstring)|[post](#shh_post)|
+|[syncing](#etrue_sycning)|[syncing](#eth)|[sha3](#web3_sha3)| [peerCount](#net_peercount)|[getString](#db_getstring)| [version](#shh_version)|
+|[coinbase](#etrue_coinbase)|[coinbase](#eth)||[listening](#net_listening)|[putHex](#db_puthex)|[newIdentity](#shh_newidentity)|
+|[mining](#etrue_mining)|[mining](#eth)|||[getHex](#db_gethex) |[hasIdentity](#shh_hasidentity)|
+|[hashrate](#etrue_hashrate)|[hashrate](#eth)||||[newGroup](#shh_newgroup)|
+|[gasPrice](#etrue_gasPrice)|[gasPrice](#eth)||||[addToGroup](#shh_addtogroup)|
+|[accounts](#etrue_accounts)|[accounts](#eth)||||[newFilter](#shh_newfilter)|
+|[blockNumber](#etrue_blockNumber) |[blockNumber](#eth) ||||[uninstallFilter](#shh_uninstallfilter)|
+|[getBalance](#etrue_getBalance)|[getBalance](#eth)||||[getFilterChanges](#shh_getfilterchanges)|
+|[getStorageAt](#etrue_getStorageAt)|[getStorageAt](#eth)||||[getMessages](#shh_getmessages)|
+| [getTransactionCount](#etrue_getTransactionCount)   |   [getTransactionCount](#eth)|
+| [getBlockTransactionCountByHash](#etrue_getBlockTransactionCountByHash) |[getBlockTransactionCountByHash](#eth) | 
+| [getBlockTransactionCountByNumber](#etrue_getBlockTransactionCountByNumber) |[getBlockTransactionCountByNumber](#eth) |
 |         [getCode](#etrue_getCode)          | [getCode](#eth)          |
 |           [sign](#etrue_sign)           | [sign](#eth)           |
 |     [sendTransaction](#etrue_sendTransaction)      | [sendTransaction](#eth)      |
@@ -55,13 +318,22 @@ The following options are possible for the defaultBlock parameter:
 | [sendTrueRawTransaction](#etrue_sendTrueRawTransaction)   | -|
 |           [call](#etrue_call)   | [call](#eth)           |
 |       [estimateGas](#etrue_estimateGas)        | [estimateGas](#eth)        |
-|         [getBlock](#etrue_getBlock)         | [getBlock](#eth)         |
-|      [getTransaction](#etrue_getTransaction)      | [getTransaction](#eth)      |
-|  [getTransactionReceipt](#etrue_getTransactionReceipt)   |[getTransactionReceipt](#eth)   |
-|         [compile](#etrue_compile)          | [compile](#eth)          |
-|         [getWork](#etrue_getWork)          | [getWork](#eth)          |
-|       [defaultBlock](#etrue_defaultBlock)       |[defaultBlock](#eth)       |
-|   [pendingTransactions](#etrue_pendingTransactions) |[pendingTransactions](#eth)| 
+| [getBlockByHash](#etrue_getblockbyhash)         | [getBlockByHash](#eth)|
+| [getBlockByNumber](#etrue_getblockbynumber)         | [getBlockByNumber](#eth)|
+|[getTransactionByHash](#etrue_gettransactionbyhash) | [getTransactionByHash](#eth)|
+|[getTransactionByBlockHashAndIndex](#etrue_gettransactionbyblockhashandindex) | [getTransactionByBlockHashAndIndex](#eth)|
+|[getTransactionByBlockNumberAndIndex](#etrue_gettransactionbyblocknumberandindex) | [getTransactionByBlockNumberAndIndex](#eth)|
+|  [getTransactionReceipt](#etrue_gettransactionreceipt)   |[getTransactionReceipt](#eth)   |
+|[newFilter](#etrue_newfilter)|[newFilter](#eth)|
+|[newBlockFilter](#etrue_newblockfilter)|[newBlockFilter](#eth)|
+|[newPendingTransactionFilter](#etrue_newpendingtransactionfilter)|[newPendingTransactionFilter](#eth)|
+|[uninstallFilter](#etrue_uninstallfilter)|[uninstallFilter](#eth)|
+|[getFilterChanges](#etrue_getfilterchanges)|[getFilterChanges](#eth)|
+|[getFilterLogs](#etrue_getfilterlogs)|[getFilterLogs](#eth)|
+|[getLogs](#etrue_getlogs)|[getLogs](#eth)|
+|[getWork](#etrue_getwork)|[getWork](#eth)|
+|[submitWork](#etrue_submitwork)|[submitWork](#eth)|
+|[submitHashrate](#etrue_submithashrate)|[submitHashrate](#eth)|
 |     [committeeNumber](#etrue_committeeNumber)      |-  |
 |       [fruitNumber](#etrue_fruitNumber)        |-      |
 |     [rewardSnailBlock](#etrue_rewardSnailBlock)     |-     |
@@ -77,772 +349,2063 @@ The following options are possible for the defaultBlock parameter:
 
 
 
-## Eth
-In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
+## JSON RPC API Reference
 
-## Etrue
+***
 
-### etrue_protocolVersion
+## web3
 
-Returns the current Truechain protocol version.
+#### web3_clientVersion
 
-| Client  | Method invocation                     |
-| ------- | ------------------------------------- |
-| Console | `etrue.protocolVersion`               |
-| RPC     | `{"method": "etrue_protocolVersion"}` |
+Returns the current client version.
 
-### etrue_sycning
+##### Parameters
+none
 
-Returns an object with data about the sync status or `false`
+##### Returns
 
-| Client  | Method invocation                      |
-| ------- | -------------------------------------- |
-| Go      | `etrue.syncing() (interface{}, error`) |
-| Console | `etrue.syncing`                        |
-| RPC     | `{"method": "etrue_syncing`"}`         |
+`String` - The current client version.
 
-#### Example
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],"id":67}'
 
-```
-> etrue.syncing
+// Result
 {
-  currentBlock: 961,
-  highestBlock: 7092,
-  knownStates: 0,
-  pulledStates: 0,
-  startingBlock: 0
+  "id":67,
+  "jsonrpc":"2.0",
+  "result": "Mist/v0.9.3/darwin/go1.4.1"
 }
 ```
 
-### etrue_coinbase
+***
+
+#### web3_sha3
+
+Returns Keccak-256 (*not* the standardized SHA3-256) of the given data.
+
+##### Parameters
+
+1. `DATA` - the data to convert into a SHA3 hash.
+
+##### Example Parameters
+```js
+params: [
+  "0x68656c6c6f20776f726c64"
+]
+```
+
+##### Returns
+
+`DATA` - The SHA3 result of the given string.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"web3_sha3","params":["0x68656c6c6f20776f726c64"],"id":64}'
+
+// Result
+{
+  "id":64,
+  "jsonrpc": "2.0",
+  "result": "0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
+}
+```
+
+***
+
+## net
+
+#### net_version
+
+Returns the current network id.
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - The current network id.
+- `"1"`: Truechain Mainnet
+- `"2"`: Morden Testnet  (deprecated)
+- `"3"`: Ropsten Testnet
+- `"4"`: Rinkeby Testnet
+- `"42"`: Kovan Testnet
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_version","params":[],"id":67}'
+
+// Result
+{
+  "id":67,
+  "jsonrpc": "2.0",
+  "result": "3"
+}
+```
+
+***
+
+#### net_listening
+
+Returns `true` if client is actively listening for network connections.
+
+##### Parameters
+none
+
+##### Returns
+
+`Boolean` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":67}'
+
+// Result
+{
+  "id":67,
+  "jsonrpc":"2.0",
+  "result":true
+}
+```
+
+***
+
+#### net_peerCount
+
+Returns number of peers currently connected to the client.
+
+##### Parameters
+none
+
+##### Returns
+
+`QUANTITY` - integer of the number of connected peers.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":74}'
+
+// Result
+{
+  "id":74,
+  "jsonrpc": "2.0",
+  "result": "0x2" // 2
+}
+```
+
+***
+## Etrue
+
+#### etrue_protocolVersion
+
+Returns the current truechain protocol version.
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - The current truechain protocol version.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_protocolVersion","params":[],"id":67}'
+
+// Result
+{
+  "id":67,
+  "jsonrpc": "2.0",
+  "result": "0x54"
+}
+```
+
+***
+
+#### etrue_syncing
+
+Returns an object with data about the sync status or `false`.
+
+
+##### Parameters
+none
+
+##### Returns
+
+`Object|Boolean`, An object with sync status data or `FALSE`, when not syncing:
+  - `startingBlock`: `QUANTITY` - The block at which the import started (will only be reset, after the sync reached his head)
+  - `currentBlock`: `QUANTITY` - The current block, same as etrue_blockNumber
+  - `highestBlock`: `QUANTITY` - The estimated highest block
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_syncing","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": {
+    startingBlock: '0x384',
+    currentBlock: '0x386',
+    highestBlock: '0x454'
+  }
+}
+// Or when not syncing
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": false
+}
+```
+
+***
+
+#### etrue_coinbase
 
 Returns the client coinbase address.
 
-| Client  | Method invocation              |
-| ------- | ------------------------------ |
-| Console | `etrue.coinbase`               |
-| RPC     | `{"method": "etrue_coinbase"}` |
 
-#### Example
+##### Parameters
+none
 
+##### Returns
+
+`DATA`, 20 bytes - the current coinbase address.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_coinbase","params":[],"id":64}'
+
+// Result
+{
+  "id":64,
+  "jsonrpc": "2.0",
+  "result": "0xc94770007dda54cF92009BFF0dE90c06F603a09f"
+}
 ```
-> etrue.coinbase
-"0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6"
-```
 
-### etrue_mining
+***
+
+#### etrue_mining
 
 Returns `true` if client is actively mining new blocks.
 
-| Client  | Method invocation            |
-| ------- | ---------------------------- |
-| Console | `etrue.mining`               |
-| RPC     | `{"method": "etrue_mining"}` |
+##### Parameters
+none
 
-### etrue_hashrate
+##### Returns
+
+`Boolean` - returns `true` of the client is mining, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_mining","params":[],"id":71}'
+
+// Result
+{
+  "id":71,
+  "jsonrpc": "2.0",
+  "result": true
+}
+
+```
+
+***
+
+#### etrue_hashrate
 
 Returns the number of hashes per second that the node is mining with.
 
-| Client  | Method invocation              |
-| ------- | ------------------------------ |
-| Console | `etrue.hashrate`               |
-| RPC     | `{"method": "etrue_hashrate"}` |
+##### Parameters
+none
 
-### etrue_gasPrice
+##### Returns
+
+`QUANTITY` - number of hashes per second.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_hashrate","params":[],"id":71}'
+
+// Result
+{
+  "id":71,
+  "jsonrpc": "2.0",
+  "result": "0x38a"
+}
+
+```
+
+***
+
+#### etrue_gasPrice
 
 Returns the current price per gas in wei.
 
-| Client  | Method invocation              |
-| ------- | ------------------------------ |
-| Console | `etrue.gasPrice`               |
-| RPC     | `{"method": "etrue_gasPrice"}` |
+##### Parameters
+none
 
-#### Example
+##### Returns
 
+`QUANTITY` - integer of the current gas price in wei.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_gasPrice","params":[],"id":73}'
+
+// Result
+{
+  "id":73,
+  "jsonrpc": "2.0",
+  "result": "0x09184e72a000" // 10000000000000
+}
 ```
-> etrue.gasPrice
-18000000000
 
-```
+***
 
-### etrue_accounts
+#### etrue_accounts
 
 Returns a list of addresses owned by client.
 
-| Client  | Method invocation              |
-| ------- | ------------------------------ |
-| Console | `etrue.accounts`               |
-| RPC     | `{"method": "etrue_accounts"}` |
 
-#### Example
+##### Parameters
+none
 
+##### Returns
+
+`Array of DATA`, 20 Bytes - addresses owned by the client.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_accounts","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": ["0xc94770007dda54cF92009BFF0dE90c06F603a09f"]
+}
 ```
-> etrue.accounts
-["0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6", "0xaf1dd3a5135bcdd38079927a80c75ad05cfd140b", "0x4a98debf425a2fd4f56ef6674c72c3606b615e75"]
 
-```
+***
 
-### etrue_blockNumber
+#### etrue_blockNumber
 
 Returns the number of most recent block.
 
-| Client  | Method invocation                 |
-| ------- | --------------------------------- |
-| Console | `etrue.blockNumber`               |
-| RPC     | `{"method": "etrue_blockNumber"}` |
+##### Parameters
+none
 
-#### Example
+##### Returns
 
-```
-> etrue.blockNumber
-82917
+`QUANTITY` - integer of the current block number the client is on.
 
-```
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_blockNumber","params":[],"id":1}'
 
-### etrue_getBalance
-
-Returns the balance of the account of given address.integer of the current balance in wei.
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getBalance(address)`              |
-| RPC     | `{"method": "etrue_startCPUProfile", "params": [string, latest]}` |
-
-#### Example
-
-```
-> etrue.getBalance("0xbE7e39Fa0645F6eaf501Ad02318A7fDa5c4DF6C6")
-10000000000000000000
-
+// Result
+{
+  "id":83,
+  "jsonrpc": "2.0",
+  "result": "0xc94" // 1207
+}
 ```
 
-### etrue_getStorageAt
+***
 
-GetStorageAt returns the storage from the state at the given address, key and
-block number. The rpc.LatestBlockNumber and rpc.PendingBlockNumber meta block
-numbers are also allowed.
+#### etrue_getBalance
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Go      | `etrue.getStorageAt(address,key,blockNr) (hexutil.Bytes, error) |
-| Console | `etrue.getStorageAt(address, key)`       |
-| RPC     | `{"method": "etrue_getStorageAt", "params": [address, key, latest]}` |
+Returns the balance of the account of given address.
 
-#### Example
+##### Parameters
 
-```
-> etrue.getStorageAt("0x295a70b2de5e3953354a6a8344e616ed314d7251","0x0","latest")
-"0x0000000000000000000000000000000000000000000000000000000000000000"
+1. `DATA`, 20 Bytes - address to check for balance.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
 
-```
-
-### etrue_getTransactionCount
-
-GetTransactionCount returns the number of transactions the given address has sent for the given block number
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getTransactionCount(address)`     |
-| RPC     | `{"method": "etrue_getTransactionCount", "params": [address, latest]}` |
-
-#### Example
-
-```
-> etrue.getTransactionCount("0x295a70b2de5e3953354a6a8344e616ed314d7251")
-12
-
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest'
+]
 ```
 
-### etrue_getBlockTransactionCount
+##### Returns
 
+`QUANTITY` - integer of the current balance in wei.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBalance","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f", "latest"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x0234c8a3397aab58" // 158972490234375000
+}
+```
+
+***
+
+#### etrue_getStorageAt
+
+Returns the value from a storage position at a given address. 
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address of the storage.
+2. `QUANTITY` - integer of the position in the storage.
+3. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Returns
+
+`DATA` - the value at this storage position.
+
+##### Example
+Calculating the correct position depends on the storage to retrieve. Consider the following contract deployed at `0x295a70b2de5e3953354a6a8344e616ed314d7251` by address `0x391694e7e0b0cce554cb130d723a9d27458f9298`.
+
+```
+contract Storage {
+    uint pos0;
+    mapping(address => uint) pos1;
+    
+    function Storage() {
+        pos0 = 1234;
+        pos1[msg.sender] = 5678;
+    }
+}
+```
+
+Retrieving the value of pos0 is straight forward:
+
+```js
+curl -X POST --data '{"jsonrpc":"2.0", "method": "etrue_getStorageAt", "params": ["0x295a70b2de5e3953354a6a8344e616ed314d7251", "0x0", "latest"], "id": 1}' localhost:8545
+
+{"jsonrpc":"2.0","id":1,"result":"0x00000000000000000000000000000000000000000000000000000000000004d2"}
+```
+
+Retrieving an element of the map is harder. The position of an element in the map is calculated with:
+```js
+keccack(LeftPad32(key, 0), LeftPad32(map position, 0))
+```
+
+This means to retrieve the storage on pos1["0x391694e7e0b0cce554cb130d723a9d27458f9298"] we need to calculate the position with:
+```js
+keccak(decodeHex("000000000000000000000000391694e7e0b0cce554cb130d723a9d27458f9298" + "0000000000000000000000000000000000000000000000000000000000000001"))
+```
+The getrue  console which comes with the web3 library can be used to make the calculation:
+```js
+> var key = "000000000000000000000000391694e7e0b0cce554cb130d723a9d27458f9298" + "0000000000000000000000000000000000000000000000000000000000000001"
+undefined
+> web3.sha3(key, {"encoding": "hex"})
+"0x6661e9d6d8b923d5bbaab1b96e1dd51ff6ea2a93520fdc9eb75d059238b8c5e9"
+```
+Now to fetch the storage:
+```js
+curl -X POST --data '{"jsonrpc":"2.0", "method": "etrue_getStorageAt", "params": ["0x295a70b2de5e3953354a6a8344e616ed314d7251", "0x6661e9d6d8b923d5bbaab1b96e1dd51ff6ea2a93520fdc9eb75d059238b8c5e9", "latest"], "id": 1}' localhost:8545
+
+{"jsonrpc":"2.0","id":1,"result":"0x000000000000000000000000000000000000000000000000000000000000162e"}
+
+```
+
+***
+
+#### etrue_getTransactionCount
+
+Returns the number of transactions *sent* from an address.
+
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest' // state at the latest block
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the number of transactions send from this address.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionCount","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f","latest"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x1" // 1
+}
+```
+
+***
+
+#### etrue_getBlockTransactionCountByHash
+
+Returns the number of transactions in a block from a block matching the given block hash.
+
+
+##### Parameters
+
+1. `DATA`, 32 Bytes - hash of a block.
+
+##### Example Parameters
+```js
+params: [
+   '0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238'
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the number of transactions in this block.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockTransactionCountByHash","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xc" // 11
+}
+```
+
+***
+
+#### etrue_getBlockTransactionCountByNumber
+> > 
 Returns the number of transactions in a block matching the given block number.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getBlockTransactionCountByNumber(number)` |
-| RPC     | `{"method": "etrue_getBlockTransactionCountByNumber", "params": [string]}` |
 
-#### Example
+##### Parameters
 
-```
-> etrue.getBlockTransactionCount(12)
-10
-> etrue.getBlockTransactionCount("0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238")
-10
+1. `QUANTITY|TAG` - integer of a block number, or the string `"earliest"`, `"latest"` or `"pending"`, as in the [default block parameter](#the-default-block-parameter).
 
+##### Example Parameters
+```js
+params: [
+   '0xe8', // 232
+]
 ```
 
-### etrue_getCode
+##### Returns
+
+`QUANTITY` - integer of the number of transactions in this block.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockTransactionCountByNumber","params":["0xe8"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa" // 10
+}
+```
+
+***
+
+#### etrue_getCode
 
 Returns code at a given address.
-Divided into ordinary account and contract account address
-Ordinary account return "0x"
-Where the contract account returns the binary code
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getCode(address)`                 |
-| RPC     | `{"method": "etrue_getCode", "params": [address, latest]}` |
 
-#### Example
+##### Parameters
 
-```
-> etrue.getCode("0xB824adf0Bad5E49bB214922F4499bD2cf08ef519")
-"0x"
+1. `DATA`, 20 Bytes - address.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter).
 
+##### Example Parameters
+```js
+params: [
+   '0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b',
+   '0x2'  // 2
+]
 ```
 
-### etrue_sign
+##### Returns
 
-The sign method calculates an Ethereum specific signature with: sign(keccak256("\x19Ethereum Signed Message:\n" + len(message) + message))).
+`DATA` - the code from the given address.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getCode","params":["0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x2"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x600160008035811a818181146012578301005b601b6001356025565b8060005260206000f25b600060078202905091905056"
+}
+```
+
+***
+
+#### etrue_sign
+
+The sign method calculates an Truechain specific signature with: `sign(keccak256("\x19Truechain Signed Message:\n" + len(message) + message)))`.
 
 By adding a prefix to the message makes the calculated signature recognisable as an Truechain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
-Note the address to sign with must be unlocked.
+**Note** the address to sign with must be unlocked. 
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.sign(address,message)`            |
-| RPC     | `{"method": "etrue_sign", "params": [address, message]}` |
+##### Parameters
+account, message
 
-#### Example
+1. `DATA`, 20 Bytes - address.
+2. `DATA`, N Bytes - message to sign.
 
+##### Returns
+
+`DATA`: Signature
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_sign","params":["0x9b2055d370f73ec7d8a03e965129118dc8f5bf83", "0xdeadbeaf"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa3f20717a250c2b0b729b7e5becbff67fdaef7e0699da4de7ca5895b02a170a12d887fd3b17bfdce3481f10bea41f45ba9f709d39ce8325427b57afcfc994cee1b"
+}
 ```
-> personal.unlockAccount("0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6")
-Unlock account 0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6
-Passphrase: 
-true
-> etrue.sign("0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6","0xdeadbeaf")
-"0x0d7d2150b38dc30ba0aa8db9171abb1bd31b6cf39f4edf2b93de0a2b6ba05a81034aa81b462fb5b8b09c74dba29172c9ad098607d7898a3aa8412b40ef2686841b"
 
-```
+An example how to use solidity ecrecover to verify the signature calculated with `etrue_sign` can be found [here](https://gist.github.com/bas-vk/d46d83da2b2b4721efb0907aecdb7ebd). The contract is deployed on the testnet Ropsten and Rinkeby.
 
-### etrue_sendTransaction
+***
+
+#### etrue_sendTransaction
 
 Creates new message call transaction or a contract creation, if the data field contains code.
 
-params:
+##### Parameters
 
-Object - The transaction object
-from: DATA, 20 Bytes - The address the transaction is send from.
-to: DATA, 20 Bytes - (optional when creating new contract) The address the transaction is directed to.
-gas: QUANTITY - (optional, default: 90000) Integer of the gas provided for the transaction execution. It will return unused gas.
-gasPrice: QUANTITY - (optional, default: To-Be-Determined) Integer of the gasPrice used for each paid gas
-value: QUANTITY - (optional) Integer of the value sent with this transaction
-data: DATA - The compiled code of a contract OR the hash of the invoked method signature and encoded parameters. For details see Truechain Contract ABI
-nonce: QUANTITY - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
-fee: QUANTITY - (optional when transaction need fee )  Integer of the fee sent with this transaction.
-payment: DATA, 20 Bytes - (optional when someone else pay for transaction gas) The address the transaction is gas payment.
+1. `Object` - The transaction object
+  - `from`: `DATA`, 20 Bytes - The address the transaction is send from.
+  - `to`: `DATA`, 20 Bytes - (optional when creating new contract) The address the transaction is directed to.
+  - `gas`: `QUANTITY`  - (optional, default: 90000) Integer of the gas provided for the transaction execution. It will return unused gas.
+  - `gasPrice`: `QUANTITY`  - (optional, default: To-Be-Determined) Integer of the gasPrice used for each paid gas
+  - `value`: `QUANTITY`  - (optional) Integer of the value sent with this transaction
+  - `data`: `DATA`  - The compiled code of a contract OR the hash of the invoked method signature and encoded parameters. 
+  - `nonce`: `QUANTITY`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.sendTransaction(params)`          |
-| RPC     | `{"method": "etrue_sendTransaction", "params": [params]}` |
-
-#### Example
-
-```
-> personal.unlockAccount("0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6")
-Unlock account 0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6
-Passphrase: 
-true
-> etrue.sendTransaction({"from":"0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6","to":"0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6","value":"1000000000000000"})
-"0xcf3d3adb9a6b875e3adb966bc436a963f689f9dbf2ea18a3955fed263d865dd1"
-
+##### Example Parameters
+```js
+params: [{
+  "from": "0xb60e8dd61c5d32be8058bb8eb970870f07233155",
+  "to": "0xd46e8dd67c5d32be8058bb8eb970870f07244567",
+  "gas": "0x76c0", // 30400
+  "gasPrice": "0x9184e72a000", // 10000000000000
+  "value": "0x9184e72a", // 2441406250
+  "data": "0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"
+}]
 ```
 
-### etrue_sendRawTransaction
+##### Returns
 
-SendRawTransaction will add the signed transaction to the transaction pool.
-The sender is responsible for signing the transaction and using the correct nonce.
+`DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.sendRawTransaction(params)`       |
-| RPC     | `{"method": "etrue_sendRawTransaction", "params": [params]}` |
+Use [etrue_getTransactionReceipt](#etrue_gettransactionreceipt) to get the contract address, after the transaction was mined, when you created a contract.
 
-### etrue_sendTrueRawTransaction
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_sendTransaction","params":[{see above}],"id":1}'
 
-SendTrueRawTransaction will add the signed(sender signed and payment signed) transaction to the transaction pool.
-The sender and payment all are responsible for signing the transaction and using the correct nonce.
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.sendTrueRawTransaction(params)`       |
-| RPC     | `{"method": "etrue_sendTrueRawTransaction", "params":[params]}`|
-
-#### Example
-
-```
-> etrue.sendTrueRawTransaction({see above})
-"0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+}
 ```
 
-### etrue_call
+***
 
-Call executes the given transaction on the state for the given block number.
-It doesn't make and changes in the state/blockchain and is useful to execute and retrieve values.
+#### etrue_sendRawTransaction
 
-Parameters
-Object - The transaction call object
-from: DATA, 20 Bytes - (optional) The address the transaction is sent from.
-to: DATA, 20 Bytes - The address the transaction is directed to.
-gas: QUANTITY - (optional) Integer of the gas provided for the transaction execution. etrue_call consumes zero gas, but this parameter may be needed by some executions.
-gasPrice: QUANTITY - (optional) Integer of the gasPrice used for each paid gas
-value: QUANTITY - (optional) Integer of the value sent with this transaction
-data: DATA - (optional) Hash of the method signature and encoded parameters. For details see Truechain Contract ABI
-QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending", see the default block parameter
+Creates new message call transaction or a contract creation for signed transactions.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.call(params)`                     |
-| RPC     | `{"method": "etrue_call", "params": [params]}` |
+##### Parameters
 
-#### Example
+1. `DATA`, The signed transaction data.
 
-```
-> etrue.call({"to":"0x199e7f5314d01c19fa19f220bb19f5b55d26dc33"})
-"0x"
+##### Example Parameters
+```js
+params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
 ```
 
-### etrue_estimateGas
+##### Returns
+
+`DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
+
+Use [etrue_getTransactionReceipt](#etrue_gettransactionreceipt) to get the contract address, after the transaction was mined, when you created a contract.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_sendRawTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+}
+```
+
+***
+
+#### etrue_sendTrueRawTransaction
+
+When transaction contain payer or fee,Creates new message call transaction or a contract creation for signed transactions.
+
+##### Parameters
+
+1. `DATA`, The signed transaction data.
+
+##### Example Parameters
+```js
+params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
+```
+
+##### Returns
+
+`DATA`, 32 Bytes - the transaction hash, or the zero hash if the transaction is not yet available.
+
+Use [etrue_getTransactionReceipt](#etrue_gettransactionreceipt) to get the contract address, after the transaction was mined, when you created a contract.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_sendTrueRawTransaction","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+}
+```
+
+***
+
+#### etrue_call
+
+Executes a new message call immediately without creating a transaction on the block chain.
+
+
+##### Parameters
+
+1. `Object` - The transaction call object
+  - `from`: `DATA`, 20 Bytes - (optional) The address the transaction is sent from.
+  - `to`: `DATA`, 20 Bytes  - The address the transaction is directed to.
+  - `gas`: `QUANTITY`  - (optional) Integer of the gas provided for the transaction execution. etrue_call consumes zero gas, but this parameter may be needed by some executions.
+  - `gasPrice`: `QUANTITY`  - (optional) Integer of the gasPrice used for each paid gas
+  - `value`: `QUANTITY`  - (optional) Integer of the value sent with this transaction
+  - `data`: `DATA`  - (optional) Hash of the method signature and encoded parameters
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Returns
+
+`DATA` - the return value of executed contract.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_call","params":[{see above}],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x"
+}
+```
+
+***
+
+#### etrue_estimateGas
 
 Generates and returns an estimate of how much gas is necessary to allow the transaction to complete. The transaction will not be added to the blockchain. Note that the estimate may be significantly more than the amount of gas actually used by the transaction, for a variety of reasons including EVM mechanics and node performance.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.estimateGas(options)`             |
-| RPC     | `{"method": "etrue_estimateGasl", "params": [options]}` |
+##### Parameters
 
-#### Example
+See [etrue_call](#etrue_call) parameters, expect that all properties are optional. If no gas limit is specified getrue  uses the block gas limit from the pending block as an upper bound. As a result the returned estimate might not be enough to executed the call/transaction when the amount of gas is higher than the pending block gas limit.
 
-```
-> etrue.estimateGas({"from":"0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6"})
-53000
+##### Returns
 
-```
+`QUANTITY` - the amount of gas used.
 
-### etrue_getBlock
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_estimateGas","params":[{see above}],"id":1}'
 
-Returns information about a block by hash or number
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getBlock(hash/number)`         |
-| RPC     | `{"method": "etrue_getBlock", "params": [hash/number]}`|
-
-#### Example
-
-```
-> etrue.getBlock(2)
+// Result
 {
-  SnailHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
-  SnailNumber: "0x0",
-  difficulty: 0,
-  extraData: "0x",
-  gasLimit: 21977111,
-  gasUsed: 0,
-  hash: "0xe3af910ef0b1e6385f44b03a88bfa91ae2e6c4409e275151a4fb46670db5c798",
-  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  number: 2,
-  parentHash: "0x3247a1fff229e6a3b5f9d48e1dd4f534d59bedc83b8c62f034df7e4421da3392",
-  receiptsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-  signs: [{
-      result: 1,
-      sign: "0x2575eb8dc39067c35cabc2a803215a93857e5ba63f70b571b188fb5e34c4020863e84ff448ef5cef0bb7a379c50c8a27e30a63ab73714be4ef66ed7402f36f7c01"
-  }],
-  size: 572,
-  stateRoot: "0x47e15682f9a8bad160ae6c983327f7ecf0dc319e35362f7c7a23825f713f9202",
-  timestamp: 1544147499,
-  transactions: [],
-  transactionsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x5208" // 21000
 }
-
-> etrue.getBlock("0xe3af910ef0b1e6385f44b03a88bfa91ae2e6c4409e275151a4fb46670db5c798")
-{
-  SnailHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
-  SnailNumber: "0x0",
-  difficulty: 0,
-  extraData: "0x",
-  gasLimit: 21977111,
-  gasUsed: 0,
-  hash: "0xe3af910ef0b1e6385f44b03a88bfa91ae2e6c4409e275151a4fb46670db5c798",
-  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  number: 2,
-  parentHash: "0x3247a1fff229e6a3b5f9d48e1dd4f534d59bedc83b8c62f034df7e4421da3392",
-  receiptsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-  signs: [{
-      result: 1,
-      sign: "0x2575eb8dc39067c35cabc2a803215a93857e5ba63f70b571b188fb5e34c4020863e84ff448ef5cef0bb7a379c50c8a27e30a63ab73714be4ef66ed7402f36f7c01"
-  }],
-  size: 572,
-  stateRoot: "0x47e15682f9a8bad160ae6c983327f7ecf0dc319e35362f7c7a23825f713f9202",
-  timestamp: 1544147499,
-  transactions: [],
-  transactionsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
-}
-
 ```
 
-### etrue_getTransaction
+***
 
-Returns the information about a transaction requested by transaction hash
+#### etrue_getBlockByHash
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getTransaction(hash)`             |
-| RPC     | `{"method": "etrue_getTransaction", "params": [hash]}` |
+Returns information about a block by hash.
 
-### etrue_getTransactionReceipt
+
+##### Parameters
+
+1. `DATA`, 32 Bytes - Hash of a block.
+2. `Boolean` - If `true` it returns the full transaction objects, if `false` only the hashes of the transactions.
+
+##### Example Parameters
+```js
+params: [
+   '0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331',
+   true
+]
+```
+
+##### Returns
+
+`Object` - A block object, or `null` when no block was found:
+
+  - `number`: `QUANTITY` - the block number. `null` when its pending block.
+  - `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
+  - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
+ - `CommitteeHash`: `DATA`, 32 Bytes - hash of the committtee.
+  - `logsBloom`: `DATA`, 256 Bytes - the bloom filter for the logs of the block. `null` when its pending block.
+  - `transactionsRoot`: `DATA`, 32 Bytes - the root of the transaction trie of the block.
+  - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
+  - `receiptsRoot`: `DATA`, 32 Bytes - the root of the receipts trie of the block.
+  - `miner`: `DATA`, 20 Bytes - the address of the beneficiary to whom the mining rewards were given.
+  - `difficulty`: `QUANTITY` - integer of the difficulty for this block.
+  - `extraData`: `DATA` - the "extra data" field of this block.
+  - `size`: `QUANTITY` - integer the size of this block in bytes.
+  - `gasLimit`: `QUANTITY` - the maximum gas allowed in this block.
+  - `gasUsed`: `QUANTITY` - the total used gas by all transactions in this block.
+  - `timestamp`: `QUANTITY` - the unix timestamp for when the block was collated.
+  - `transactions`: `Array` - Array of transaction objects, or 32 Bytes transaction hashes depending on the last given parameter.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockByHash","params":["0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331", true],"id":1}'
+
+// Result
+{
+"id":1,
+"jsonrpc":"2.0",
+"result": {
+    "number": "0x1b4", // 436
+    "hash": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
+    "parentHash": "0x9646252be9520f6e71339a8df9c55e4d7619deeb018d2a3f2d21fc165dde5eb5",
+    "nonce": "0xe04d296d2460cfb8472af2c5fd05b5a214109c25688d3704aed5484f9a7792f2",
+    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+    "logsBloom": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
+    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+    "stateRoot": "0xd5855eb08b3387c0af375e9cdb6acfc05eb8f519e419b874b6ff2ffda7ed1dff",
+    "miner": "0x4e65fda2159562a496f9f3522f89122a3088497a",
+    "difficulty": "0x027f07", // 163591
+    "totalDifficulty":  "0x027f07", // 163591
+    "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "size":  "0x027f07", // 163591
+    "gasLimit": "0x9f759", // 653145
+    "gasUsed": "0x9f759", // 653145
+    "timestamp": "0x54e34e8e" // 1424182926
+    "transactions": [{...},{ ... }]
+  }
+}
+```
+
+***
+
+#### etrue_getBlockByNumber
+
+Returns information about a block by block number.
+
+##### Parameters
+
+1. `QUANTITY|TAG` - integer of a block number, or the string `"earliest"`, `"latest"` or `"pending"`, as in the [default block parameter](#the-default-block-parameter).
+2. `Boolean` - If `true` it returns the full transaction objects, if `false` only the hashes of the transactions.
+
+##### Example Parameters
+```js
+params: [
+   '0x1b4', // 436
+   true
+]
+```
+
+##### Returns
+
+See [etrue_getBlockByHash](#etrue_getblockbyhash)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockByNumber","params":["0x1b4", true],"id":1}'
+```
+
+Result see [etrue_getBlockByHash](#etrue_getblockbyhash)
+
+***
+
+#### etrue_getTransactionByHash
+
+Returns the information about a transaction requested by transaction hash.
+
+
+##### Parameters
+
+1. `DATA`, 32 Bytes - hash of a transaction
+
+##### Example Parameters
+```js
+params: [
+   "0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b"
+]
+```
+
+##### Returns
+
+`Object` - A transaction object, or `null` when no transaction was found:
+
+  - `blockHash`: `DATA`, 32 Bytes - hash of the block where this transaction was in. `null` when its pending.
+  - `blockNumber`: `QUANTITY` - block number where this transaction was in. `null` when its pending.
+  - `from`: `DATA`, 20 Bytes - address of the sender.
+  - `gas`: `QUANTITY` - gas provided by the sender.
+  - `gasPrice`: `QUANTITY` - gas price provided by the sender in Wei.
+  - `hash`: `DATA`, 32 Bytes - hash of the transaction.
+  - `input`: `DATA` - the data send along with the transaction.
+  - `nonce`: `QUANTITY` - the number of transactions made by the sender prior to this one.
+  - `to`: `DATA`, 20 Bytes - address of the receiver. `null` when its a contract creation transaction.
+  - `transactionIndex`: `QUANTITY` - integer of the transaction's index position in the block. `null` when its pending.
+  - `value`: `QUANTITY` - value transferred in Wei.
+  - `v`: `QUANTITY` - ECDSA recovery id
+  - `r`: `DATA`, 32 Bytes - ECDSA signature r
+  - `s`: `DATA`, 32 Bytes - ECDSA signature s
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionByHash","params":["0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b"],"id":1}'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":1,
+  "result":{
+    "blockHash":"0x1d59ff54b1eb26b013ce3cb5fc9dab3705b415a67127a003c3e61eb445bb8df2",
+    "blockNumber":"0x5daf3b", // 6139707
+    "from":"0xa7d9ddbe1f17865597fbd27ec712455208b6b76d",
+    "gas":"0xc350", // 50000
+    "gasPrice":"0x4a817c800", // 20000000000
+    "hash":"0x88df016429689c079f3b2f6ad39fa052532c56795b733da78a91ebe6a713944b",
+    "input":"0x68656c6c6f21",
+    "nonce":"0x15", // 21
+    "to":"0xf02c1c8e6114b1dbe8937a39260b5b0a374432bb",
+    "transactionIndex":"0x41", // 65
+    "value":"0xf3dbb76162000", // 4290000000000000
+    "v":"0x25", // 37
+    "r":"0x1b5e176d927f8e9ab405058b2d2457392da3e20f328b16ddabcebc33eaac5fea",
+    "s":"0x4ba69724e8f69de52f0125ad8b3c5c2cef33019bac3249e2c0a2192766d1721c"
+  }
+}
+```
+
+***
+
+#### etrue_getTransactionByBlockHashAndIndex
+
+Returns information about a transaction by block hash and transaction index position.
+
+
+##### Parameters
+
+1. `DATA`, 32 Bytes - hash of a block.
+2. `QUANTITY` - integer of the transaction index position.
+
+##### Example Parameters
+```js
+params: [
+   '0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331',
+   '0x0' // 0
+]
+```
+
+##### Returns
+
+See [etrue_getTransactionByHash](#etrue_gettransactionbyhash)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionByBlockHashAndIndex","params":["0xc6ef2fc5426d6ad6fd9e2a26abeab0aa2411b7ab17f30a99d3cb96aed1d1055b", "0x0"],"id":1}'
+```
+
+Result see [etrue_getTransactionByHash](#etrue_gettransactionbyhash)
+
+***
+
+#### etrue_getTransactionByBlockNumberAndIndex
+
+Returns information about a transaction by block number and transaction index position.
+
+
+##### Parameters
+
+1. `QUANTITY|TAG` - a block number, or the string `"earliest"`, `"latest"` or `"pending"`, as in the [default block parameter](#the-default-block-parameter).
+2. `QUANTITY` - the transaction index position.
+
+##### Example Parameters
+```js
+params: [
+   '0x29c', // 668
+   '0x0' // 0
+]
+```
+
+##### Returns
+
+See [etrue_getTransactionByHash](#etrue_gettransactionbyhash)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionByBlockNumberAndIndex","params":["0x29c", "0x0"],"id":1}'
+```
+
+Result see [etrue_getTransactionByHash](#etrue_gettransactionbyhash)
+
+***
+
+#### etrue_getTransactionReceipt
 
 Returns the receipt of a transaction by transaction hash.
-Note That the receipt is not available for pending transactions.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getTransactionReceipt(hash)`      |
-| RPC     | `{"method": "etrue_getTransactionReceipt", "params": [hash]}` |
+**Note** That the receipt is not available for pending transactions.
 
-#### Example
 
+##### Parameters
+
+1. `DATA`, 32 Bytes - hash of a transaction
+
+##### Example Parameters
+```js
+params: [
+   '0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238'
+]
 ```
-> etrue.getTransactionReceipt("0x389f4ea234928502ab7a3066593a810aa9a03957b806527dfba5c55d67cbf427")
+
+##### Returns
+
+`Object` - A transaction receipt object, or `null` when no receipt was found:
+
+  - `transactionHash `: `DATA`, 32 Bytes - hash of the transaction.
+  - `transactionIndex`: `QUANTITY` - integer of the transaction's index position in the block.
+  - `blockHash`: `DATA`, 32 Bytes - hash of the block where this transaction was in.
+  - `blockNumber`: `QUANTITY` - block number where this transaction was in.
+  - `from`: `DATA`, 20 Bytes - address of the sender.
+  - `to`: `DATA`, 20 Bytes - address of the receiver. null when it's a contract creation transaction.
+  - `cumulativeGasUsed `: `QUANTITY ` - The total amount of gas used when this transaction was executed in the block.
+  - `gasUsed `: `QUANTITY ` - The amount of gas used by this specific transaction alone.
+  - `contractAddress `: `DATA`, 20 Bytes - The contract address created, if the transaction was a contract creation, otherwise `null`.
+  - `logs`: `Array` - Array of log objects, which this transaction generated.
+  - `logsBloom`: `DATA`, 256 Bytes - Bloom filter for light clients to quickly retrieve related logs.
+  
+It also returns _either_ :
+
+  - `root` : `DATA` 32 bytes of post-transaction stateroot (pre Byzantium)
+  - `status`: `QUANTITY` either `1` (success) or `0` (failure) 
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionReceipt","params":["0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"],"id":1}'
+
+// Result
 {
-  blockHash: "0x5c60cb0ad195b9c35bfb5f4efb2d97bf5d0b91ae05d1072167613e9b1c892454",
-  blockNumber: 1022,
-  contractAddress: null,
-  cumulativeGasUsed: 21000,
-  from: "0xb824adf0bad5e49bb214922f4499bd2cf08ef519",
-  gasUsed: 21000,
-  logs: [],
-  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-  status: "0x1",
-  to: "0xb42669609d9932f89c16c7c1803cb03130a7b193",
-  transactionHash: "0x389f4ea234928502ab7a3066593a810aa9a03957b806527dfba5c55d67cbf427",
-  transactionIndex: 0
+"id":1,
+"jsonrpc":"2.0",
+"result": {
+     transactionHash: '0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238',
+     transactionIndex:  '0x1', // 1
+     blockNumber: '0xb', // 11
+     blockHash: '0xc6ef2fc5426d6ad6fd9e2a26abeab0aa2411b7ab17f30a99d3cb96aed1d1055b',
+     cumulativeGasUsed: '0x33bc', // 13244
+     gasUsed: '0x4dc', // 1244
+     contractAddress: '0xb60e8dd61c5d32be8058bb8eb970870f07233155', // or null, if none was created
+     logs: [{
+         // logs as returned by getFilterLogs, etc.
+     }, ...],
+     logsBloom: "0x00...0", // 256 byte bloom filter
+     status: '0x1'
+  }
 }
 ```
 
-### etrue_compile
+***
 
-Returns a list of available compilers in the client.
+#### etrue_newFilter
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.compile`                          |
-| RPC     | `{"method": "etrue_compile", "params": []}` |
+Creates a filter object, based on filter options, to notify when the state changes (logs).
+To check if the state has changed, call [etrue_getFilterChanges](#etrue_getfilterchanges).
 
-#### Example
+##### A note on specifying topic filters:
+Topics are order-dependent. A transaction with a log with topics [A, B] will be matched by the following topic filters:
+* `[]` "anything"
+* `[A]` "A in first position (and anything after)"
+* `[null, B]` "anything in first position AND B in second position (and anything after)"
+* `[A, B]` "A in first position AND B in second position (and anything after)"
+* `[[A, B], [A, B]]` "(A OR B) in first position AND (A OR B) in second position (and anything after)"
 
+##### Parameters
+
+1. `Object` - The filter options:
+  - `fromBlock`: `QUANTITY|TAG` - (optional, default: `"latest"`) Integer block number, or `"latest"` for the last mined block or `"pending"`, `"earliest"` for not yet mined transactions.
+  - `toBlock`: `QUANTITY|TAG` - (optional, default: `"latest"`) Integer block number, or `"latest"` for the last mined block or `"pending"`, `"earliest"` for not yet mined transactions.
+  - `address`: `DATA|Array`, 20 Bytes - (optional) Contract address or a list of addresses from which logs should originate.
+  - `topics`: `Array of DATA`,  - (optional) Array of 32 Bytes `DATA` topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
+
+##### Example Parameters
+```js
+params: [{
+  "fromBlock": "0x1",
+  "toBlock": "0x2",
+  "address": "0x8888f1f195afa192cfee860698584c030f4c9db1",
+  "topics": ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", null, ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x0000000000000000000000000aff3454fce5edbc8cca8697c15331677e6ebccc"]]
+}]
 ```
-> etrue.compile
+
+##### Returns
+
+`QUANTITY` - A filter id.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_newFilter","params":[{"topics":["0x0000000000000000000000000000000000000000000000000000000012341234"]}],"id":73}'
+
+// Result
 {
-  lll: function(),
-  serpent: function(),
-  solidity: function()
-}
-
-```
-
-### etrue_getWork
-
-GetWork returns a work package for external miner. The work package consists of 3 strings
-result[0], 32 bytes hex encoded current block header pow-hash
-result[1], 32 bytes hex encoded seed hash used for DAG
-result[2], 32 bytes hex encoded boundary condition ("target"), 2^256/difficulty
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getWork`                          |
-| RPC     | `{"method": "etrue_getWork", "params": []}` |
-
-#### Example
-
-```
-> etrue.compile
-{
-  lll: function(),
-  serpent: function(),
-  solidity: function()
-}
-
-```
-
-### etrue_defaultBlock
-
-Return latest block marking
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.defaultBlock`                     |
-| RPC     | `{"method": "etrue_defaultBlock", "params": []}` |
-
-#### Example
-
-```
-> etrue.defaultBlock
-"latest"
-
-```
-
-### etrue_PendingTransactions
-
-PendingTransactions returns the transactions that are in the transaction pool
-and have a from address that is one of the accounts this node manages.
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.PendingTransactions`              |
-| RPC     | `{"method": "etrue_PendingTransactions", "params": []}` |
-
-#### Example
-
-```
-> etrue.pendingTransactions
-[]
-```
-
-### etrue_committeeNumber
-
-Return the current number of sessions of the committee
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.committeeNumber`                  |
-| RPC     | `{"method": "etrue_committeeNumber", "params": []}` |
-
-#### Example
-
-```
-> etrue.committeeNumber
-41
-```
-
-### etrue_fruitNumber
-
-Returns the height of the current fruit
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.fruitNumber`                      |
-| RPC     | `{"method": "etrue_fruitNumber", "params": []}` |
-
-#### Example
-
-```
-> etrue.fruitNumber
-477899
-```
-
-### etrue_rewardSnailBlock
-
-RewardSnailBlock return the latest snail block rewarded.
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.rewardSnailBlock`                 |
-| RPC     | `{"method": "etrue_rewardSnailBlock", "params": []}` |
-
-#### Example
-
-```
-> etrue.rewardSnailBlock
-{
-    beginFruitNumber: "0x312e",
-    difficulty: "0x2934",
-    endFruitNumber: "0x3169",
-    extraData: "0xd98209008667657472756588676f312e31302e34856c696e7578",
-    fruitDifficulty: "0x64",
-    fruits: ["0xa632b2a2cb8dbea61af5c4061b506013f262c4fcdae6cfcd4539d4fb8d135295", "0x53e280a0f4566a2a9bc12faec2991059ffd993284e1688b563b95845db0d9d49", "0x82282660c6b20d778dd1c1667f4fc6bf6c29a38d17a53fc7ba638f4b950e1da8", "0xcc30df9962ea9cd0184a1a3a4076198b6936d7c79b3025521fc0b787808b9a69", "0xba1645a82012600e80f3d396da15826152e45c23b25386ac9c828855ef879fc8", "0x5ad1f91b6b40a386f2a06d6478c60395c70f484947de0491f4bd7c0e717472da", "0xb93179ddf6004f7f4a7a1a97e278a4c29170f3bb07cf7b41163f16b33d634898", "0xfbbf8ee6385b4102edfa8a539b91c83e7be2c0aa9a1487e465c6c20fe081d94b", "0x2bea7825294cdebf9b593bb9271d6d4c051111f470b7719f0b23f8d75ee450a8", "0x6123b3a6685f0e92f32d05ee437ed0df2f6a3e79a6af43964495c67e8d1f0dd3", "0xaeb33d2c1eca870093bb9f1f99e67c13411fdddaa598ca12ad1ede94c50ed2ad", "0x1df10f96d711eb500d9a2c5377ca5dbf2dbbe16df9f3faac12159e83a4b53847", "0xbbbf861be37e70d07eec9376d30db13c1704d2517d5cc312fe66b0027a27b65e", "0xf8ba7c14737c7bee419614ad7e2c9bb1ede9efe3cbe6f158d88cc8599c5d7a0b", "0x5258d8a47c1bea863b31cca6b3862da2e57fb752868358837a28fb32fb5c7864", "0xc965f1ba667f88a4370f7f40ee9090a1c66a66c2a58136b1e3653521f7892525", "0xe936d14ef8688abc507e147de72a65f83347273dce93dd19f3b2d55a1d9abe8f", "0xa8d6040922b821164902a6a33196802dc94feabcc3f82fe765c1d88bed96d662", "0x30f1f6c414afc24e4ffd1abf7757f583cca31fe187b7184630e8f1ca5dc52f9d", "0x4e5225be5985de4b6f7a64173d79277d725d236d0448d4d75076aa3ed6e7fa56", "0x7bd8b912b1e4bbc3fd4c73bde1767f5fe14f86c6b3cb041b317f6ce6f06cd542", "0xbc77f4d7e1e49f8afc8aa7d596f3d7981b5abe96d4d4a54a7d7a1010244f79b1", "0xde7998ff1ad4f9871b730d0e720d00153a2c93914d9a16acdad39765f384891f", "0xf91977e68d726fa08ded0407e0b5d590a85e1768261a9f952e236ed225dbcc75", "0x81fb25e55f5ccadca129b3b171c31e246aa00fe6bbf296436cfd70fb0e08c1a3", "0x6b49f2bc587371714436ce122cc137aaf750f394ca3bcf73659960a7b4f571f1", "0xfd13f6b303f6c6e756bd565d3ca42528e0c8de3aaa770775bc9a099361b3dfb6", "0x7d5225d125a763a5ae11470025ba9f3b1d68746786ebd384392d0784017be3b9", "0xb00a74429a42fdc7e407ff38c3a41f10e93709592cf244b861d8cef850cc8927", "0x90832895a34142519811238c7c115ac2f82f3e2bdf320f9a89ea3cc1fa16a8b3", "0x093e1df98b9a55add7da1381402adc8658e35e8d883595f3bc569f056af5ce03", "0x0c6c129571db51f9eaeec3bda70bcb817ab6d09367c33fb013fb09b8388b2c6a", "0x136f55cc75bb589a2abd9cb093c372c6c581ab30c89404f5384418caf6c5fabc", "0x6a5b44ad24be50f63e082e3cb64c804450cfd5a9813c5bb86b2daf1596b0db3d", "0x74e2f61da5829be385aaf3446e4e29a9d1269742c69885fc9188e84187e07a9e", "0x651921c1da81d4b0969796910593323c3b0b60ca816f2a938fb0d7bcb562f596", "0xc42a9d609c0bac5b1d91fdca1da86be796902b7be1990bde3a711d720eb0e367", "0x0dc661bf73cbd9b83b56a1122d7edb431993b3271e8d6ed17467130ca432816f", "0xc88d51e6a04362f45f0b8a550b33a468ae958f2018e143a295b6b867707688d9", "0xe0722964ee80138d3d16a7bb13c10b4c472ff6685244b884b6ab906ff38cf6ae", "0x9f46ce3f8d225182b09047d0c0f0e01085bbb51fb1bdd194cd0155e7543ceb2b", "0x46fc7058e2b154740d0c049e6d9730dad9dd1a45a33ddc9d9ef89ac32bbfe1f4", "0xdba7a8c2b4d90c4e2a04c7f500deeacd80670cffab96f4df01574f965a978418", "0xdc72664ddf9fd72554ea3a23bc2ec5c84a9d893a6cec0488ab9a138c30bc3e46", "0x5cdd96b3ea923246887057ededac7e5fd443b7acab2e4969195d6b2b206c80d4", "0xf8b785b944cf4d2ec01b553a9fe6c2821565496aec04601a11e5dbed47eeae6a", "0x788b53e9fb263765c91b539085d15a125649275d82ca5a7f9763039c473492e9", "0x1409fa39b9c5cb2275c53c13caf63551fdb42dfb37016d60459dd119ecbeecd2", "0x84542b65c9e5280f60bac640ce90807abae1a1fcaa66452c6d65035ac73eaf10", "0x4e0b52178228ed76ebeddb207ad8b736a36ae18c04bf2c9bf4658aba7b2e58a6", "0x6b7f21f8f28b99df7019ccf3713d948bd7ad0c333682fe3218cd8040d3f4c6b7", "0x416e7a921069bcd44aa1c9e1e71908ea84b455ba4fe3a780e54ae3d5d9bb75d6", "0x47dabc583d57ad3a76c6f92fcda8ef339809ba3dbb0d8abeff559bf80eaec92a", "0x243db458d30bbf33f8bb363b86373523a53bf6020609c753a88018cbff2cab57", "0xb6c52f12fc0f6d2505e425a7e0800d19ef2bb364f34024a5c3bd004ea37bbe2b", "0xd325781116caef391b51c25b360e8b3d6555277655ed26d9ab7767250304ce54", "0xda3eddfaeda14df7e4b764981aef139e7a89250d24a6bec2451db1615a65678e", "0x160259fc30aabae838bd1ef16f8901caeea8cea856ec60d18b340429d75e02a8", "0x27a87a5f3728a7b96efbc8c4ccbcdd9238b8b35ecdc85f171dcde05f1a244324", "0x21fba42ad5a1f5a45dadb70086485f1c97289d7dc8de49eebf490f53ff230dd7"],
-    hash: "0xf81745232836e516bc1b4f6297ea39739b8335d8ac34503cf6378b0d9dcd3426",
-    miner: "0x04d2252a3e0ca7c2aa81247ca33060855a34a808",
-    mixHash: "0x000046d43e8286cf44b3c3e07c810646dc04c210268800a7ce005218663bf35b",
-    nonce: "0x78b361ba385128ed",
-    number: "0xd1",
-    parentHash: "0x530de9d24cb1c49faac6f70ad6e52119026e6ad5af397895a27e7e68ca302b76",
-    sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-    size: "0xe3bf",
-    timestamp: "0x5be95387",
-    uncles: []
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x1" // 1
 }
 ```
 
-### etrue_snailBlockNumber
+***
 
-SnailBlockNumber returns the block number of the snailchain head.
+#### etrue_newBlockFilter
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.snailBlockNumber`                 |
-| RPC     | `{"method": "etrue_snailBlockNumber", "params": []}` |
+Creates a filter in the node, to notify when a new block arrives.
+To check if the state has changed, call [etrue_getFilterChanges](#etrue_getfilterchanges).
 
-#### Example
+##### Parameters
+None
 
-```
-> etrue.snailBlockNumber
-7512
-```
+##### Returns
 
-### etrue_getCommittee
+`QUANTITY` - A filter id.
 
-Returns information about the specified session of the committee
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_newBlockFilter","params":[],"id":73}'
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getCommittee(number)`             |
-| RPC     | `{"method": "etrue_getCommittee", "params": [number]}` |
-
-#### Example
-
-```
-> etrue.getCommittee(41)
+// Result
 {
-  beginNumber: 475537,
-  beginSnailNumber: 7189,
-  endSnailNumber: 7368,
-  id: 41,
-  memberCount: 4,
-  members: [{
-      PKey: "04a3e174523b1054e14f123580bce258745e65591c2a4ee44764e55eb87a3782c9920d306e6121d4f10f8726800497ad9ca5a0bfdfe0832779dbaf7b95b3bf0111",
-      coinbase: "0x76ea2f3a002431fede1141b660dbb75c26ba6d97"
-  }, {
-      PKey: "04f67ab0cd48f626da89c718bcd909a04dea393d632d3191891539ef2f5ff6bb1e5d340ebe94cb6d9126b26e1ec64bb4783e9e8ddf31346b53d651d15eb226142e",
-      coinbase: "0x831151b7eb8e650dc442cd623fbc6ae20279df85"
-  }, {
-      PKey: "04b82f569c74364daf1767b251608950ac49c83256f5dcde771255919c8c8489da550a5c24dcfc8a735b335dff5715ca424672c81bb10e5a55ddac5204f38ab94c",
-      coinbase: "0x1074f7deccf8c66efcd0106e034d3356b7db3f2c"
-  }, {
-      PKey: "0490bc06f4e4e5af179ea599b0793282070b9abd023a283cdda9b4edf3e596996f32843d37dcb1c3ee3dfebfe05d03dc13cfa19abe7b88a259619ea233d63778f8",
-      coinbase: "0xd985e9871d1be109af5a7f6407b1d6b686901fff"
-  }]
+  "id":1,
+  "jsonrpc":  "2.0",
+  "result": "0x1" // 1
 }
 ```
 
-### etrue_getCommitteeNumber
+***
 
-Return Committees number of blockNumber
+#### etrue_newPendingTransactionFilter
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getCommitteeNumber(number)`       |
-| RPC     | `{"method": "etrue_getCommitteeNumber", "params": [number]}` |
+Creates a filter in the node, to notify when new pending transactions arrive.
+To check if the state has changed, call [etrue_getFilterChanges](#etrue_getfilterchanges).
 
-#### Example
+##### Parameters
+None
 
-```
-> etrue.getCommitteeNumber(2)
-```
+##### Returns
 
-### etrue_getCurrentState
+`QUANTITY` - A filter id.
 
-Returns the current membership of the committee
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_newPendingTransactionFilter","params":[],"id":73}'
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getCurrentState()`                |
-| RPC     | `{"method": "etrue_getCurrentState", "params": [number]}` |
-
-#### Example
-
-```
-> etrue.getCurrentState()
-null
-```
-
-### etrue_getFruit
-
-Returns the specified fruit information
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getFruit(number)`                 |
-| RPC     | `{"method": "etrue_getFruit", "params": [number]}` |
-
-#### Example
-
-```
-> etrue.getFruit(6)
+// Result
 {
-  difficulty: "0x4e20",
-  extraData: "0xd98209008667657472756588676f312e31302e34856c696e7578",
-  fastHash: "0x8597125fd0f47fa439120ebe74b4c351f5b7c5cc6a1caafdb4c00c8b75454941",
-  fastNumber: 6,
-  fruitDifficulty: "0x64",
-  hash: "0x2634dd54c2e3a391b986ab8966373d1fe5b9d808244d52e141cf26124d9a2714",
-  miner: "0x1074f7deccf8c66efcd0106e034d3356b7db3f2c",
-  mixHash: "0x1819250f9a0c71736da23f43c7f25fbd0087bd375bdc83d4dc8a7343e23d2586",
-  nonce: "0x049e8f65e6e153ff",
-  number: "0x1",
-  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-  signs: 3,
-  size: "0x3b7",
-  timestamp: "0x5be53627"
+  "id":1,
+  "jsonrpc":  "2.0",
+  "result": "0x1" // 1
 }
 ```
 
-### etrue_getRewardBlock
+***
 
-GetRewardBlock return the fast block position where the given snail block is rewarded.
+#### etrue_uninstallFilter
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getRewardBlock(number)`           |
-| RPC     | `{"method": "etrue_getRewardBlock", "params": [number]}` |
+Uninstalls a filter with given id. Should always be called when watch is no longer needed.
+Additonally Filters timeout when they aren't requested with [etrue_getFilterChanges](#etrue_getfilterchanges) for a period of time.
 
-#### Example
 
+##### Parameters
+
+1. `QUANTITY` - The filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0xb" // 11
+]
 ```
-> etrue.getRewardBlock(11)
-```
 
-### etrue_getSnail
+##### Returns
 
-Returns the requested snail block. When blockNr is -1 the chain head is returned.
+`Boolean` - `true` if the filter was successfully uninstalled, otherwise `false`.
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.getSnail(number)`                 |
-| RPC     | `{"method": "etrue_getSnail", "params": [number]}` |
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_uninstallFilter","params":["0xb"],"id":73}'
 
-#### Example
-
-```
-> etrue.getSnail(1)
-etrue.getSnail(1)
+// Result
 {
-  beginFruitNumber: 1,
-  difficulty: 256,
-  endFruitNumber: 60,
-  extraData: "0xda8209018667657472756588676f312e31302e338664617277696e",
-  fruitDifficulty: 50,
-  fruits: 60,
-  hash: "0xb0c1cd521377ba71784573af8b50192c0319fada9d5d381109ea2467c1e2c6c0",
-  miner: "0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6",
-  mixHash: "0x00974c04ddfe45ae0519128a5926d478ee16d2556af6013b61b3c2723c8c0b94",
-  nonce: "0x7b2d50ad27c3ec29",
-  number: 1,
-  parentHash: "0x5b445e49ca5b67eeca43a46420d6400a9ba90a3a3520927114d7d734683fa0e2",
-  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-  size: 45220,
-  timestamp: 1544164238,
-  uncles: []
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": true
 }
-
 ```
 
-### etrue_snailBlockNumber
+***
 
-SnailBlockNumber returns the block number of the snailchain head.
+#### etrue_getFilterChanges
 
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Console | `etrue.snailBlockNumber`                 |
-| RPC     | `{"method": "etrue_snailBlockNumber", "params": []}` |
+Polling method for a filter, which returns an array of logs which occurred since last poll.
 
-#### Example
 
+##### Parameters
+
+1. `QUANTITY` - the filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0x16" // 22
+]
 ```
-> etrue.snailBlockNumber
-227
+
+##### Returns
+
+`Array` - Array of log objects, or an empty array if nothing has changed since last poll.
+
+- For filters created with `etrue_newBlockFilter` the return are block hashes (`DATA`, 32 Bytes), e.g. `["0x3454645634534..."]`.
+- For filters created with `etrue_newPendingTransactionFilter ` the return are transaction hashes (`DATA`, 32 Bytes), e.g. `["0x6345343454645..."]`.
+- For filters created with `etrue_newFilter` logs are objects with following params:
+
+  - `removed`: `TAG` - `true` when the log was removed, due to a chain reorganization. `false` if its a valid log.
+  - `logIndex`: `QUANTITY` - integer of the log index position in the block. `null` when its pending log.
+  - `transactionIndex`: `QUANTITY` - integer of the transactions index position log was created from. `null` when its pending log.
+  - `transactionHash`: `DATA`, 32 Bytes - hash of the transactions this log was created from. `null` when its pending log.
+  - `blockHash`: `DATA`, 32 Bytes - hash of the block where this log was in. `null` when its pending. `null` when its pending log.
+  - `blockNumber`: `QUANTITY` - the block number where this log was in. `null` when its pending. `null` when its pending log.
+  - `address`: `DATA`, 20 Bytes - address from which this log originated.
+  - `data`: `DATA` - contains the non-indexed arguments of the log.
+  - `topics`: `Array of DATA` - Array of 0 to 4 32 Bytes `DATA` of indexed log arguments. (In *solidity*: The first topic is the *hash* of the signature of the event (e.g. `Deposit(address,bytes32,uint256)`), except you declared the event with the `anonymous` specifier.)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getFilterChanges","params":["0x16"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": [{
+    "logIndex": "0x1", // 1
+    "blockNumber":"0x1b4", // 436
+    "blockHash": "0x8216c5785ac562ff41e2dcfdf5785ac562ff41e2dcfdf829c5a142f1fccd7d",
+    "transactionHash":  "0xdf829c5a142f1fccd7d8216c5785ac562ff41e2dcfdf5785ac562ff41e2dcf",
+    "transactionIndex": "0x0", // 0
+    "address": "0x16c5785ac562ff41e2dcfdf829c5a142f1fccd7d",
+    "data":"0x0000000000000000000000000000000000000000000000000000000000000000",
+    "topics": ["0x59ebeb90bc63057b6515673c3ecf9438e5058bca0f92585014eced636878c9a5"]
+    },{
+      ...
+    }]
+}
 ```
 
+***
+
+#### etrue_getFilterLogs
+
+Returns an array of all logs matching filter with given id.
+
+
+##### Parameters
+
+1. `QUANTITY` - The filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0x16" // 22
+]
+```
+
+##### Returns
+
+See [etrue_getFilterChanges](#etrue_getfilterchanges)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getFilterLogs","params":["0x16"],"id":74}'
+```
+
+Result see [etrue_getFilterChanges](#etrue_getfilterchanges)
+
+***
+
+#### etrue_getLogs
+
+Returns an array of all logs matching a given filter object.
+
+##### Parameters
+
+1. `Object` - The filter options:
+  - `fromBlock`: `QUANTITY|TAG` - (optional, default: `"latest"`) Integer block number, or `"latest"` for the last mined block or `"pending"`, `"earliest"` for not yet mined transactions.
+  - `toBlock`: `QUANTITY|TAG` - (optional, default: `"latest"`) Integer block number, or `"latest"` for the last mined block or `"pending"`, `"earliest"` for not yet mined transactions.
+  - `address`: `DATA|Array`, 20 Bytes - (optional) Contract address or a list of addresses from which logs should originate.
+  - `topics`: `Array of DATA`,  - (optional) Array of 32 Bytes `DATA` topics. Topics are order-dependent. Each topic can also be an array of DATA with "or" options.
+  - `blockhash`:  `DATA`, 32 Bytes - (optional) With the addition of EIP-234 (Getrue >= v1.8.13 or Parity >= v2.1.0), `blockHash` is a new filter option which restricts the logs returned to the single block with the 32-byte hash `blockHash`.  Using `blockHash` is equivalent to `fromBlock` = `toBlock` = the block number with hash `blockHash`.  If `blockHash` is present in the filter criteria, then neither `fromBlock` nor `toBlock` are allowed.
+
+##### Example Parameters
+```js
+params: [{
+  "topics": ["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b"]
+}]
+```
+
+##### Returns
+
+See [etrue_getFilterChanges](#etrue_getfilterchanges)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getLogs","params":[{"topics":["0x000000000000000000000000a94f5374fce5edbc8e2a8697c15331677e6ebf0b"]}],"id":74}'
+```
+
+Result see [etrue_getFilterChanges](#etrue_getfilterchanges)
+
+***
+
+#### etrue_getWork
+
+Returns the hash of the current block, the seedHash, and the boundary condition to be met ("target").
+
+##### Parameters
+none
+
+##### Returns
+
+`Array` - Array with the following properties:
+  1. `DATA`, 32 Bytes - current block header pow-hash
+  2. `DATA`, 32 Bytes - the seed hash used for the DAG.
+  3. `DATA`, 32 Bytes - the boundary condition ("target"), 2^256 / difficulty.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getWork","params":[],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": [
+      "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+      "0x5EED00000000000000000000000000005EED0000000000000000000000000000",
+      "0xd1ff1c01710000000000000000000000d1ff1c01710000000000000000000000"
+    ]
+}
+```
+
+***
+
+#### etrue_submitWork
+
+Used for submitting a proof-of-work solution.
+
+
+##### Parameters
+
+1. `DATA`, 8 Bytes - The nonce found (64 bits)
+2. `DATA`, 32 Bytes - The header's pow-hash (256 bits)
+3. `DATA`, 32 Bytes - The mix digest (256 bits)
+
+##### Example Parameters
+```js
+params: [
+  "0x0000000000000001",
+  "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+  "0xD1FE5700000000000000000000000000D1FE5700000000000000000000000000"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the provided solution is valid, otherwise `false`.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_submitWork", "params":["0x0000000000000001", "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef", "0xD1GE5700000000000000000000000000D1GE5700000000000000000000000000"],"id":73}'
+
+// Result
+{
+  "id":73,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### etrue_submitHashrate
+
+Used for submitting mining hashrate.
+
+
+##### Parameters
+
+1. `Hashrate`, a hexadecimal string representation (32 bytes) of the hash rate 
+2. `ID`, String - A random hexadecimal(32 bytes) ID identifying the client
+
+##### Example Parameters
+```js
+params: [
+  "0x0000000000000000000000000000000000000000000000000000000000500000",
+  "0x59daa26581d0acd1fce254fb7e85952f4c09d0915afd33d3886cd914bc7d283c"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if submitting went through succesfully and `false` otherwise.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_submitHashrate", "params":["0x0000000000000000000000000000000000000000000000000000000000500000", "0x59daa26581d0acd1fce254fb7e85952f4c09d0915afd33d3886cd914bc7d283c"],"id":73}'
+
+// Result
+{
+  "id":73,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### etrue_committeeNumber
+
+get current committee number
+
+
+##### Parameters
+none
+
+
+##### Returns
+
+QUANTITY - integer of the current committee number.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_committeeNumber", "params":[],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result": "0x3"
+}
+```
+
+***
+## db
+#### db_putString
+
+Stores a string in the local database.
+
+**Note** this function is deprecated and will be removed in the future.
+
+##### Parameters
+
+1. `String` - Database name.
+2. `String` - Key name.
+3. `String` - String to store.
+
+##### Example Parameters
+```js
+params: [
+  "testDB",
+  "myKey",
+  "myString"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the value was stored, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"db_putString","params":["testDB","myKey","myString"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### db_getString
+
+Returns string from the local database.
+
+**Note** this function is deprecated and will be removed in the future.
+
+##### Parameters
+
+1. `String` - Database name.
+2. `String` - Key name.
+
+##### Example Parameters
+```js
+params: [
+  "testDB",
+  "myKey",
+]
+```
+
+##### Returns
+
+`String` - The previously stored string.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"db_getString","params":["testDB","myKey"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": "myString"
+}
+```
+
+***
+
+#### db_putHex
+
+Stores binary data in the local database.
+
+**Note** this function is deprecated and will be removed in the future.
+
+
+##### Parameters
+
+1. `String` - Database name.
+2. `String` - Key name.
+3. `DATA` - The data to store.
+
+##### Example Parameters
+```js
+params: [
+  "testDB",
+  "myKey",
+  "0x68656c6c6f20776f726c64"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the value was stored, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"db_putHex","params":["testDB","myKey","0x68656c6c6f20776f726c64"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### db_getHex
+
+Returns binary data from the local database.
+
+**Note** this function is deprecated and will be removed in the future.
+
+
+##### Parameters
+
+1. `String` - Database name.
+2. `String` - Key name.
+
+##### Example Parameters
+```js
+params: [
+  "testDB",
+  "myKey",
+]
+```
+
+##### Returns
+
+`DATA` - The previously stored data.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"db_getHex","params":["testDB","myKey"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": "0x68656c6c6f20776f726c64"
+}
+```
+
+***
+
+#### shh_version
+
+Returns the current whisper protocol version.
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - The current whisper protocol version
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_version","params":[],"id":67}'
+
+// Result
+{
+  "id":67,
+  "jsonrpc": "2.0",
+  "result": "2"
+}
+```
+
+***
+
+## shh
+
+#### shh_post
+
+Sends a whisper message.
+
+##### Parameters
+
+1. `Object` - The whisper post object:
+  - `from`: `DATA`, 60 Bytes - (optional) The identity of the sender.
+  - `to`: `DATA`, 60 Bytes - (optional) The identity of the receiver. When present whisper will encrypt the message so that only the receiver can decrypt it.
+  - `topics`: `Array of DATA` - Array of `DATA` topics, for the receiver to identify messages.
+  - `payload`: `DATA` - The payload of the message.
+  - `priority`: `QUANTITY` - The integer of the priority in a range from ... (?).
+  - `ttl`: `QUANTITY` - integer of the time to live in seconds.
+
+##### Example Parameters
+```js
+params: [{
+  from: "0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1",
+  to: "0x3e245533f97284d442460f2998cd41858798ddf04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a0d4d661997d3940272b717b1",
+  topics: ["0x776869737065722d636861742d636c69656e74", "0x4d5a695276454c39425154466b61693532"],
+  payload: "0x7b2274797065223a226d6",
+  priority: "0x64",
+  ttl: "0x64",
+}]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the message was send, otherwise `false`.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_post","params":[{"from":"0xc931d93e97ab07fe42d923478ba2465f2..","topics": ["0x68656c6c6f20776f726c64"],"payload":"0x68656c6c6f20776f726c64","ttl":0x64,"priority":0x64}],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### shh_newIdentity
+
+Creates new whisper identity in the client.
+
+##### Parameters
+none
+
+##### Returns
+
+`DATA`, 60 Bytes - the address of the new identiy.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_newIdentity","params":[],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xc931d93e97ab07fe42d923478ba2465f283f440fd6cabea4dd7a2c807108f651b7135d1d6ca9007d5b68aa497e4619ac10aa3b27726e1863c1fd9b570d99bbaf"
+}
+```
+
+***
+
+#### shh_hasIdentity
+
+Checks if the client hold the private keys for a given identity.
+
+
+##### Parameters
+
+1. `DATA`, 60 Bytes - The identity address to check.
+
+##### Example Parameters
+```js
+params: [  "0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the client holds the privatekey for that identity, otherwise `false`.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_hasIdentity","params":["0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": true
+}
+```
+
+***
+
+#### shh_newGroup
+
+Creates a new group.
+
+##### Parameters
+none
+
+##### Returns
+
+`DATA`, 60 Bytes - the address of the new group.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_newGroup","params":[],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xc65f283f440fd6cabea4dd7a2c807108f651b7135d1d6ca90931d93e97ab07fe42d923478ba2407d5b68aa497e4619ac10aa3b27726e1863c1fd9b570d99bbaf"
+}
+```
+
+***
+
+#### shh_addToGroup
+
+Adds a whisper identity to the group.
+
+##### Parameters
+
+1. `DATA`, 60 Bytes - The identity address to add to a group.
+
+##### Example Parameters
+```js
+params: [ "0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1"
+]
+```
+
+##### Returns
+
+`Boolean` - returns `true` if the identity was successfully added to the group, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_addToGroup","params":["0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": true
+}
+```
+
+***
+
+#### shh_newFilter
+
+Creates filter to notify, when client receives whisper message matching the filter options.
+
+
+##### Parameters
+
+1. `Object` - The filter options:
+  - `to`: `DATA`, 60 Bytes - (optional) Identity of the receiver. *When present it will try to decrypt any incoming message if the client holds the private key to this identity.*
+  - `topics`: `Array of DATA` - Array of `DATA` topics which the incoming message's topics should match.  You can use the following combinations:
+    - `[A, B] = A && B`
+    - `[A, [B, C]] = A && (B || C)`
+    - `[null, A, B] = ANYTHING && A && B` `null` works as a wildcard
+
+##### Example Parameters
+```js
+params: [{
+   "topics": ['0x12341234bf4b564f'],
+   "to": "0x04f96a5e25610293e42a73908e93ccc8c4d4dc0edcfa9fa872f50cb214e08ebf61a03e245533f97284d442460f2998cd41858798ddfd4d661997d3940272b717b1"
+}]
+```
+
+##### Returns
+
+`QUANTITY` - The newly created filter.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_newFilter","params":[{"topics": ['0x12341234bf4b564f'],"to": "0x2341234bf4b2341234bf4b564f..."}],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": "0x7" // 7
+}
+```
+
+***
+
+#### shh_uninstallFilter
+
+Uninstalls a filter with given id. Should always be called when watch is no longer needed.
+Additonally Filters timeout when they aren't requested with [shh_getFilterChanges](#shh_getfilterchanges) for a period of time.
+
+
+##### Parameters
+
+1. `QUANTITY` - The filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0x7" // 7
+]
+```
+
+##### Returns
+
+`Boolean` - `true` if the filter was successfully uninstalled, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_uninstallFilter","params":["0x7"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": true
+}
+```
+
+***
+
+#### shh_getFilterChanges
+
+Polling method for whisper filters. Returns new messages since the last call of this method.
+
+**Note** calling the [shh_getMessages](#shh_getmessages) method, will reset the buffer for this method, so that you won't receive duplicate messages.
+
+
+##### Parameters
+
+1. `QUANTITY` - The filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0x7" // 7
+]
+```
+
+##### Returns
+
+`Array` - Array of messages received since last poll:
+
+  - `hash`: `DATA`, 32 Bytes (?) - The hash of the message.
+  - `from`: `DATA`, 60 Bytes - The sender of the message, if a sender was specified.
+  - `to`: `DATA`, 60 Bytes - The receiver of the message, if a receiver was specified.
+  - `expiry`: `QUANTITY` - Integer of the time in seconds when this message should expire (?).
+  - `ttl`: `QUANTITY` -  Integer of the time the message should float in the system in seconds (?).
+  - `sent`: `QUANTITY` -  Integer of the unix timestamp when the message was sent.
+  - `topics`: `Array of DATA` - Array of `DATA` topics the message contained.
+  - `payload`: `DATA` - The payload of the message.
+  - `workProved`: `QUANTITY` - Integer of the work this message required before it was send (?).
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_getFilterChanges","params":["0x7"],"id":73}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc":"2.0",
+  "result": [{
+    "hash": "0x33eb2da77bf3527e28f8bf493650b1879b08c4f2a362beae4ba2f71bafcd91f9",
+    "from": "0x3ec052fc33..",
+    "to": "0x87gdf76g8d7fgdfg...",
+    "expiry": "0x54caa50a", // 1422566666
+    "sent": "0x54ca9ea2", // 1422565026
+    "ttl": "0x64", // 100
+    "topics": ["0x6578616d"],
+    "payload": "0x7b2274797065223a226d657373616765222c2263686...",
+    "workProved": "0x0"
+    }]
+}
+```
+
+***
+
+#### shh_getMessages
+
+Get all messages matching a filter. Unlike `shh_getFilterChanges` this returns all messages.
+
+##### Parameters
+
+1. `QUANTITY` - The filter id.
+
+##### Example Parameters
+```js
+params: [
+  "0x7" // 7
+]
+```
+
+##### Returns
+
+See [shh_getFilterChanges](#shh_getfilterchanges)
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"shh_getMessages","params":["0x7"],"id":73}'
+```
+
+Result see [shh_getFilterChanges](#shh_getfilterchanges)
+
+## Eth
+In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
