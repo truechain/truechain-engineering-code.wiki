@@ -954,7 +954,7 @@ Stops writing the Go runtime trace.
 
 | Client  | Method invocation                        |
 | ------- | ---------------------------------------- |
-| Console | `debug.startGoTrace(file)`               |
+| Console | `debug.stopGoTrace()`               |
 | RPC     | `{"method": "debug_stopGoTrace", "params": []}` |
 
 ### debug_traceBlock
