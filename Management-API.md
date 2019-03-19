@@ -361,7 +361,7 @@ Sets the coinbase, where mining rewards will go.
 #### Example
 
 ```
-> miner.setCoinbase("0xbea78fea68dba84363d0f9b79219ddf5991ccb2a")
+> miner.setCoinbase("0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6")
 true
 ```
 
@@ -408,6 +408,13 @@ Removes the private key with given address from memory. The account can no longe
 | ------- | ---------------------------------------- |
 | Console | `personal.lockAccount(address)`          |
 | RPC     | `{"method": "personal_lockAccount", "params": [string]}` |
+
+#### Example
+
+```
+> personal.lockAccount("0xbe7e39fa0645f6eaf501ad02318a7fda5c4df6c6")
+true
+```
 
 ### personal_newAccount
 
