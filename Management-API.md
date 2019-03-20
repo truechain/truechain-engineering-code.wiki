@@ -1244,7 +1244,7 @@ Returns the current Truechain protocol version.
 | Console | `etrue.protocolVersion`               |
 | RPC     | `{"method": "etrue_protocolVersion"}` |
 
-### etrue_sycning
+### etrue_syncing
 
 Returns an object with data about the sync status or `false`
 
