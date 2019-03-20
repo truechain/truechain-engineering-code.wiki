@@ -1,8 +1,7 @@
 # CPU Mining with Getrue
 
-At Frontier, the first release of truechain, you'll just need a) a GPU and b) an truechain client, Getrue. CPU mining will be possible but too inefficient to hold any value.
+To mine at truechain, you'll just need truechain client, Getrue. 
 
-The C++ implementation of truechain also offers a GPU miner, both as part of True(its CLI), AlethZero (its GUI) and TrueMiner (the standalone miner).
 
 _**NOTE:** Ensure your blockchain is fully synchronised with the main chain before starting to mine, otherwise you will not be mining on the main chain._
 
@@ -31,9 +30,9 @@ null
 true
 ```
 
-Note that mining for real true only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the true blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
+Note that mining for real TRUE only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the truechain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
 
-In order to earn true you must have your **coinbase** (or **coinbase**) address set. This coinbase defaults to your [primary account](https://github.com/truechain/truechain-engineering-code/wiki/Managing-your-accounts). If you don't have an coinbase address, then `Getrue --mine` or `Getrue --minefruit`will not start up.
+In order to earn TRUE you must have your **coinbase** address set. This coinbase defaults to your [primary account](https://github.com/truechain/truechain-engineering-code/wiki/Managing-your-accounts). If you don't have an coinbase address, then `Getrue --mine` or `Getrue --minefruit`will not start up.
 
 You can set your coinbase on the command line:
 
@@ -59,7 +58,7 @@ Note that your coinbase does not need to be an address of a local account, just 
 There is an option to add extra Data (32 bytes only) to your mined blocks. By convention this is interpreted as a unicode string, so you can set your short vanity tag.
 
 ```
-miner.setExtra("ΞTHΞЯSPHΞЯΞ")
+miner.setExtra("trueminer")
 ...
 debug.printBlock(131805)
 BLOCK(be465b020fdbedc4063756f0912b5a89bbb4735bd1d1df84363e05ade0195cb1): Size: 531.00 B TD: 643485290485 {
@@ -69,7 +68,7 @@ Header:
 ...
         Coinbase:           a4d8e9cae4d04b093aac82e6cd355b6b963fb7ff
         Number:             131805
-        Extra:              ΞTHΞЯSPHΞЯΞ
+        Extra:              trueminer
 ...
 }
 ```
