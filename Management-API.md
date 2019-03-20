@@ -1759,12 +1759,8 @@ result[2], 32 bytes hex encoded boundary condition ("target"), 2^256/difficulty
 #### Example
 
 ```
-> etrue.compile
-{
-  lll: function(),
-  serpent: function(),
-  solidity: function()
-}
+> etrue.getWork
+function()
 
 ```
 
