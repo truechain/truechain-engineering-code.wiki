@@ -1569,8 +1569,10 @@ Returns information about a block by hash or number
 
 | Client  | Method invocation                                          |
 | ------- | ---------------------------------------------------------- |
-| Console | `etrue.getBlock(hash or number)`                           |
-| RPC     | `{"method": "etrue_getBlock", "params": [hash or number]}` |
+| Console | `etrue.getBlock(Parameters)`                           |
+| RPC     | `{"method": "etrue_getBlock", "params": [Parameters]}` |
+
+Parameters can be  integer of a block number,or hash of a block,or the string "earliest", "latest" or "pending".
 
 #### Example
 
@@ -1623,6 +1625,63 @@ Returns information about a block by hash or number
   transactionsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
 }
 
+> etrue.getBlock("latest")
+{
+  CommitteeHash: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  SnailHash: "0x0000000000000000000000000000000000000000000000000000000000000000",
+  SnailNumber: 0,
+  difficulty: 0,
+  extraData: "0x",
+  gasLimit: 79272345,
+  gasUsed: 0,
+  hash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+  logsBloom: "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",  number: 106178,
+  parentHash: "0xbbc548feed020abba4f22a28f1f91713f1e6be80726d5e65d2ccdaaeea2d59f3",
+  receiptsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+  signs: [{
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0x4cab89f8ca069f249752c7b9fad1e003e7cbc1a75b593b03364870ad148da04f447a969d6a968b2a72c05ce170ef9236c83b5c27b2c99e171caa1a3d6c4f407e00"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0xb45a6a6fc093526a40c6949b2b6a8172b84dde26dcdc1f80abedc466bab37478136bf360b940da6faf1ac656b3c7177639d7eb6a4642813614a83424b1aae13001"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0x50581788f64cc3ca0c8e03d8dad419fd75f53d79ca71970380da86918d45479c636acb60d9c30f1a3ac9d9654c0897d256d73e46ee157542b357856b3532bb0f00"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0x40d9a42c5906118600df4e6b9fb641bc682769b6f16fe7f39529b0de8e7c4c10773132e7f790b70962a32b27fa7e178de532abeb8e91f119bcc538801f4a671401"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0xd7dec860b864e680f13ceec2ab9e977a7a1c905a26fa09679557d4665e2c38f74a5436b4d62a607e6490465295d312c7ec480fce521be3da4bbeb8c2e173501b00"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0xfd151b1ade2601125120a43a7f21284d4ae36d3c68df5d53425baa4985a32f4451906ba5860331cc98f0f093eaf24fb2bfaeef1e253b9af04b488e39f56f6e7100"
+  }, {
+      fastHash: "0xd42db5fa19c087b85df80970ad31aa5e1e93080358e210afac7d59098d0cbb73",
+      fastHeight: "0x19ec2",
+      result: 1,
+      sign: "0xfd4e6c2356095a749e686145ce537b4b5216aaf279c08cf0c5ae5b9aa06f01c307ec0817e3a43a7d4c6fbee5008d24e69a7de82572e03b6e46864290e030b20f01"
+  }],
+  size: 1255,
+  stateRoot: "0x7b89895f05fb321ad8fd4f9286c0deb848f7b09e8b1727d870521b9468d805c7",
+  switchInfos: [],
+  timestamp: 1553064924,
+  transactions: [],
+  transactionsRoot: "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"
+}
 ```
 
 ### etrue_getTransaction
