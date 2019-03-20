@@ -1914,21 +1914,6 @@ Returns information about the specified session of the committee
 }
 ```
 
-### etrue_getCommitteeNumber
-
-Return Committees number of blockNumber
-
-| Client  | Method invocation                                            |
-| ------- | ------------------------------------------------------------ |
-| Console | `etrue.getCommitteeNumber(number)`                           |
-| RPC     | `{"method": "etrue_getCommitteeNumber", "params": [number]}` |
-
-#### Example
-
-```
-> etrue.getCommitteeNumber(2)
-```
-
 ### etrue_getCurrentState
 
 Returns the current membership of the committee
