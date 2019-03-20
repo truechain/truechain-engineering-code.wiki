@@ -44,7 +44,7 @@ will give all enabled modules including the version number:
 
 
 |  [admin](#admin)   |        [debug](#debug)        |    [miner](#miner)    |   [personal](#personal)    | [Txpool](#Txpool)  | [fruitpool](#fruitpool) | [etrue](#etrue) |
-| :------: | :-----------------: | :---------: | :-----------: | :-----: | :-------: |
+| :------: | :-----------------: | :---------: | :-----------: | :-----: | :-------: | :-------: |
 | [addPeer](#admin_addPeer)  |     [backtraceAt](#debug_backtraceAt)     |  [setExtra](#miner_setExtra)   | [listAccounts](#personal_listAccounts)  | [content](#Txpool_content) |  [content](#fruitpool_content)  |  [protocolVersion](#etrue_protocolVersion)  |
 | [datadir](#admin_datadir)  |    [blockProfile](#debug_blockProfile)     | [setGasPrice](#miner_setGasPrice) |  [lockAccount](#personal_lockAccount)  | [inspect](#Txpool_inspect) |  [inspect](#fruitpool_inspect)  |  [syncing](#etrue_syncing)  |
 | [nodeInfo](#admin_nodeInfo) |     [cpuProfile](#debug_cpuProfile)      |    [start](#miner_start)    |  [newAccount](#personal_newAccount)   | [status](#Txpool_status)  |  [status](#fruitpool_status)   |  [coinbase](#etrue_coinbase)  |
