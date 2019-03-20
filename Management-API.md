@@ -43,45 +43,34 @@ will give all enabled modules including the version number:
 
 
 
-|  admin   |        debug        |    miner    |   personal    | Txpool  | fruitpool |          etrue           |
-| :------: | :-----------------: | :---------: | :-----------: | :-----: | :-------: | :----------------------: |
-| addPeer  |     backtraceAt     |  setExtra   | listAccounts  | content |  content  |     protocolVersion      |
-| datadir  |    blockProfile     | setGasPrice |  lockAccount  | inspect |  inspect  |         syncing          |
-| nodeInfo |     cpuProfile      |    start    |  newAccount   | status  |  status   |         coinbase         |
-|   pee    |      dumpBlock      |    stop     | unlockAccount |         |           |          mining          |
-| startRPC |       gcStats       | setCoinbase |     sign      |         |           |         hashrate         |
-| startWS  |     getBlockRlp     | setElection |   ecRecover   |         |           |         gasPrice         |
-| stopRPC  |       goTrace       |             |               |         |           |         accounts         |
-|  stopWS  |      memStats       |             |               |         |           |       blockNumber        |
-|          |      seedHash       |             |               |         |           |        getBalance        |
-|          |       setHead       |             |               |         |           |       getStorageAt       |
-|          | setBlockProfileRate |             |               |         |           |   getTransactionCount    |
-|          |       stacks        |             |               |         |           | getBlockTransactionCount |
-|          |   startCPUProfile   |             |               |         |           |         getCode          |
-|          |    startGoTrace     |             |               |         |           |           sign           |
-|          |   stopCPUProfile    |             |               |         |           |     sendTransaction      |
-|          |     stopGoTrace     |             |               |         |           |    sendRawTransaction    |
-|          |     traceBlock      |             |               |         |           |           call           |
-|          | traceBlockByNumber  |             |               |         |           |       estimateGas        |
-|          |  traceBlockByHash   |             |               |         |           |         getBlock         |
-|          | traceBlockFromFile  |             |               |         |           |      getTransaction      |
-|          |  traceTransaction   |             |               |         |           |  getTransactionReceipt   |
-|          |      verbosity      |             |               |         |           |         compile          |
-|          |       vmodule       |             |               |         |           |         getWork          |
-|          |  writeBlockProfile  |             |               |         |           |       defaultBlock       |
-|          |   writeMemProfile   |             |               |         |           |   pendingTransactions    |
-|          |                     |             |               |         |           |     committeeNumber      |
-|          |                     |             |               |         |           |       fruitNumber        |
-|          |                     |             |               |         |           |     rewardSnailBlock     |
-|          |                     |             |               |         |           |     snailBlockNumber     |
-|          |                     |             |               |         |           |       getCommittee       |
-|          |                     |             |               |         |           |    getCommitteeNumber    |
-|          |                     |             |               |         |           |     getCurrentState      |
-|          |                     |             |               |         |           |         getFruit         |
-|          |                     |             |               |         |           |      getRewardBlock      |
-|          |                     |             |               |         |           |         getSnall         |
-|          |                     |             |               |         |           |     snailBlockNumber     |
-|          |                     |             |               |         |           |                          |
+|  [admin](#admin)   |        [debug](#debug)        |    [miner](#miner)    |   [personal](#personal)    | [Txpool](#Txpool)  | [fruitpool](#fruitpool) |
+| :------: | :-----------------: | :---------: | :-----------: | :-----: | :-------: |
+| [addPeer](#admin_addPeer)  |     [backtraceAt](#debug_backtraceAt)     |  [setExtra](#miner_setExtra)   | [listAccounts](#personal_listAccounts)  | [content](#Txpool_content) |  [content](#fruitpool_content)  |
+| [datadir](#admin_datadir)  |    [blockProfile](#debug_blockProfile)     | [setGasPrice](#miner_setGasPrice) |  [lockAccount](#personal_lockAccount)  | [inspect](#Txpool_inspect) |  [inspect](#fruitpool_inspect)  |
+| [nodeInfo](#admin_nodeInfo) |     [cpuProfile](#debug_cpuProfile)      |    [start](#miner_start)    |  [newAccount](#personal_newAccount)   | [status](#Txpool_status)  |  [status](#fruitpool_status)   |
+|   [peers](#admin_peers)    |      [dumpBlock](#debug_dumpBlock)      |    [stop](#miner_stop)     | [unlockAccount](#personal_unlockAccount) |         |           |
+| [startRPC](#admin_startRPC) |       [gcStats](#debug_gcStats)       | [setCoinbase](#miner_setCoinbase) |     [sign](#personal_sign)      |         |           |
+| [startWS](#admin_startWS)  |     [getBlockRlp](#debug_getBlockRlp)     | [setElection](#miner_setElection) |   [ecRecover](#personal_ecRecover)   |         |           |
+| [stopRPC](#admin_stopRPC)  |       [goTrace](#debug_goTrace)       |             |               |         |           |
+|  [stopWS](#admin_stopWS)  |      [memStats](#debug_memStats)       |             |               |         |           |
+|          |      [seedHash](#debug_seedHash)       |             |               |         |           |
+|          |       [setSnailHead](#debug_setSnailHead)       |             |               |         |           |
+|          |       [setHead](#debug_setHead)       |             |               |         |           |
+|          | [setBlockProfileRate](#debug_setBlockProfileRate) |             |               |         |           |
+|          |       [stacks](#debug_stacks)        |             |               |         |           |
+|          |   [startCPUProfile](#debug_startCPUProfile)   |             |               |         |           |
+|          |    [startGoTrace](#debug_startGoTrace)     |             |               |         |           |
+|          |   [stopCPUProfile](#debug_stopCPUProfile)    |             |               |         |           |
+|          |     [stopGoTrace](#debug_stopGoTrace)     |             |               |         |           |
+|          |     [traceBlock](#debug_traceBlock)     |             |               |         |           |
+|          | [traceBlockByNumber](#debug_traceBlockByNumber)  |             |               |         |           |
+|          |  [traceBlockByHash](#debug_traceBlockByHash)   |             |               |         |           |
+|          | [traceBlockFromFile](#debug_traceBlockFromFile)  |             |               |         |           |
+|          |  [traceTransaction](#debug_traceTransaction)   |             |               |         |           |
+|          |      [verbosity](#debug_verbosity)      |             |               |         |           |
+|          |       [vmodule](#debug_vmodule)       |             |               |         |           |
+|          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |
+|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |
 
 ## Admin
 
