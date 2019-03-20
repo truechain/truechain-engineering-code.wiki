@@ -72,6 +72,15 @@ will give all enabled modules including the version number:
 |          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
 |          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [committeeNumber](#etrue_committeeNumber)  |
 |          |      |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
+|          |      |             |               |         |           |  [rewardSnailBlock](#etrue_rewardSnailBlock)  |
+|          |      |             |               |         |           |  [snailBlockNumber](#etrue_snailBlockNumber)  |
+|          |      |             |               |         |           |  [getCommittee](#etrue_getCommittee)  |
+|          |      |             |               |         |           |  [getCommitteeNumber](#etrue_getCommitteeNumber)  |
+|          |      |             |               |         |           |  [getCurrentState](#etrue_getCurrentState)  |
+|          |      |             |               |         |           |  [getFruit](#etrue_getFruit)  |
+|          |      |             |               |         |           |  [getRewardBlock](#etrue_getRewardBlock)  |
+|          |      |             |               |         |           |  [getSnall](#etrue_getSnall)  |
+|          |      |             |               |         |           |  [snailBlockNumber](#etrue_snailBlockNumber)  |
 
 ## Admin
 
