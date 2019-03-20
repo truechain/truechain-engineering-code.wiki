@@ -70,16 +70,15 @@ will give all enabled modules including the version number:
 |          |      [verbosity](#debug_verbosity)      |             |               |         |           |  [getWork](#etrue_getWork)  |
 |          |       [vmodule](#debug_vmodule)       |             |               |         |           |  [defaultBlock](#etrue_defaultBlock)  |
 |          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
-|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [committeeNumber](#etrue_committeeNumber)  |
-|          |      |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
+|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
 |          |      |             |               |         |           |  [rewardSnailBlock](#etrue_rewardSnailBlock)  |
 |          |      |             |               |         |           |  [snailBlockNumber](#etrue_snailBlockNumber)  |
 |          |      |             |               |         |           |  [getCommittee](#etrue_getCommittee)  |
-|          |      |             |               |         |           |  [getCommitteeNumber](#etrue_getCommitteeNumber)  |
+|          |      |             |               |         |           |  [committeeNumber](#etrue_committeeNumber)  |
 |          |      |             |               |         |           |  [getCurrentState](#etrue_getCurrentState)  |
 |          |      |             |               |         |           |  [getFruit](#etrue_getFruit)  |
 |          |      |             |               |         |           |  [getRewardBlock](#etrue_getRewardBlock)  |
-|          |      |             |               |         |           |  [getSnall](#etrue_getSnall)  |
+|          |      |             |               |         |           |  [getSnall](#etrue_getSnail)  |
 |          |      |             |               |         |           |  [snailBlockNumber](#etrue_snailBlockNumber)  |
 
 ## Admin
