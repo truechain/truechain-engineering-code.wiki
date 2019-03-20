@@ -1569,8 +1569,8 @@ Returns information about a block by hash or number
 
 | Client  | Method invocation                                          |
 | ------- | ---------------------------------------------------------- |
-| Console | `etrue.getBlock(hash || number)`                           |
-| RPC     | `{"method": "etrue_getBlock", "params": [hash || number]}` |
+| Console | `etrue.getBlock(hash or number)`                           |
+| RPC     | `{"method": "etrue_getBlock", "params": [hash or number]}` |
 
 #### Example
 
