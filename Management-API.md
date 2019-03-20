@@ -1788,7 +1788,7 @@ and have a from address that is one of the accounts this node manages.
 
 | Client  | Method invocation                                       |
 | ------- | ------------------------------------------------------- |
-| Console | `etrue.PendingTransactions`                             |
+| Console | `etrue.pendingTransactions`                             |
 | RPC     | `{"method": "etrue_PendingTransactions", "params": []}` |
 
 #### Example
