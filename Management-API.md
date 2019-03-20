@@ -43,34 +43,34 @@ will give all enabled modules including the version number:
 
 
 
-|  [admin](#admin)   |        [debug](#debug)        |    [miner](#miner)    |   [personal](#personal)    | [Txpool](#Txpool)  | [fruitpool](#fruitpool) |
+|  [admin](#admin)   |        [debug](#debug)        |    [miner](#miner)    |   [personal](#personal)    | [Txpool](#Txpool)  | [fruitpool](#fruitpool) | [etrue](#etrue) |
 | :------: | :-----------------: | :---------: | :-----------: | :-----: | :-------: |
-| [addPeer](#admin_addPeer)  |     [backtraceAt](#debug_backtraceAt)     |  [setExtra](#miner_setExtra)   | [listAccounts](#personal_listAccounts)  | [content](#Txpool_content) |  [content](#fruitpool_content)  |
-| [datadir](#admin_datadir)  |    [blockProfile](#debug_blockProfile)     | [setGasPrice](#miner_setGasPrice) |  [lockAccount](#personal_lockAccount)  | [inspect](#Txpool_inspect) |  [inspect](#fruitpool_inspect)  |
-| [nodeInfo](#admin_nodeInfo) |     [cpuProfile](#debug_cpuProfile)      |    [start](#miner_start)    |  [newAccount](#personal_newAccount)   | [status](#Txpool_status)  |  [status](#fruitpool_status)   |
-|   [peers](#admin_peers)    |      [dumpBlock](#debug_dumpBlock)      |    [stop](#miner_stop)     | [unlockAccount](#personal_unlockAccount) |         |           |
-| [startRPC](#admin_startRPC) |       [gcStats](#debug_gcStats)       | [setCoinbase](#miner_setCoinbase) |     [sign](#personal_sign)      |         |           |
-| [startWS](#admin_startWS)  |     [getBlockRlp](#debug_getBlockRlp)     | [setElection](#miner_setElection) |   [ecRecover](#personal_ecRecover)   |         |           |
-| [stopRPC](#admin_stopRPC)  |       [goTrace](#debug_goTrace)       |             |               |         |           |
-|  [stopWS](#admin_stopWS)  |      [memStats](#debug_memStats)       |             |               |         |           |
-|          |      [seedHash](#debug_seedHash)       |             |               |         |           |
-|          |       [setSnailHead](#debug_setSnailHead)       |             |               |         |           |
-|          |       [setHead](#debug_setHead)       |             |               |         |           |
-|          | [setBlockProfileRate](#debug_setBlockProfileRate) |             |               |         |           |
-|          |       [stacks](#debug_stacks)        |             |               |         |           |
-|          |   [startCPUProfile](#debug_startCPUProfile)   |             |               |         |           |
-|          |    [startGoTrace](#debug_startGoTrace)     |             |               |         |           |
-|          |   [stopCPUProfile](#debug_stopCPUProfile)    |             |               |         |           |
-|          |     [stopGoTrace](#debug_stopGoTrace)     |             |               |         |           |
-|          |     [traceBlock](#debug_traceBlock)     |             |               |         |           |
-|          | [traceBlockByNumber](#debug_traceBlockByNumber)  |             |               |         |           |
-|          |  [traceBlockByHash](#debug_traceBlockByHash)   |             |               |         |           |
-|          | [traceBlockFromFile](#debug_traceBlockFromFile)  |             |               |         |           |
-|          |  [traceTransaction](#debug_traceTransaction)   |             |               |         |           |
-|          |      [verbosity](#debug_verbosity)      |             |               |         |           |
-|          |       [vmodule](#debug_vmodule)       |             |               |         |           |
-|          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |
-|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |
+| [addPeer](#admin_addPeer)  |     [backtraceAt](#debug_backtraceAt)     |  [setExtra](#miner_setExtra)   | [listAccounts](#personal_listAccounts)  | [content](#Txpool_content) |  [content](#fruitpool_content)  |  [protocolVersion](#etrue_protocolVersion)  |
+| [datadir](#admin_datadir)  |    [blockProfile](#debug_blockProfile)     | [setGasPrice](#miner_setGasPrice) |  [lockAccount](#personal_lockAccount)  | [inspect](#Txpool_inspect) |  [inspect](#fruitpool_inspect)  |  [syncing](#etrue_syncing)  |
+| [nodeInfo](#admin_nodeInfo) |     [cpuProfile](#debug_cpuProfile)      |    [start](#miner_start)    |  [newAccount](#personal_newAccount)   | [status](#Txpool_status)  |  [status](#fruitpool_status)   |  [coinbase](#etrue_coinbase)  |
+|   [peers](#admin_peers)    |      [dumpBlock](#debug_dumpBlock)      |    [stop](#miner_stop)     | [unlockAccount](#personal_unlockAccount) |         |           |  [mining](#etrue_mining)  |
+| [startRPC](#admin_startRPC) |       [gcStats](#debug_gcStats)       | [setCoinbase](#miner_setCoinbase) |     [sign](#personal_sign)      |         |           |  [hashrate](#etrue_hashrate)  |
+| [startWS](#admin_startWS)  |     [getBlockRlp](#debug_getBlockRlp)     | [setElection](#miner_setElection) |   [ecRecover](#personal_ecRecover)   |         |           |  [gasPrice](#etrue_gasPrice)  |
+| [stopRPC](#admin_stopRPC)  |       [goTrace](#debug_goTrace)       |             |               |         |           |  [accounts](#etrue_accounts)  |
+|  [stopWS](#admin_stopWS)  |      [memStats](#debug_memStats)       |             |               |         |           |  [blockNumber](#etrue_blockNumber)  |
+|          |      [seedHash](#debug_seedHash)       |             |               |         |           |  [getBalance](#etrue_getBalance)  |
+|          |       [setSnailHead](#debug_setSnailHead)       |             |               |         |           |  [getStorageAt](#etrue_getStorageAt)  |
+|          |       [setHead](#debug_setHead)       |             |               |         |           |  [getTransactionCount](#etrue_getTransactionCount)  |
+|          | [setBlockProfileRate](#debug_setBlockProfileRate) |             |               |         |           |  [getBlockTransactionCount](#etrue_getBlockTransactionCount)  |
+|          |       [stacks](#debug_stacks)        |             |               |         |           |  [getCode](#etrue_getCode)  |
+|          |   [startCPUProfile](#debug_startCPUProfile)   |             |               |         |           |  [sign](#etrue_sign)  |
+|          |    [startGoTrace](#debug_startGoTrace)     |             |               |         |           |  [sendTransaction](#etrue_sendTransaction)  |
+|          |   [stopCPUProfile](#debug_stopCPUProfile)    |             |               |         |           |  [sendRawTransaction](#etrue_sendRawTransaction)  |
+|          |     [stopGoTrace](#debug_stopGoTrace)     |             |               |         |           |  [call](#etrue_call)  |
+|          |     [traceBlock](#debug_traceBlock)     |             |               |         |           |  [estimateGas](#etrue_estimateGas)  |
+|          | [traceBlockByNumber](#debug_traceBlockByNumber)  |             |               |         |           |  [getBlock](#etrue_getBlock)  |
+|          |  [traceBlockByHash](#debug_traceBlockByHash)   |             |               |         |           |  [getTransaction](#etrue_getTransaction)  |
+|          | [traceBlockFromFile](#debug_traceBlockFromFile)  |             |               |         |           |  [getTransactionReceipt](#etrue_getTransactionReceipt)  |
+|          |  [traceTransaction](#debug_traceTransaction)   |             |               |         |           |  [compile](#etrue_compile)  |
+|          |      [verbosity](#debug_verbosity)      |             |               |         |           |  [getWork](#etrue_getWork)  |
+|          |       [vmodule](#debug_vmodule)       |             |               |         |           |  [defaultBlock](#etrue_defaultBlock)  |
+|          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
+|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [committeeNumber](#etrue_committeeNumber)  |
 
 ## Admin
 
