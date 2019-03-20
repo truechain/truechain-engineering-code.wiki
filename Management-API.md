@@ -1412,7 +1412,7 @@ Returns the number of transactions in a block matching the given block number.
 
 | Client  | Method invocation                                            |
 | ------- | ------------------------------------------------------------ |
-| Console | `etrue.getBlockTransactionCountByNumber(number)`             |
+| Console | `etrue.getBlockTransactionCount(number)`             |
 | RPC     | `{"method": "etrue_getBlockTransactionCountByNumber", "params": [string]}` |
 
 #### Example
