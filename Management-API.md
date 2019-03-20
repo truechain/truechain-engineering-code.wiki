@@ -71,6 +71,7 @@ will give all enabled modules including the version number:
 |          |       [vmodule](#debug_vmodule)       |             |               |         |           |  [defaultBlock](#etrue_defaultBlock)  |
 |          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
 |          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [committeeNumber](#etrue_committeeNumber)  |
+|          |      |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
 
 ## Admin
 
