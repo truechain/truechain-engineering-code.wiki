@@ -54,23 +54,23 @@ will give all enabled modules including the version number:
 | [stopRPC](#admin_stopRPC)  |       [goTrace](#debug_goTrace)       |             |               |         |           |  [accounts](#etrue_accounts)  |
 |  [stopWS](#admin_stopWS)  |      [memStats](#debug_memStats)       |             |               |         |           |  [blockNumber](#etrue_blockNumber)  |
 |          |      [seedHash](#debug_seedHash)       |             |               |         |           |  [getBalance](#etrue_getBalance)  |
-|          |       [setSnailHead](#debug_setSnailHead)       |             |               |         |           |  [getStorageAt](#etrue_getStorageAt)  |
-|          |       [setHead](#debug_setHead)       |             |               |         |           |  [getTransactionCount](#etrue_getTransactionCount)  |
-|          | [setBlockProfileRate](#debug_setBlockProfileRate) |             |               |         |           |  [getBlockTransactionCount](#etrue_getBlockTransactionCount)  |
-|          |       [stacks](#debug_stacks)        |             |               |         |           |  [getCode](#etrue_getCode)  |
-|          |   [startCPUProfile](#debug_startCPUProfile)   |             |               |         |           |  [sign](#etrue_sign)  |
-|          |    [startGoTrace](#debug_startGoTrace)     |             |               |         |           |  [sendTransaction](#etrue_sendTransaction)  |
-|          |   [stopCPUProfile](#debug_stopCPUProfile)    |             |               |         |           |  [sendRawTransaction](#etrue_sendRawTransaction)  |
-|          |     [stopGoTrace](#debug_stopGoTrace)     |             |               |         |           |  [call](#etrue_call)  |
-|          |     [traceBlock](#debug_traceBlock)     |             |               |         |           |  [estimateGas](#etrue_estimateGas)  |
-|          | [traceBlockByNumber](#debug_traceBlockByNumber)  |             |               |         |           |  [getBlock](#etrue_getBlock)  |
-|          |  [traceBlockByHash](#debug_traceBlockByHash)   |             |               |         |           |  [getTransaction](#etrue_getTransaction)  |
-|          | [traceBlockFromFile](#debug_traceBlockFromFile)  |             |               |         |           |  [getTransactionReceipt](#etrue_getTransactionReceipt)  |
-|          |  [traceTransaction](#debug_traceTransaction)   |             |               |         |           |  [compile](#etrue_compile)  |
-|          |      [verbosity](#debug_verbosity)      |             |               |         |           |  [getWork](#etrue_getWork)  |
-|          |       [vmodule](#debug_vmodule)       |             |               |         |           |  [defaultBlock](#etrue_defaultBlock)  |
-|          |  [writeBlockProfile](#debug_writeBlockProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
-|          |   [writeMemProfile](#debug_writeMemProfile)   |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
+|          |       [setHead](#debug_setHead)       |             |               |         |           |  [getStorageAt](#etrue_getStorageAt)  |
+|          |       [setBlockProfileRate](#debug_setBlockProfileRate)       |             |               |         |           |  [getTransactionCount](#etrue_getTransactionCount)  |
+|          | [stacks](#debug_stacks) |             |               |         |           |  [getBlockTransactionCount](#etrue_getBlockTransactionCount)  |
+|          |       [startCPUProfile](#debug_startCPUProfile)        |             |               |         |           |  [getCode](#etrue_getCode)  |
+|          |   [startGoTrace](#debug_startGoTrace)   |             |               |         |           |  [sign](#etrue_sign)  |
+|          |    [stopCPUProfile](#debug_stopCPUProfile)     |             |               |         |           |  [sendTransaction](#etrue_sendTransaction)  |
+|          |   [stopGoTrace](#debug_stopGoTrace)    |             |               |         |           |  [sendRawTransaction](#etrue_sendRawTransaction)  |
+|          |     [traceBlock](#debug_traceBlock)     |             |               |         |           |  [call](#etrue_call)  |
+|          |     [traceBlockByNumber](#debug_traceBlockByNumber)     |             |               |         |           |  [estimateGas](#etrue_estimateGas)  |
+|          | [traceBlockByHash](#debug_traceBlockByHash)  |             |               |         |           |  [getBlock](#etrue_getBlock)  |
+|          |  [traceBlockFromFile](#debug_traceBlockFromFile)   |             |               |         |           |  [getTransaction](#etrue_getTransaction)  |
+|          | [traceTransaction](#debug_traceTransaction)  |             |               |         |           |  [getTransactionReceipt](#etrue_getTransactionReceipt)  |
+|          |  [verbosity](#debug_verbosity)   |             |               |         |           |  [compile](#etrue_compile)  |
+|          |      [vmodule](#debug_vmodule)      |             |               |         |           |  [getWork](#etrue_getWork)  |
+|          |       [writeBlockProfile](#debug_writeBlockProfile)       |             |               |         |           |  [defaultBlock](#etrue_defaultBlock)  |
+|          |  [writeMemProfile](#debug_writeMemProfile) |             |               |         |           |  [pendingTransactions](#etrue_pendingTransactions)  |
+|          |      |             |               |         |           |  [fruitNumber](#etrue_fruitNumber)  |
 |          |      |             |               |         |           |  [rewardSnailBlock](#etrue_rewardSnailBlock)  |
 |          |      |             |               |         |           |  [snailBlockNumber](#etrue_snailBlockNumber)  |
 |          |      |             |               |         |           |  [getCommittee](#etrue_getCommittee)  |
@@ -892,24 +892,14 @@ Fetches and retrieves the seed hash of the block by number
 | Console | `debug.seedHash(number, [options])`      |
 | RPC     | `{"method": "debug_seedHash", "params": [number]}` |
 
-### debug_setSnailHead
+### debug_setHead
 
 Sets the current head of the local snail chain by snailBlock number. **Note**, this is a destructive action and may severely damage your snail chain. Use with *extreme* caution.
 
 | Client  | Method invocation                        |
 | ------- | ---------------------------------------- |
-| Go      | `debug.SetSnailHead(number uint64)`      |
-| Console | `debug.setSnailHead(number)`             |
-| RPC     | `{"method": "debug_setSnailHead", "params": [number]}` |
-
-### debug_setHead
-
-Sets the current head of the local chain by block number. **Note**, this is a destructive action and may severely damage your chain. Use with *extreme* caution.
-
-| Client  | Method invocation                        |
-| ------- | ---------------------------------------- |
-| Go      | `debug.SetHead(number uint64)`           |
-| Console | `debug.setHead(number)`                  |
+| Go      | `debug.SetHead(number uint64)`      |
+| Console | `debug.setHead(number)`             |
 | RPC     | `{"method": "debug_setHead", "params": [number]}` |
 
 ### debug_setBlockProfileRate
