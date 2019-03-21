@@ -2311,8 +2311,7 @@ return the fast block position where the given snail block is rewarded
 ##### Example Parameters
 ```js
 params: [
-  "0x15",
-  false
+  "0x15"
 ]
 ``` 
 
@@ -2343,7 +2342,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getRewardBlock", "params":["0x15",false],"id":100}'
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getRewardBlock", "params":["0x15"],"id":100}'
 
 // Result
 {
