@@ -2349,8 +2349,8 @@ get snail block by number
 
 
 ##### Parameters
-1. `QUANTITY` - integer of the snail block number
-2  `Boolean` -  whether show fruits in snail block  
+1. `QUANTITY` - integer of the snail block number,or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+2. `Boolean` -  whether show fruits in snail block
 
 ##### Example Parameters
 ```js
