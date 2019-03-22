@@ -902,6 +902,8 @@ Sets the current head of the local snail chain by snailBlock number. **Note**, t
 | Console | `debug.setHead(number)`             |
 | RPC     | `{"method": "debug_setHead", "params": [number]}` |
 
+warn: it may cause the console quit and may destory the database,just for debug and test.
+
 ### debug_setBlockProfileRate
 
 Sets the rate (in samples/sec) of goroutine block profile data collection. A non-zero rate enables block profiling, setting it to zero stops the profile. Collected profile data can be written using `debug_writeBlockProfile`.
