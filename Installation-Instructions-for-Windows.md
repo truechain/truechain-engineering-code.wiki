@@ -42,8 +42,8 @@ Then that means that the `setx` command will fail, and proceeding will truncate 
 ```
 if the step 8 ran error, can execute the next commands:
 ```
-C:\Users\xxx> mkdir -p $GOPATH/src/golang.org/x/
-C:\Users\xxx> cd $GOPATH/src/golang.org/x/
+C:\Users\xxx> mkdir -p "%GOPATH%"/src/golang.org/x/
+C:\Users\xxx> cd "%GOPATH%"/src/golang.org/x/
 C:\Users\xxx> git clone https://github.com/golang/net.git net
 C:\Users\xxx> go install net
 ```
