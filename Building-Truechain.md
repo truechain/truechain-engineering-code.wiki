@@ -7,4 +7,5 @@ your platform.
 * [Installation Instructions for Windows](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Windows)
 * Installation Instructions for Linux/Unix
   * [Ubuntu](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Ubuntu)
+  * [Centos](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Centos)
 * Usage instructions for Docker
