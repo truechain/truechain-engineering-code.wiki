@@ -73,7 +73,7 @@ Header:
 }
 ```
 
-You can check your hashrate with miner.hashrate, the result is in H/s (Hash operations per second).
+You can check your hashrate with miner.getHashRate(), the result is in H/s (Hash operations per second).
 
 ```
 > miner.getHashRate()
