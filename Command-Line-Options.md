@@ -125,7 +125,8 @@ MINER OPTIONS:
   --minefruit               only mine fruit
   --minerthreads value      Number of CPU threads to use for mining (default: 8)
   --coinbase value          Public address for block mining rewards (default = first account created) (default: "0")
-  --targetgaslimit value    Target gas limit sets the artificial target gas floor for the blocks to mine (default: 10000000)
+  --gastarget value         Target gas floor for fast block (default: 12000000)
+  --gaslimit value          Target gas ceiling for fast block (default: 16000000)
   --gasprice "1000000"      Minimal gas price to accept for transactions by other nodes 
   --extradata value         Block extra data set by the miner (default = client version)
   
