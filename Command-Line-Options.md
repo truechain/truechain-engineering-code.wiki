@@ -129,6 +129,7 @@ MINER OPTIONS:
   --gaslimit value          Target gas ceiling for fast block (default: 16000000)
   --gasprice "1000000"      Minimal gas price to accept for transactions by other nodes 
   --extradata value         Block extra data set by the miner (default = client version)
+  --remote                  Enable remote mining
   
 GAS PRICE ORACLE OPTIONS:
   --gpoblocks value      Number of recent blocks to check for gas prices (default: 20)
