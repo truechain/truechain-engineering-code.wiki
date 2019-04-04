@@ -209,6 +209,10 @@
         - [Parameters](#parameters-49)
         - [Returns](#returns-49)
         - [Example](#example-49)
+      - [etrue_getDataset](#etrue_getDataset)
+        - [Parameters](#parameters-50)
+        - [Returns](#returns-50)
+        - [Example](#example-50)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -328,6 +332,7 @@ The examples also do not include the URL/IP & port combination which must be the
 |      [getRewardBlock](#etrue_getRewardBlock)      |- |
 |         [getSnailBlockByNumber](#etrue_getSnailBlockByNumber)    | -  |
 |         [getSnailBlockByHash](#etrue_getSnailBlockByHash)    | -   |
+|         [getDataset](#etrue_getDataset)    | -   |
 |                            |
 
 
@@ -1746,9 +1751,10 @@ none
 ##### Returns
 
 `Array` - Array with the following properties:
-  1. `DATA`, 32 Bytes - current block header pow-hash
+  1. `DATA`, 32 Bytes - current snailBlock header without nonce
   2. `DATA`, 32 Bytes - the seed hash used for the DAG.
-  3. `DATA`, 32 Bytes - the boundary condition ("target"), 2^256 / difficulty.
+  3. `DATA`, 32 Bytes - the boundary condition ("target"), 2^256 / fruit difficulty.
+  4. `DATA`, 32 Bytes - the boundary condition ("target"), 2^256 / snailBlock difficulty.
 
 ##### Example
 ```js
@@ -1757,13 +1763,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getWork","params":[],"id":
 
 // Result
 {
-  "id":1,
-  "jsonrpc":"2.0",
-  "result": [
-      "0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
-      "0x5EED00000000000000000000000000005EED0000000000000000000000000000",
-      "0xd1ff1c01710000000000000000000000d1ff1c01710000000000000000000000"
-    ]
+	"jsonrpc": "2.0",
+	"id": 73,
+	"result": ["0xbcdcb8533dcf88b736f5b44f777250922f0f0472d4dd34a5a1b445a0c47aceed", "58bc067579760d307143ec1cd416eb3814110d29bf21aba0cd18586e2f038791", "0x0000000000000000000000000000000000000000000000000000000000000064", "0x0000000000000000000000000000000000000000000000000000000000002710"]
 }
 ```
 
@@ -2449,6 +2451,37 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getSnailBlockByHash", "pa
 // Result
  See [etrue_getSnailBlockByNumber](#etrue_getSnailBlockByNumber)
 
+***
+
+#### etrue_getDataset
+
+the Minverva algorithm calculates the required source of dataset, and updates the dataset every 12,000
+
+
+##### Parameters
+
+none
+
+
+##### Returns
+
+[null,null,null,null,null,null....,null].
+-when snailBlock number exceed 12000, return not nil 
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getDataset", "params":[],"id":100}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 100,
+	"result": {
+		  [null, null, null, null, ......, null, null]
+	}
+}
+```
 
 ## Eth
 In order for more developers to participate in the truechain ecosystem and be friendly to developers, truechain is compatible with ethereum. Please refer to the instructions of [ethereum](https://github.com/ethereum/wiki/wiki/JSON-RPC) for detailed rules of use
