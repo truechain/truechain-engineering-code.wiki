@@ -7,3 +7,4 @@ Main entry points:
 * [Managing Accounts](https://github.com/truechain/truechain-engineering-code/wiki/Managing-your-accounts)
 * [Command Line Options](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options)
 * [Developers' Guide](https://github.com/truechain/truechain-engineering-code/wiki/Developers-Guide)
+* [JSON RPC API](https://github.com/truechain/truechain-engineering-code/wiki/RPC-API)
