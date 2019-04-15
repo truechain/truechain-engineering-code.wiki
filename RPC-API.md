@@ -363,7 +363,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"web3_clientVersion","params":[],
 {
   "id":67,
   "jsonrpc":"2.0",
-  "result": "Mist/v0.9.3/darwin/go1.4.1"
+  "result": "Getrue/v1.1.0-unstable-d4c05e98/linux-amd64/go1.10"
 }
 ```
 
@@ -415,11 +415,9 @@ none
 ##### Returns
 
 `String` - The current network id.
-- `"1"`: Truechain Mainnet
-- `"2"`: Morden Testnet  (deprecated)
-- `"3"`: Ropsten Testnet
-- `"4"`: Rinkeby Testnet
-- `"42"`: Kovan Testnet
+- `"19330"`: Truechain Mainnet
+- `"18928"`: Testnet
+- `"100"`:   Devnet
 
 ##### Example
 ```js
@@ -509,7 +507,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_protocolVersion","params":
 {
   "id":67,
   "jsonrpc": "2.0",
-  "result": "0x54"
+  "result": "0x3f"
 }
 ```
 
