@@ -507,7 +507,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_protocolVersion","params":
 {
   "id":67,
   "jsonrpc": "2.0",
-  "result": "0x3f"
+  "result": "0x40"
 }
 ```
 
