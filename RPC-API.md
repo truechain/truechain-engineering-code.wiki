@@ -524,9 +524,14 @@ none
 ##### Returns
 
 `Object|Boolean`, An object with sync status data or `FALSE`, when not syncing:
-  - `startingBlock`: `QUANTITY` - The block at which the import started (will only be reset, after the sync reached his head)
-  - `currentBlock`: `QUANTITY` - The current block, same as etrue_blockNumber
-  - `highestBlock`: `QUANTITY` - The estimated highest block
+  - `currentFastBlock`: `QUANTITY` -current block number(fastchain)
+  - `currentSnailBlock`: `QUANTITY` -current block number(snailchain)
+  - `highestFastBlock`: `QUANTITY` - already highest block number(fastchain)
+  - `highestSnailBlock`: `QUANTITY` -already highest block number(snailchain)
+  - `knownStates`:  `String` -already know state 
+  - `pulledStates`: `String` -already complete state
+  - `startingFastBlock`: `QUANTITY` -start sync block number(fastchain)
+  - `startingSnailBlock`: `QUANTITY` -start sync block number(snailchain)
 
 ##### Example
 ```js
@@ -535,13 +540,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_syncing","params":[],"id":
 
 // Result
 {
-  "id":1,
-  "jsonrpc": "2.0",
-  "result": {
-    startingBlock: '0x384',
-    currentBlock: '0x386',
-    highestBlock: '0x454'
-  }
+	"jsonrpc": "2.0",
+	"id": 1,
+	"result": {
+		"currentFastBlock": "0x2e9a",
+		"currentSnailBlock": "0xab",
+		"highestFastBlock": "0x3a3d2",
+		"highestSnailBlock": "0xab7",
+		"knownStates": "0x0",
+		"pulledStates": "0x0",
+		"startingFastBlock": "0x2e98",
+		"startingSnailBlock": "0x0"
+	}
 }
 // Or when not syncing
 {
@@ -654,7 +664,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_gasPrice","params":[],"id"
 {
   "id":73,
   "jsonrpc": "2.0",
-  "result": "0x09184e72a000" // 10000000000000
+  "result": "0xf4240" // 1000000
 }
 ```
 
@@ -1088,7 +1098,7 @@ When transaction contain payer or fee,Creates new message call transaction or a 
 
 ##### Example Parameters
 ```js
-params: ["0xd46e8dd67c5d32be8d46e8dd67c5d32be8058bb8eb970870f072445675058bb8eb970870f072445675"]
+params: ["0xf8c60183989680834c4b4094bea78fea68dba84363d0f9b79219ddf5991ccb2a880de0b6b3a76400008094cfb7ec3ac64a3afde043a5b32212d0b9c25b5d808081eba07cc4b8300a8ab6a7d6aee713f6dc61311848bf827794c370873ca334e7cc2cc1a05cd365ffc46cada820911e3c11123e36245ed1cec7943038632715a89a421b0281eca037d6e60016bd70371fd45a2fadd63f8824b34331f2cb5f7fe69f04df7f6d9caea04e05dda8cffa3e453aa474f955eef97fe63e9c9721860aaea379a0ace111fd16"]
 ```
 
 ##### Returns
@@ -1106,7 +1116,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_sendTrueRawTransaction","p
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331"
+  "result": "0xc7509ef7672e1c1d59cec2854d3d074d442984382bd03c665c2e82ebfdacc25e"
 }
 ```
 
@@ -1217,7 +1227,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockByHash","params":["0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331", true],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockByHash","params":["0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d15273312", true],"id":1}'
 
 // Result
 {
