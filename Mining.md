@@ -135,9 +135,7 @@ Math.floor(etrue / 3600.) + "h " + Math.floor((etrue % 3600)/60) + "m " +  Math.
 
 ## Hardware
 
-The GPU miner is implemented in OpenCL
-
-To get openCL for your chipset and platform, try:
+The GPU miner is implemented in OpenCL，to get openCL for your chipset and platform, try:
 * [AMD SDK openCL](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk)
 * [NVIDIA CUDA openCL](https://developer.nvidia.com/cuda-downloads)
 
@@ -162,11 +160,11 @@ git clone https://github.com/truechain/trueminer.git
 To  miner with `getrue`:
 
 ```
-wget https://github.com/truechain/truechain-engineering-code/releases/download/v1.0.1/getrue-linux-amd64-1.0.1-c617168.tar.gz
-tar -zxvf getrue-linux-amd64-1.0.1-c617168.tar.gz
+wget https://github.com/truechain/truechain-engineering-code/releases/download/v1.0.2/getrue-linux-amd64-1.0.2-xxx.tar.gz
+tar -zxvf getrue-linux-amd64-1.0.2-xxx.tar.gz
 
 ```
- `getrue`  have use the latest code to build [getrue release branch code](https://github.com/truechain/truechain-engineering-code.git),the releases/download/v1.0.1 not supprot the stratum 
+Note: getrue v1.0.2 will release a few days later, and the releases/download/v1.0.1 does not support the remote mining mode. So now you have to build `getrue` from latest [getrue release branch code](https://github.com/truechain/truechain-engineering-code/commits/release/1.0),
 
 To install and build GPU `trueminer` from source:
 
@@ -198,7 +196,7 @@ To set up GPU mining you need a coinbase account. It can be an account created l
 
 ### Using trueminer with getrue  on solo mode 
 
-* trueminer solo CPU mode
+* trueminer solo mode using CPU
 
 ```
 ./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
@@ -206,7 +204,7 @@ trueminer --cpu -P http://hostname:port
 
 ```
 
-* trueminer solo GPU mode 
+* trueminer solo mode using GPU 
 
 ```
 ./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
@@ -219,9 +217,9 @@ trueminer will find get on any port. Note that you need to set the param with `h
 
 Also note that you do **have** need to give `getrue` the `--mine` option to start the miner , and also need use `--remote` to suport remote getwork . 
 
-Use `trueminer -H ` get trueminer  a full list of available command
+Use `trueminer -H ` get trueminer  a full list of available commands.
 
-If the default for `trueminer` does not work try to specify the OpenCL device with: `--opencl-device X` where X is 0, 1, 2, etc.
+If the default command `trueminer` does not work, try to specify the OpenCL device with: `--opencl-device X` where X is 0, 1, 2, etc.
 When running `trueminer` with `-M` (benchmark), you should see something like:
 
     Benchmarking on platform: { "platform": "NVIDIA CUDA", "device": "GeForce GTX 750 Ti", "version": "OpenCL 1.1 CUDA" }
@@ -230,18 +228,18 @@ When running `trueminer` with `-M` (benchmark), you should see something like:
     Benchmarking on platform: { "platform": "Apple", "device": "Intel(R) Xeon(R) CPU E5-1620 v2 @ 3.70GHz", "version": "OpenCL 1.2 " }
 
 
-### Using trueminer with getrue on pool stratum mode 
+### Using trueminer with getrue on stratum mode 
 
-* trueminer pool of stratum  CPU mode
+* trueminer stratum mode using CPU
 ```
 trueminer --cpu -P stratum+tcp://WALLET.WORKER@hostname:port
 ```
 
-* trueminer pool of stratum GPU mode
+* trueminer stratum mode using GPU
 ```
 trueminer -G -P stratum+tcp://WALLET.WORKER@hostname:port
 ```
-`trueminer` use stratum protocl to connect the pool , the  **hostname:port** is pool hostname and port
+`trueminer` use stratum protocl to connect the mining pool , the  **hostname:port** is pool hostname and port
 
 **Note** hashrate info is not available in `getrue` ,you have use  `trueminer`need add params  `-R`. 
 
