@@ -201,7 +201,7 @@ To set up GPU mining you need a coinbase account. It can be an account created l
 
 ### Using trueminer with getrue 
 
-*trueminer solo CPU mode
+* trueminer solo CPU mode
 
 ```
 ./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
@@ -217,7 +217,7 @@ trueminer -G -P http://hostname:port
 
 ```
 
-*trueminer stratum  CPU mode
+* trueminer stratum  CPU mode
 ```
 ./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
 trueminer --cpu -P stratum+tcp://WALLET.WORKER@hostname:port
