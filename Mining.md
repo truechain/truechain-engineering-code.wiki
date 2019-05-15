@@ -135,11 +135,7 @@ Math.floor(etrue / 3600.) + "h " + Math.floor((etrue % 3600)/60) + "m " +  Math.
 
 ## Hardware
 
-The algorithm is memory hard and in order to fit the DAG into memory, it needs 1-2GB of RAM on each GPU. If you get ` Error GPU mining. GPU memory fragmentation?` you havent got enough memory.
-
 The GPU miner is implemented in OpenCL
-
-not suport ASICs and FPGAs  therefore discouraged. 
 
 To get openCL for your chipset and platform, try:
 * [AMD SDK openCL](http://developer.amd.com/tools-and-sdks/opencl-zone/amd-accelerated-parallel-processing-app-sdk)
@@ -155,9 +151,9 @@ apt-get install nvidia-418 nvidia-418-dev nvidia-opencl-dev nvidia-opencl-icd-41
 
 ## Mining  Software
 
-The official Frontier release of `getrue` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/truechain/trueminer), Getrue however can be used in conjunction with `trueminer`, using the standalone miner as workers and `getrue` as scheduler communicating via [JSON-RPC](https://github.com/truechain/truechain-engineering-code/wiki/RPC-API). 
+The official release of `getrue` only supports a CPU miner natively. We are working on a [GPU miner](https://github.com/truechain/trueminer), Getrue however can be used in conjunction with `trueminer`, using the standalone miner as workers and `getrue` as scheduler communicating via [JSON-RPC](https://github.com/truechain/truechain-engineering-code/wiki/RPC-API). 
 
-On Linux:
+Trueminer 0n Linux:
 ```
 git clone https://github.com/truechain/trueminer.git
 ```
@@ -170,6 +166,7 @@ wget https://github.com/truechain/truechain-engineering-code/releases/download/v
 tar -zxvf getrue-linux-amd64-1.0.1-c617168.tar.gz
 
 ```
+ `getrue`  have use the latest code to build [getrue release branch code](https://github.com/truechain/truechain-engineering-code.git),the releases/download/v1.0.1 not supprot the stratum 
 
 To install and build GPU `trueminer` from source:
 
@@ -199,7 +196,7 @@ The detail `trueminer` install  [trueminer readme.md](https://github.com/truecha
 
 To set up GPU mining you need a coinbase account. It can be an account created locally or remotely. 
 
-### Using trueminer with getrue 
+### Using trueminer with getrue  on solo mode 
 
 * trueminer solo CPU mode
 
@@ -217,25 +214,10 @@ trueminer -G -P http://hostname:port
 
 ```
 
-* trueminer stratum  CPU mode
-```
-./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
-trueminer --cpu -P stratum+tcp://WALLET.WORKER@hostname:port
+`getrue` communicates with getrue on port 8888 . You also can change this by giving the [`--rpcport` option](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options)  to `getrue`.
+trueminer will find get on any port. Note that you need to set the param with `hostname:port` to connect the `getrue` . 
 
-```
-
-* trueminer stratum GPU mode
-```
-./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
-trueminer -G -P stratum+tcp://WALLET.WORKER@hostname:port
-
-```
-
-
-`gtrue` communicates with getrue on port 8888 (the default RPC port in geth). You can change this by giving the [`--rpcport` option](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options) to `getrue`.
-trueminer will find get on any port. Note that you need to set the CORS header with `hostname:port`. 
-
-Also note that you do **not** need to give `getrue` the `--mine` option or start the miner , and also need use  `--remote` to suport remote getwork . 
+Also note that you do **have** need to give `getrue` the `--mine` option to start the miner , and also need use `--remote` to suport remote getwork . 
 
 Use `trueminer -H ` get trueminer  a full list of available command
 
@@ -248,5 +230,18 @@ When running `trueminer` with `-M` (benchmark), you should see something like:
     Benchmarking on platform: { "platform": "Apple", "device": "Intel(R) Xeon(R) CPU E5-1620 v2 @ 3.70GHz", "version": "OpenCL 1.2 " }
 
 
-**Note** hashrate info is not available in `getrue` when GPU mining. Check your hashrate with `trueminer`, `miner.hashrate` will always report 0 , so the  `trueminer`need add params  `-R`. 
+### Using trueminer with getrue on pool stratum mode 
+
+* trueminer pool of stratum  CPU mode
+```
+trueminer --cpu -P stratum+tcp://WALLET.WORKER@hostname:port
+```
+
+* trueminer pool of stratum GPU mode
+```
+trueminer -G -P stratum+tcp://WALLET.WORKER@hostname:port
+```
+`trueminer` use stratum protocl to connect the pool , the  **hostname:port** is pool hostname and port
+
+**Note** hashrate info is not available in `getrue` ,you have use  `trueminer`need add params  `-R`. 
 
