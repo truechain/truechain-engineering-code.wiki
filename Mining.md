@@ -196,10 +196,23 @@ To set up GPU mining you need a coinbase account. It can be an account created l
 
 ### Using trueminer with getrue  on solo mode 
 
+* start `getrue` to support remote mining
+
+```
+./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 0.0.0.0 --rpcapi "etrue,net,web3,miner" --mine --remote --coinbase <coinbase> console
+```
+
+`getrue` will listen all ip address when giving `--rpcaddr 0.0.0.0`, you can give the exact ip address that want miner to connect, or `--rpcaddr 127.0.01` only allow the miner running on the host to connect `getrue`.
+
+`trueminer` communicates with `getrue` on port 8545 . You also can change port by giving the [rpcport option](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options)  to `getrue`.
+
+trueminer will find getrue on any port. Note that you need to set the param with `hostname:port` to connect the `getrue` . 
+
+Also note that you do **have** need to give `getrue` the `--mine` option to start the miner , and also need use `--remote` to support remote getwork . 
+
 * trueminer solo mode using CPU
 
 ```
-./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
 trueminer --cpu -P http://hostname:port
 
 ```
@@ -207,17 +220,11 @@ trueminer --cpu -P http://hostname:port
 * trueminer solo mode using GPU 
 
 ```
-./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 127.0.0.1 --rpcport 8888 --rpcapi "etrue,net,web3,personal,admin,miner" --mine --remote -etherbase<coinbase> ----gcmode "archive" console
 trueminer -G -P http://hostname:port
 
 ```
 
-`getrue` communicates with getrue on port 8888 . You also can change this by giving the [`--rpcport` option](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options)  to `getrue`.
-trueminer will find get on any port. Note that you need to set the param with `hostname:port` to connect the `getrue` . 
-
-Also note that you do **have** need to give `getrue` the `--mine` option to start the miner , and also need use `--remote` to suport remote getwork . 
-
-Use `trueminer -H ` get trueminer  a full list of available commands.
+Use `trueminer -H ` get trueminer a full list of available commands.
 
 If the default command `trueminer` does not work, try to specify the OpenCL device with: `--opencl-device X` where X is 0, 1, 2, etc.
 When running `trueminer` with `-M` (benchmark), you should see something like:
