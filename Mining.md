@@ -160,11 +160,10 @@ git clone https://github.com/truechain/trueminer.git
 To  miner with `getrue`:
 
 ```
-wget https://github.com/truechain/truechain-engineering-code/releases/download/v1.0.2/getrue-linux-amd64-1.0.2-xxx.tar.gz
-tar -zxvf getrue-linux-amd64-1.0.2-xxx.tar.gz
+wget https://github.com/truechain/truechain-engineering-code/releases/download/v1.0.2/getrue-linux-amd64-1.0.2-758c849.tar.gz
+tar -zxvf getrue-linux-amd64-1.0.2-758c849.tar.gz
 
 ```
-Note: getrue v1.0.2 will release a few days later, and the releases/download/v1.0.1 does not support the remote mining mode. So now you have to build `getrue` from latest [getrue release branch code](https://github.com/truechain/truechain-engineering-code/commits/release/1.0),
 
 To install and build GPU `trueminer` from source:
 
@@ -199,7 +198,7 @@ To set up GPU mining you need a coinbase account. It can be an account created l
 * start `getrue` to support remote mining
 
 ```
-./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 0.0.0.0 --rpcapi "etrue,net,web3,miner" --mine --remote --coinbase <coinbase> console
+./getrue  --datadir ./data --config ./data/config  --rpc --rpcaddr 0.0.0.0 --rpcapi "etrue,:net,web3,miner" --mine --remote --coinbase <coinbase> console
 ```
 
 `getrue` will listen all ip address when giving `--rpcaddr 0.0.0.0`, you can give the exact ip address that want miner to connect, or `--rpcaddr 127.0.01` only allow the miner running on the host to connect `getrue`.
