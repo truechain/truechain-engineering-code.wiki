@@ -7,11 +7,11 @@ _**NOTE:** Ensure your blockchain is fully synchronised with the main chain befo
 
 When you start up your truechain node with `getrue` it is not mining by default. To start it in mining mode, you use the `--mine` [command line option](https://github.com/truechain/truechain-engineering-code/wiki/Command-Line-Options). The `-minerthreads` parameter can be used to set the number parallel mining threads (defaulting to the total number of processor cores). 
 
-`Getrue --mine --minerthreads=4`
+`getrue --mine --minerthreads=4`
 
 only mine fruit
 
-`Getrue --minefruit --minerthreads=4`
+`getrue --minefruit --minerthreads=4`
 
 You can also start and stop CPU mining at runtime using the console. `miner.start` takes an optional parameter for the number of miner threads.
 
@@ -37,14 +37,12 @@ In order to earn TRUE you must have your **coinbase** address set. This coinbase
 You can set your coinbase on the command line:
 
 ```
-getrue --coinbase 1 --mine  2>> getrue.log // 1 is index: second account by creation order OR
 getrue --coinbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --mine 2>> getrue.log
 ```
 
 or
 
 ```
-getrue --coinbase 1 --minefruit  2>> getrue.log // 1 is index: second account by creation order OR
 getrue --coinbase '0xa4d8e9cae4d04b093aac82e6cd355b6b963fb7ff' --minefruit 2>> getrue.log
 ```
 
@@ -66,7 +64,7 @@ NoNonce: ee48752c3a0bfe3d85339451a5f3f411c21c8170353e450985e1faab0a9ac4cc
 Header:
 [
 ...
-        Coinbase:           a4d8e9cae4d04b093aac82e6cd355b6b963fb7ff
+        Miner:           a4d8e9cae4d04b093aac82e6cd355b6b963fb7ff
         Number:             131805
         Extra:              trueminer
 ...
@@ -164,6 +162,8 @@ wget https://github.com/truechain/truechain-engineering-code/releases/download/v
 tar -zxvf getrue-linux-amd64-1.0.2-758c849.tar.gz
 
 ```
+the detail 'getrue' you can reference CPU mine 
+
 
 To install and build GPU `trueminer` from source:
 
