@@ -1,5 +1,5 @@
-# CPU Mining with Getrue
-
+# CPU Mining with Getrue 
+#### CPU_Mining
 To mine at truechain, you'll just need truechain client, Getrue. 
 
 
@@ -162,7 +162,7 @@ wget https://github.com/truechain/truechain-engineering-code/releases/download/v
 tar -zxvf getrue-linux-amd64-1.0.2-758c849.tar.gz
 
 ```
-the detail 'getrue' you can reference CPU mine 
+the detail 'getrue' you can reference [CPU_mine](#CPU_Mining) 
 
 
 To install and build GPU `trueminer` from source:
