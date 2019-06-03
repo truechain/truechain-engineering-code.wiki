@@ -506,7 +506,7 @@ The transaction is the same argument as for `etrue_sendTransaction` and contains
 #### Examples
 
 ```
-> var tx = {from: "0x391694e7e0b0cce554cb130d723a9d27458f9298", to: "0xafa3f8684e54059998bc3a7b0d2b0da075154d66", value: web3.toWei(1.23, "ether")}
+> var tx = {from: "0x391694e7e0b0cce554cb130d723a9d27458f9298", to: "0xafa3f8684e54059998bc3a7b0d2b0da075154d66", value: web3.toWei(1.23, "true")}
 undefined
 > personal.sendTransaction(tx, "passphrase")
 0x8474441674cdd47b35b875fd1a530b800b51a5264b9975fb21129eeb8c18582f
@@ -514,7 +514,7 @@ undefined
 
 ### personal_sign
 
-The sign method calculates an Truechain specific signature with:`sign(keccack256("\x19Ethereum Signed Message:\n" + len(message) + message)))`.
+The sign method calculates an Truechain specific signature with:`sign(keccack256("\x19TrueCchain Signed Message:\n" + len(message) + message)))`.
 
 By adding a prefix to the message makes the calculated signature recognisable as an Truechain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
@@ -1438,7 +1438,7 @@ Where the contract account returns the binary code
 
 ### etrue_sign
 
-The sign method calculates an Ethereum specific signature with: sign(keccak256("\x19Ethereum Signed Message:\n" + len(message) + message))).
+The sign method calculates an Truechain specific signature with: sign(keccak256("\x19Truechain Signed Message:\n" + len(message) + message))).
 
 By adding a prefix to the message makes the calculated signature recognisable as an Truechain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
@@ -1473,7 +1473,7 @@ to: DATA, 20 Bytes - (optional when creating new contract) The address the trans
 gas: QUANTITY - (optional, default: 90000) Integer of the gas provided for the transaction execution. It will return unused gas.
 gasPrice: QUANTITY - (optional, default: To-Be-Determined) Integer of the gasPrice used for each paid gas
 value: QUANTITY - (optional) Integer of the value sent with this transaction
-data: DATA - The compiled code of a contract OR the hash of the invoked method signature and encoded parameters. For details see Ethereum Contract ABI
+data: DATA - The compiled code of a contract OR the hash of the invoked method signature and encoded parameters. For details see Truechain Contract ABI
 nonce: QUANTITY - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
 
 | Client  | Method invocation                                         |
@@ -1522,7 +1522,7 @@ to: DATA, 20 Bytes - The address the transaction is directed to.
 gas: QUANTITY - (optional) Integer of the gas provided for the transaction execution. etrue_call consumes zero gas, but this parameter may be needed by some executions.
 gasPrice: QUANTITY - (optional) Integer of the gasPrice used for each paid gas
 value: QUANTITY - (optional) Integer of the value sent with this transaction
-data: DATA - (optional) Hash of the method signature and encoded parameters. For details see Ethereum Contract ABI
+data: DATA - (optional) Hash of the method signature and encoded parameters. For details see Truechain Contract ABI
 QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending", see the default block parameter
 
 | Client  | Method invocation                              |
