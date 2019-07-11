@@ -9,3 +9,4 @@ your platform.
   * [Ubuntu](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Ubuntu)
   * [Centos](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Centos)
 * Usage instructions for Docker
+  * [Docker](https://github.com/truechain/truechain-engineering-code/wiki/Running-in-Docker)
