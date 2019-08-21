@@ -8,10 +8,7 @@ Clone the repository to a directory of your choosing:
 git clone https://github.com/truechain/truechain-engineering-code
 ```
 
-Checkout the lasted release branch: 
-```shell
-git checkout release/1.1
-```
+
 
 Install latest distribution of [Go](https://golang.org/) if you don't have it already.
 
@@ -21,9 +18,14 @@ Building `getrue` requires Go and C compilers to be installed:
 sudo apt-get install -y build-essential
 ```
 
-Finally, build the `getrue` program using the following command.
+Checkout the lasted release branch: 
 ```shell
 cd truechain-engineering-code
+git checkout release/1.1
+```
+
+Finally, build the `getrue` program using the following command.
+```shell
 make getrue
 ```
 
