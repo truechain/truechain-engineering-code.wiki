@@ -1337,6 +1337,12 @@ params: [
   - `r`: `DATA`, 32 Bytes - ECDSA signature r
   - `s`: `DATA`, 32 Bytes - ECDSA signature s
 
+  - `payer`: `DATA`, 20 Bytes - address of the payer.
+  - `fee`: `QUANTITY` - transaction fee in Wei.
+  - `pv`: `QUANTITY` - ECDSA recovery id
+  - `pr`: `DATA`, 32 Bytes - ECDSA signature pr
+  - `ps`: `DATA`, 32 Bytes - ECDSA signature ps
+
 
 ##### Example
 ```js
@@ -1362,6 +1368,11 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getTransactionByHash","par
     "v":"0x25", // 37
     "r":"0x1b5e176d927f8e9ab405058b2d2457392da3e20f328b16ddabcebc33eaac5fea",
     "s":"0x4ba69724e8f69de52f0125ad8b3c5c2cef33019bac3249e2c0a2192766d1721c"
+    "payer":null,
+    "fee":null,
+    "pv":null,
+"pr":null,
+"ps":null
   }
 }
 ```
