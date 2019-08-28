@@ -1211,22 +1211,29 @@ params: [
 
 `Object` - A block object, or `null` when no block was found:
 
-  - `number`: `QUANTITY` - the block number. `null` when its pending block.
-  - `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
-  - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
- - `CommitteeHash`: `DATA`, 32 Bytes - hash of the committtee.
-  - `logsBloom`: `DATA`, 256 Bytes - the bloom filter for the logs of the block. `null` when its pending block.
-  - `transactionsRoot`: `DATA`, 32 Bytes - the root of the transaction trie of the block.
-  - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
-  - `receiptsRoot`: `DATA`, 32 Bytes - the root of the receipts trie of the block.
-  - `miner`: `DATA`, 20 Bytes - the address of the beneficiary to whom the mining rewards were given.
-  - `difficulty`: `QUANTITY` - integer of the difficulty for this block.
+  - `SnailHash`: `DATA`, 32 Bytes - hash of the snail block.
+  - `SnailNumber`: `QUANTITY`- the snail block number.
+  - `committeeRoot`: `DATA`, 32 Bytes - hash of the committtee.
   - `extraData`: `DATA` - the "extra data" field of this block.
-  - `size`: `QUANTITY` - integer the size of this block in bytes.
   - `gasLimit`: `QUANTITY` - the maximum gas allowed in this block.
   - `gasUsed`: `QUANTITY` - the total used gas by all transactions in this block.
+  - `hash`: `DATA`, 32 Bytes - hash of the block. `null` when its pending block.
+  - `logsBloom`: `DATA`, 256 Bytes - the bloom filter for the logs of the block. `null` when its pending block.
+  - `maker`: `DATA`, 20 Bytes - the address of the beneficiary to whom the mining rewards were given.
+  - `number`: `QUANTITY` - the block number. `null` when its pending block.
+  - `parentHash`: `DATA`, 32 Bytes - hash of the parent block.
+  - `receiptsRoot`: `DATA`, 32 Bytes - the root of the receipts trie of the block.
+  - `signs`: `Array`, committee signs.
+      - `fastHash`: `DATA`, 32 Bytes - hash of the fast block.
+      - `fastHeight`: `QUANTITY`- the fast block number.
+      - `result`: `QUANTITY`- the vote.
+      - `sign`: `DATA`, 32 Bytes - committee sign hash.
+  - `size`: `QUANTITY` - integer the size of this block in bytes.
+  - `stateRoot`: `DATA`, 32 Bytes - the root of the final state trie of the block.
+  - `switchInfos`: `Array`, committee member switch.
   - `timestamp`: `QUANTITY` - the unix timestamp for when the block was collated.
   - `transactions`: `Array` - Array of transaction objects, or 32 Bytes transaction hashes depending on the last given parameter.
+  - `transactionsRoot`: `DATA`, 32 Bytes - the root of the transaction trie of the block.
 
 
 ##### Example
@@ -1239,23 +1246,25 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_getBlockByHash","params":[
 "id":1,
 "jsonrpc":"2.0",
 "result": {
-    "number": "0x1b4", // 436
-    "hash": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
-    "parentHash": "0x9646252be9520f6e71339a8df9c55e4d7619deeb018d2a3f2d21fc165dde5eb5",
-    "nonce": "0xe04d296d2460cfb8472af2c5fd05b5a214109c25688d3704aed5484f9a7792f2",
-    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-    "logsBloom": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
-    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-    "stateRoot": "0xd5855eb08b3387c0af375e9cdb6acfc05eb8f519e419b874b6ff2ffda7ed1dff",
-    "miner": "0x4e65fda2159562a496f9f3522f89122a3088497a",
-    "difficulty": "0x027f07", // 163591
-    "totalDifficulty":  "0x027f07", // 163591
-    "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
-    "size":  "0x027f07", // 163591
-    "gasLimit": "0x9f759", // 653145
-    "gasUsed": "0x9f759", // 653145
-    "timestamp": "0x54e34e8e" // 1424182926
-    "transactions": [{...},{ ... }]
+    {"SnailHash":"0x0000000000000000000000000000000000000000000000000000000000000000",
+"SnailNumber":"0x0",
+"committeeRoot":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+"extraData":"0x",
+"gasLimit":"0xb71b00","gasUsed":"0x0",
+"hash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2",
+"logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+"maker":"0x49fc88c2576b4f015cf75dae80e87a815d832888",
+"number":"0xab4",
+"parentHash":"0x0832d972f5b16ddefc3de154cc0a5a4ea16be2991be19bd740ae3486a83ff59f",
+"receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
+"signs":[{"fastHash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2",
+"fastHeight":"0xab4","result":1,
+"sign":"0x7a07be32cce585b6d74e6134022c973b6433dcb87447ec456712f5d3b40b8907403ea24c81309aa090e7469fc761372de2e2d32beddf0031eed1aa557185cbc101"},
+{"fastHash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2","fastHeight":"0xab4","result":1,"sign":"0x4f1033692e2f354409002ff0ce9eb20d4edb676f6c02dc58223c9d2d15eebcaf4071c2efc630a44d78865da714ae694cd690d4b0d02b393d64ca377c63594a6e01"},{"fastHash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2","fastHeight":"0xab4","result":1,"sign":"0xc8303a5c76fb70e834b63e70180af9720ac09eda59327a0e6be3ab85fcfcbb9b40434ae7dcd23df13fe6a55c1967d29de7db5c5e545674b6849a1a4eabb59b4b00"},
+{"fastHash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2","fastHeight":"0xab4","result":1,"sign":"0x041df0a05407cb302695babfeff03d669d300e76cc2d33305512dc0859aeb4dc47b68065b5d62bd88a6b60e3993ed07ae0a64223681084c5c958cdd2041f42a100"},
+{"fastHash":"0xd58570f394347e6b73c4beeabfb75f8b4a6c6f08c71f159a233309365836e3d2","fastHeight":"0xab4","result":1,"sign":"0x8b8c97a4155c2b687b0eb90e1a716ede85c1b32ec7b164c0fa721f1b18ada4c41bc46373419d625ef8f0368b123bf86a60b07c168ebb5b97de4b9095847fad5001"}],"size":"0x40a","stateRoot":"0x5c7127948504801c7db0ef17df87950b471a94d6f5332d39ceff41298f3f6b74",
+"switchInfos":[],"timestamp":"0x5ce25206","transactions":[],
+"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"}
   }
 }
 ```
@@ -1327,6 +1336,7 @@ params: [
   - `v`: `QUANTITY` - ECDSA recovery id
   - `r`: `DATA`, 32 Bytes - ECDSA signature r
   - `s`: `DATA`, 32 Bytes - ECDSA signature s
+
 
 ##### Example
 ```js
