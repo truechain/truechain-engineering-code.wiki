@@ -1150,7 +1150,7 @@ Executes a new message call immediately without creating a transaction on the bl
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_call","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_call","params":[{see etrue_sendTransaction parameter}],"id":1}'
 
 // Result
 {
@@ -1177,7 +1177,7 @@ See [etrue_call](#etrue_call) parameters, expect that all properties are optiona
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_estimateGas","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"etrue_estimateGas","params":[{see etrue_sendTransaction parameter}],"id":1}'
 
 // Result
 {
@@ -1474,6 +1474,7 @@ params: [
   - `cumulativeGasUsed `: `QUANTITY ` - The total amount of gas used when this transaction was executed in the block.
   - `gasUsed `: `QUANTITY ` - The amount of gas used by this specific transaction alone.
   - `contractAddress `: `DATA`, 20 Bytes - The contract address created, if the transaction was a contract creation, otherwise `null`.
+  - `to`: `DATA`, 20 Bytes  - The address the transaction is directed to.
   - `logs`: `Array` - Array of log objects, which this transaction generated.
   - `logsBloom`: `DATA`, 256 Bytes - Bloom filter for light clients to quickly retrieve related logs.
   
@@ -2299,7 +2300,7 @@ params: [
 
 `Object` - A fast block object, or `null` when no snail reward block was found:
 
-  - `CommitteeHash`: `DATA`, 32 Bytes - hash of committee members.
+  - `committeeRoot`: `DATA`, 32 Bytes - hash of committee members.
   - `snailHash`: `DATA`, 32 Bytes - hash of the snail reward block. 
   - `snailNumber`: `QUANTITY` - the reward snail number.
   - `extraData`: `DATA` - the "extra data" field of fast block.
@@ -2329,7 +2330,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getRewardBlock", "params"
 	"jsonrpc": "2.0",
 	"id": 100,
 	"result": {
-		"CommitteeHash": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+		"committeeRoot": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
 		"SnailHash": "0xeae9f91963eb64f0ca6e5bcf8551d8efd0d1c7f8d5ff207856c303faef86e419",
 		"SnailNumber": 21,
 		"extraData": "0x",
@@ -2405,7 +2406,6 @@ params: [
   - `difficulty`: `QUANTITY` - integer of the difficulty for this snail reward block.
   - `endFruitNumber`: `QUANTITY` - the end fruit number in snail reward block.
   - `extraData`: `DATA` - the "extra data" field of this reward block.
-  - `fastNumber`: `QUANTITY` - default 0.
   - `fruitDifficulty`: `QUANTITY` - integer of all fruit difficulty for this snail reward block.
   - `fruitsHash`: `DATA`, 32 Bytes - hash of fruits in snail reward block.
   - `fruits`: `Array` -  Array of all hash of fruits in snail reward block.
@@ -2433,7 +2433,6 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getSnailBlockByNumber", "
 		"difficulty": "0x9e86",
 		"endFruitNumber": "0x5e4",
 		"extraData": "0xd9820a008667657472756588676f312e31302e38856c696e7578",
-		"fastNumber": 0,
 		"fruitDifficulty": "0x64",
 		"fruitsHash": "0x02c44355f9aa43305f7507efd77ab13a74b0a7bde1d923ac62135e8e3bfe4afd",
 		"fruits": 60,
