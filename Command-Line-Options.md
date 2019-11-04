@@ -9,7 +9,7 @@ USAGE:
    getrue [options] command [command options] [arguments...]
    
 VERSION:
-   0.10.1 -unstable
+   1.1.2 -stable
    
 COMMANDS:
    account           Manage accounts
