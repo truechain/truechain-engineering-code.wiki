@@ -1,3 +1,5 @@
+# Staking Contract
+
 ## Contract Address
 
 Truechain staking contract is deployed at address:
@@ -353,13 +355,23 @@ Staking contract ABI:
 ]
 ```
 
-## Contract interface specs
+## Interact with contract interface
 
 ### deposit
 
-The `deposit` function register public key as a validator
+One node can participate as a validator to proposal new blocks with `deposit` function. To
+create your validator, you need to `deposit` some `true` coin and register you validator 
+public key.  Delegators can bond their coin to the validator account and shares block reward
+by their portion. Validator can charge for additional `fee` rate from the delegators reward.
 
-#### Parameters
+The feeRate calculation:
+
+```
+feeRate = fee / 10000
+```
+
+After deposit, the node becomes a validator candidate. Only if the deposit balance > 50000(true),
+the validator can be selected as a candidate.
 
 | parameter | type    | comment                                                      |
 | --------- | ------- | ------------------------------------------------------------ |
@@ -369,11 +381,16 @@ The `deposit` function register public key as a validator
 
 ### cancel
 
+Validator can cancel a portion of the deposit from staking balance. With the `cancel` transaction executed, the cancelled portion is locked in the contract for about 2 weeks. 
+After the period, validator can withdraw the canceled coins.
+
 | parameter | type    | comment                                        |
 | :-------- | ------- | ---------------------------------------------- |
 | value     | uint256 | unlock a portion of deposit, the unit is `wei` |
 
 ### append
+
+Validator can send extra `true` token to the deposit contract by `append` function.
 
 | parameter | type | comment                                         |
 | --------- | ---- | ----------------------------------------------- |
@@ -381,11 +398,16 @@ The `deposit` function register public key as a validator
 
 ### withdraw
 
+Validator can withdraw the unlocked token after a locking period of 2 weeks. All the deposit balance can be retrived by `getDeposit` function.
+
 | parameter | type         | comment                                 |
 | --------- | ------------ | --------------------------------------- |
 | value     | uint256(wei) | amount of value withdrawed to the owner |
 
 ### getDeposit
+
+Validator can query deposit balance by `getDeposit` function. there are 3 states for the
+deposit: `staked`, `locked`, `unlocked`.
 
 | parameter | type    | comment                      |
 | --------- | ------- | ---------------------------- |
@@ -401,12 +423,19 @@ The `deposit` function register public key as a validator
 
 ### delegate
 
+People who do not want to run a validator full node can send their token to a certern
+validator to gain staking reward.
+
 | parameter | type    | comment                                           |
 | --------- | ------- | ------------------------------------------------- |
-| holder    | address | address of the delegator                          |
+| holder    | address | address of a particular validator account                         |
 | value     | wei     | amout of coin transfered to the delegator account |
 
 ### undelegate
+
+Delegator can cancel a portion of the deposit from a certern validator holder.
+With the `undelegate` transaction, the cancelled portion is locked in the contract for
+about 2 weeks. After the period, delegator can withdraw the canceled token.
 
 | parameter | type    | comment                            |
 | --------- | ------- | ---------------------------------- |
@@ -415,12 +444,16 @@ The `deposit` function register public key as a validator
 
 ### withdrawDelegate
 
+Delegator can withdraw the unlocked token from a validtor. All the delegation balance can be retrived by `getDelegate` function.
+
 | parameter | type    | comment                                |
 | --------- | ------- | -------------------------------------- |
 | holder    | address | address of the delegator               |
 | value     | uint256 | amount of coin withdrawed to the owner |
 
 ### getDelegate
+
+`getDelegate` return the balance state of a delegator.
 
 | parameter | type    | comment                             |
 | --------- | ------- | ----------------------------------- |
