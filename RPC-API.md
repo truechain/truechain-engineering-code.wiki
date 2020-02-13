@@ -220,7 +220,7 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# JSON RPC API
+# JSON RPC API  
 
 [JSON](http://json.org/) is a lightweight data-interchange format. It can represent numbers, strings, ordered sequences of values, and collections of name/value pairs.
 
@@ -270,6 +270,11 @@ The following methods have an extra default block parameter:
 - [etrue_getTransactionCount](#etrue_gettransactioncount)
 - [etrue_getStorageAt](#etrue_getstorageat)
 - [etrue_call](#etrue_call)
+- [impawn_getAllStakingAccount](#impawn_getAllStakingAccount)
+- [impawn_getStakingAsset](#impawn_getStakingAsset)
+- [impawn_getLockedAsset](#impawn_getLockedAsset)
+- [impawn_getAllCancelableAsset](#impawn_getAllCancelableAsset)
+- [impawn_getStakingAccount](#impawn_getStakingAccount)
 
 When requests are made that act on the state of truechain, the last default block parameter determines the height of the block.
 
@@ -2690,6 +2695,303 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getSnailRewardContent", "
 			"0x7c357530174275dd30e46319b89f71186256e4f7": 446591519055275362
 		}]
 	}
+}
+```
+
+***
+
+## Impawn
+
+#### impawn_getAllStakingAccount
+
+Get all validator staking info.
+
+##### Parameters
+1. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   'latest'
+]
+```
+
+##### Returns
+
+`Map` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getAllStakingAccount","params":["latest"],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result":{
+             delegateCount: 0,
+             stakerCount: 4,
+             stakers: [{
+                 committee: false,
+                 delegation: {},
+                 fee: 0,
+                 id: 0,
+                 modify: {
+                   fee: 0,
+                   votePubKey: "0x"
+                 },
+                 staking: 3.0172e+22,
+                 unit: {
+                   address: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+                   redeemInfo: {...},
+                   value: {...}
+                 },
+                 validStaking: 3.0172e+22,
+                 votePubKey: "0x040743b25066dac37d3552e63c9ba3325884ba28d0906ce5fd9a18a55312ef478c2b9c33f6ef519c1fd0e42884a25bf2be1ea83f3354a3e54243d521c37865c062"
+             }, {
+                 committee: false,
+                 delegation: {},
+                 fee: 0,
+                 id: 1,
+                 modify: {
+                   fee: 0,
+                   votePubKey: "0x"
+                 },
+                 staking: 2e+22,
+                 unit: {
+                   address: "0x6d348e0188cc2596aaa4046a1d50bb3ba50e8524",
+                   redeemInfo: {},
+                   value: {...}
+                 },
+                 validStaking: 2e+22,
+                 votePubKey: "0x04a8bd50e35f99f77edda08e333339ab49db89f0c81f49a37e7d4ddb84a06738ff54becf677f3ea6d9abdd321e50d77680871f408dcb7a17dfa7f0d8bb5229d831"
+             }, {
+                 committee: false,
+                 delegation: {},
+                 fee: 0,
+                 id: 2,
+                 modify: {
+                   fee: 0,
+                   votePubKey: "0x"
+                 },
+                 staking: 2e+22,
+                 unit: {
+                   address: "0xe803895897c3ccd35315b2e41c95f817543811a5",
+                   redeemInfo: {},
+                   value: {...}
+                 },
+                 validStaking: 2e+22,
+                 votePubKey: "0x0439d8ca80e0f4bc3a1aa203fa280909f426db90436dabcc9a1a3ef8efaa9d0ea8a9647eaa821b8346a92eed28cd707cb062ec54b31b819d0bf03af79fd63ea40e"
+             }, {
+                 committee: false,
+                 delegation: {},
+                 fee: 0,
+                 id: 3,
+                 modify: {
+                   fee: 0,
+                   votePubKey: "0x"
+                 },
+                 staking: 2e+22,
+                 unit: {
+                   address: "0x3f739ffd8a59965e07e1b8d7cca938125bce8cfb",
+                   redeemInfo: {},
+                   value: {...}
+                 },
+                 validStaking: 2e+22,
+                 votePubKey: "0x046bf0f9bb43ac46efe9bd58a465a4b2f9cf8962b728907471f2b4b51a899c3eb166b4a3ee69eac012abc39cd91451dd20089b1371c2acf6e18066d0e8c2cab717"
+             }]
+           }
+}
+```
+
+***
+
+#### impawn_getStakingAsset
+
+Get deposit info.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest'
+]
+```
+
+##### Returns
+
+`Boolean` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getStakingAsset","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f", "latest"],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result":[{
+               address: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+               stakingValue: [{
+                   amount: 3.0172e+22,
+                   height: 122380
+               }]
+           }]
+}
+```
+
+***
+
+#### impawn_getLockedAsset
+
+Get already cancel balance info.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest'
+]
+```
+
+##### Returns
+
+`Boolean` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getLockedAsset","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f", "latest"],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result":[{
+               address: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+               lockValue: [{
+                   amount: 1000000000000000000,
+                   epochID: 30,
+                   height: 115381,
+                   locked: false
+               }]
+           }]
+}
+```
+
+***
+
+#### impawn_getAllCancelableAsset
+
+Get staking info, which can cancel.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest'
+]
+```
+
+##### Returns
+
+`Boolean` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getAllCancelableAsset","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f", "latest"],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result":[{
+               address: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+               value: 3.0172e+22
+           }] 
+}
+```
+
+***
+
+#### impawn_getStakingAccount
+
+Get validator staking info.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+2. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+##### Example Parameters
+```js
+params: [
+   '0xc94770007dda54cF92009BFF0dE90c06F603a09f',
+   'latest'
+]
+```
+
+##### Returns
+
+`Boolean` - `true` when listening, otherwise `false`.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getStakingAccount","params":["0xc94770007dda54cF92009BFF0dE90c06F603a09f", "latest"],"id":100}'
+
+// Result
+{
+  "id":100,
+  "jsonrpc":"2.0",
+  "result":{
+             committee: false,
+             delegation: {},
+             fee: 0,
+             id: {},
+             modify: {
+               fee: 0,
+               votePubKey: "0x"
+             },
+             staking: 3.0172e+22,
+             unit: {
+               address: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+               redeemInfo: {
+                 0: {
+                   amount: "0xde0b6b3a7640000",
+                   epochID: 30,
+                   state: 8
+                 }
+               },
+               value: {
+                 0: {
+                   amount: "0x663a09d1de48df00000",
+                   height: "0x1de0c",
+                   state: 2
+                 }
+               }
+             },
+             validStaking: 3.0172e+22,
+             votePubKey: "0x040743b25066dac37d3552e63c9ba3325884ba28d0906ce5fd9a18a55312ef478c2b9c33f6ef519c1fd0e42884a25bf2be1ea83f3354a3e54243d521c37865c062"
+           }
 }
 ```
 
