@@ -23,4 +23,6 @@
 
 ### Staking
 
-[Staking Contract ABI](https://github.com/truechain/truechain-engineering-code/wiki/Staking-ABI)
+[Staking Contract](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Contract)
+
+[Staking ABI](https://github.com/truechain/truechain-engineering-code/wiki/Staking-ABI)

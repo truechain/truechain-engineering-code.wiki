@@ -10,6 +10,8 @@ Truechain staking contract is deployed at address:
 
 ## Contract json ABI
 
+Refer to [Staking ABI](https://github.com/truechain/truechain-engineering-code/wiki/Staking-ABI)
+
 ## Interact with contract interface
 
 ### deposit
