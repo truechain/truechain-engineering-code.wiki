@@ -217,6 +217,26 @@
         - [Parameters](#parameters-51)
         - [Returns](#returns-51)
         - [Example](#example-51)
+      - [impawn_getAllStakingAccount](#impawn_getAllStakingAccount)
+        - [Parameters](#parameters-52)
+        - [Returns](#returns-52)
+        - [Example](#example-52)
+      - [impawn_getStakingAsset](#impawn_getStakingAsset)
+        - [Parameters](#parameters-53)
+        - [Returns](#returns-53)
+        - [Example](#example-53)
+      - [impawn_getLockedAsset](#impawn_getLockedAsset)
+        - [Parameters](#parameters-54)
+        - [Returns](#returns-54)
+        - [Example](#example-54)
+      - [impawn_getAllCancelableAsset](#impawn_getAllCancelableAsset)
+        - [Parameters](#parameters-55)
+        - [Returns](#returns-55)
+        - [Example](#example-55)
+      - [impawn_getStakingAccount](#impawn_getStakingAccount)
+        - [Parameters](#parameters-56)
+        - [Returns](#returns-56)
+        - [Example](#example-56)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -2723,10 +2743,10 @@ params: [
   - `stakers`: `Array`, detail validator member info.
       - `committee`:  `TAG` - `true` it select as committee. `false` it no not select
       - `delegation`: `Array`, detail delegate member info of this staker.
-            - `delegation`: `QUANTITY`- delagate count.
-            - `saAddress`:  `DATA`, 20 Bytes - address of the validator.
-            - `unit`: `Object`- contain detail delegate info.
-            - `validDelegate`: `QUANTITY`- delagate count not contain redeem info.
+          - `delegation`: `QUANTITY`- delagate count.
+          - `saAddress`:  `DATA`, 20 Bytes - address of the validator.
+          - `unit`: `Object`- contain detail delegate info.
+          - `validDelegate`: `QUANTITY`- delagate count not contain redeem info.
       - `fee`: `QUANTITY`- validator fee for share reward with delegate.
       - `id`: `QUANTITY`, validator index.
       - `modify`: `Object`, update fee and pub key.
