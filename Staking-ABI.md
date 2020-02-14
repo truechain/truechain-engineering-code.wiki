@@ -1,5 +1,3 @@
-Staking contract ABI:
-
 ```javascript
 [
   {

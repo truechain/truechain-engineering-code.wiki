@@ -1,5 +1,3 @@
-# Staking Contract
-
 ## Contract Address
 
 Truechain staking contract is deployed at address:
@@ -36,6 +34,8 @@ the validator can be selected as a candidate.
 | fee       | uint256 | percent of reward charged for delegate, the rate = fee / 10000 |
 | value     | wei     | `true` coin transfered to the deposit contract               |
 
+The **value** parameter should set in the raw transfer value field.
+
 ### cancel
 
 Validator can cancel a portion of the deposit from staking balance. With the `cancel` transaction executed, the cancelled portion is locked in the contract for about 2 weeks. 
@@ -53,6 +53,8 @@ Validator can send extra `true` token to the deposit contract by `append` functi
 | --------- | ---- | ----------------------------------------------- |
 | value     | wei  | amout of coin transfered to the deposit account |
 
+The **value** parameter should set in the raw transfer value field.
+
 ### withdraw
 
 Validator can withdraw the unlocked token after a locking period of 2 weeks. All the deposit balance can be retrived by `getDeposit` function.
@@ -64,13 +66,17 @@ Validator can withdraw the unlocked token after a locking period of 2 weeks. All
 ### getDeposit
 
 Validator can query deposit balance by `getDeposit` function. there are 3 states for the
-deposit: `staked`, `locked`, `unlocked`.
+deposit: `staked`, `locked`, `unlocked`
+
+* staked: token which validator bond to stake contract and may receive block reward
+* locked: token which were canceld but are still locked in the deposit util 2 weeks.
+* unlocked: valdator use withdraw token of unlocked state
 
 | parameter | type    | comment                      |
 | --------- | ------- | ---------------------------- |
 | owner     | address | address of deposit validator |
 
-`getDeposit` function outputs  `uint256` tuple of 3 items:
+`getDeposit` function outputs  `uint256` tuple of 3 items:(staked, locked, unlocked)
 
 | parameter | type    | comment                                               |
 | --------- | ------- | ----------------------------------------------------- |
@@ -83,10 +89,15 @@ deposit: `staked`, `locked`, `unlocked`.
 People who do not want to run a validator full node can send their token to a certern
 validator to gain staking reward.
 
+If the holder's own deposit is less than 50000 true, delegtor can not receive any reward as the
+validator would't be elected as a candidate.
+
 | parameter | type    | comment                                           |
 | --------- | ------- | ------------------------------------------------- |
 | holder    | address | address of a particular validator account                         |
 | value     | wei     | amout of coin transfered to the delegator account |
+
+The **value** parameter should set in the raw transfer value field.
 
 ### undelegate
 
@@ -110,14 +121,14 @@ Delegator can withdraw the unlocked token from a validtor. All the delegation ba
 
 ### getDelegate
 
-`getDelegate` return the balance state of a delegator.
+`getDelegate` return the balance state of a delegator. The state of token balance is similar to `getDeposit`
 
 | parameter | type    | comment                             |
 | --------- | ------- | ----------------------------------- |
 | owner     | address | owner address of the delegated coin |
 | holder    | address | address of the delegator            |
 
-`getDelegate` function outputs  `uint256` tuple of 3 items:
+`getDelegate` function outputs  `uint256` tuple of 3 items: (staked, locked, unlocked)
 
 | parameter | type    | comment                                               |
 | --------- | ------- | ----------------------------------------------------- |
