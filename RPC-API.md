@@ -293,13 +293,13 @@ The examples also do not include the URL/IP & port combination which must be the
 
 ## JSON-RPC methods
 
-|   [etrue](#etrue)   |   [eth](#eth) |[web3](#web3) |[net](#net) |
-| :------------------: | :-----------------: |:-----------------: |:-----------------: |
-| [protocolVersion](#etrue_protocolVersion)|[protocolVersion](#eth)|[clientVersion](#web3_clientVersion)|[version](#net_version)|
-|[syncing](#etrue_sycning)|[syncing](#eth)|[sha3](#web3_sha3)| [peerCount](#net_peercount)|
-|[coinbase](#etrue_coinbase)|[coinbase](#eth)||[listening](#net_listening)|
-|[mining](#etrue_mining)|[mining](#eth)|
-|[hashrate](#etrue_hashrate)|[hashrate](#eth)|
+|   [etrue](#etrue)   |   [eth](#eth) |[impawn](#impawn) |[web3](#web3) |[net](#net) |
+| :------------------: | :-----------------: |:-----------------:|:-----------------: |:-----------------: |
+| [protocolVersion](#etrue_protocolVersion)|[protocolVersion](#eth)|[getAllStakingAccount](#impawn_getAllStakingAccount)|[clientVersion](#web3_clientVersion)|[version](#net_version)|
+|[syncing](#etrue_sycning)|[syncing](#eth)|[getStakingAsset](#impawn_getStakingAsset)|[sha3](#web3_sha3)| [peerCount](#net_peercount)|
+|[coinbase](#etrue_coinbase)|[coinbase](#eth)|[getLockedAsset](#impawn_getLockedAsset)||[listening](#net_listening)|
+|[mining](#etrue_mining)|[mining](#eth)|[getAllCancelableAsset](#impawn_getAllCancelableAsset)|
+|[hashrate](#etrue_hashrate)|[hashrate](#eth)|[getStakingAccount](#impawn_getStakingAccount)|
 |[gasPrice](#etrue_gasPrice)|[gasPrice](#eth)|
 |[accounts](#etrue_accounts)|[accounts](#eth)|
 |[blockNumber](#etrue_blockNumber) |[blockNumber](#eth) |
@@ -2704,7 +2704,7 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getSnailRewardContent", "
 
 #### impawn_getAllStakingAccount
 
-Get all validator staking info.
+Returns  information about all validator staking info, contain staking count.
 
 ##### Parameters
 1. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
@@ -2718,7 +2718,22 @@ params: [
 
 ##### Returns
 
-`Map` - `true` when listening, otherwise `false`.
+  - `delegateCount`: `QUANTITY`, the all delegate count.
+  - `stakerCount`: `QUANTITY`- the all staking member count.
+  - `stakers`: `Array`, detail validator member info.
+      - `committee`:  `TAG` - `true` it select as committee. `false` it no not select
+      - `delegation`: `Array`, detail delegate member info of this staker.
+            - `delegation`: `QUANTITY`- delagate count.
+            - `saAddress`:  `DATA`, 20 Bytes - address of the validator.
+            - `unit`: `Object`- contain detail delegate info.
+            - `validDelegate`: `QUANTITY`- delagate count not contain redeem info.
+      - `fee`: `QUANTITY`- validator fee for share reward with delegate.
+      - `id`: `QUANTITY`, validator index.
+      - `modify`: `Object`, update fee and pub key.
+      - `staking`: `DATA`, staking count.
+      - `unit`: `Object`, contain detail staking info.
+      - `validStaking`: `QUANTITY`, staker count not contain redeem info.
+      - `votePubKey`: `DATA`, 32 Bytes - bft communication key.
 
 ##### Example
 ```js
@@ -2734,7 +2749,18 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getAllStakingAccount","pa
              stakerCount: 4,
              stakers: [{
                  committee: false,
-                 delegation: {},
+                 delegation: {
+                    0: {
+                      delegate: 10000000000000000000,
+                      saAddress: "0xc02f50f4f41f46b6a2f08036ae65039b2f9acd69",
+                      unit: {
+                        address: "0x7c357530174275dd30e46319b89f71186256e4f7",
+                        redeemInfo: {},
+                        value: {...}
+                      },
+                      validDelegate: 10000000000000000000
+                    }
+                 },
                  fee: 0,
                  id: 0,
                  modify: {
@@ -2809,7 +2835,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getAllStakingAccount","pa
 
 #### impawn_getStakingAsset
 
-Get deposit info.
+Returns  information about deposit info by address.
 
 ##### Parameters
 
@@ -2826,7 +2852,10 @@ params: [
 
 ##### Returns
 
-`Boolean` - `true` when listening, otherwise `false`.
+  - `address`: `DATA`, 20 Bytes - address of the validator.
+  - `lockValue`: `Array`, detail validator member info.
+      - `amount`: `QUANTITY`- deposit amount value.
+      - `height`: `QUANTITY`, deposit tx height.
 
 ##### Example
 ```js
@@ -2851,7 +2880,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getStakingAsset","params"
 
 #### impawn_getLockedAsset
 
-Get already cancel balance info.
+Returns  information about cancel info by address.
 
 ##### Parameters
 
@@ -2868,7 +2897,12 @@ params: [
 
 ##### Returns
 
-`Boolean` - `true` when listening, otherwise `false`.
+  - `address`: `DATA`, 20 Bytes - address of the validator.
+  - `lockValue`: `Array`, detail validator member info.
+      - `amount`: `QUANTITY`- lock amount value.
+      - `epochID`: `QUANTITY`, you deposit belong to epoch.
+      - `height`: `QUANTITY`, which height you can withdraw.
+      - `locked`: `TAG` - `true` instant withdraw. `false` after height can withdraw.
 
 ##### Example
 ```js
@@ -2895,7 +2929,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getLockedAsset","params":
 
 #### impawn_getAllCancelableAsset
 
-Get staking info, which can cancel.
+Returns  information about can cancel count info by address.
 
 ##### Parameters
 
@@ -2912,8 +2946,9 @@ params: [
 
 ##### Returns
 
-`Boolean` - `true` when listening, otherwise `false`.
-
+   - `address`:  `DATA`, 20 Bytes - address of the validator.
+   - `value`:  `QUANTITY`, deposit count that you can cancel.
+   
 ##### Example
 ```js
 // Request
@@ -2934,7 +2969,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"impawn_getAllCancelableAsset","p
 
 #### impawn_getStakingAccount
 
-Get validator staking info.
+Returns  information about certain staking info by address.
 
 ##### Parameters
 
@@ -2951,8 +2986,20 @@ params: [
 
 ##### Returns
 
-`Boolean` - `true` when listening, otherwise `false`.
-
+   - `committee`:  `TAG` - `true` it select as committee. `false` it no not select
+   - `delegation`: `Array`, detail delegate member info of this staker.
+        - `delegation`: `QUANTITY`- delagate count.
+        - `saAddress`:  `DATA`, 20 Bytes - address of the validator.
+        - `unit`: `Object`- contain detail delegate info.
+        - `validDelegate`: `QUANTITY`- delagate count not contain redeem info.
+   - `fee`: `QUANTITY`- validator fee for share reward with delegate.
+   - `id`: `QUANTITY`, validator index.
+   - `modify`: `Object`, update fee and pub key.
+   - `staking`: `DATA`, staking count.
+   - `unit`: `Object`, contain detail staking info.
+   - `validStaking`: `QUANTITY`, staker count not contain redeem info.
+   - `votePubKey`: `DATA`, 32 Bytes - bft communication key.
+   
 ##### Example
 ```js
 // Request
