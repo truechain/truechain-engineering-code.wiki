@@ -25,10 +25,21 @@ your platform.
 **start `getrue` to support `rpc`**
 
 ```
-./getrue  --xxxx xxxx  --rpc --rpcaddr 0.0.0.0 --rpcport 8545 --rpcapi "etrue,net,web3,impawn"  console
+./getrue  --xxxx xxxx  --rpc --rpcaddr 127.0.01 --rpcport 8545 --rpcapi "etrue,net,web3,impawn"  console
 ```
 
 `getrue` will listen all ip address when giving `--rpcaddr 0.0.0.0`, you can give the exact ip address that want to connect, or `--rpcaddr 127.0.01` only allow running on the host to connect `getrue`.
+
+**start `getrue` to support `BFT`**
+```
+./getrue  --xxxx xxxx  --bftip 39.98.251.xx console
+```
+`bftip` must be `public ip`, open `firewall` port 8545(`rpc`),30310(`bftport`),30311(`bftport2`)
+
+**start normal params** 
+```shell
+$ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  --rpcapi "eth,etrue,net,web3,impawn"  console 
+```
 
 ## Building the source
 
@@ -54,7 +65,7 @@ $ tree
 ├── README.md
 └── UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx
 
-$ impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.*** --rpcport 8545 --value 50000 --fee 5000
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.*** --rpcport 8545 --value 50000 --fee 5000
 ```
 
 This command explain:
@@ -79,7 +90,7 @@ Staked  50000000000000000000000 wei = 50000 true Locked  0  wei = 0 true Unlocke
 ### Cancel
 
 ```
-$ impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10  cancel
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10  cancel
 
 ```
 
@@ -88,7 +99,7 @@ This command explain:
  * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
  * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
  * `--value`  want cancel count true.
- * `--cancel`  withdraw must call cancel first, sub command cancel represent you want cancel 10 true to locked state, next epoch can withdraw. .
+ * `cancel`  withdraw must call cancel first, sub command cancel represent you want cancel 10 true to locked state, next epoch can withdraw. .
 
 **Output Log**
 ```shell
@@ -103,7 +114,7 @@ Staked  4999000000000000000000 wei = 49990 true Locked  10000000000000000000  we
 ### QueryStaking
 
 ```
-$ impawn --key key/bftkey --rpcaddr 39.100.97.xxx --rpcport 8545 querystaking
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 querystaking
 
 ```
 
@@ -111,9 +122,11 @@ This command will:
 
  * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
  * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
- * `--querystaking`  print in staking count(`Staked`), already cancel count(`Locked`), can withdraw count(`Unlocked`)..
+ * `querystaking`  print in staking count(`Staked`), already cancel count(`Locked`), can withdraw count(`Unlocked`)..
  * Print `withdraw height`, after this, you can call withdraw, if `lock` equal `false`, can instant withdraw . 
-
+ * If `Unlocked` not equal zero, can instant withdraw print amount.
+ 
+**Output Log**
 ```shell
 Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxxx': 
 Connect url  http://39.100.97.xxx:8545  current number  4468689  address  0x7C357530174275Dd30E46319B89f71186256E4f7
@@ -123,8 +136,13 @@ Your can withdraw after height 4471006  count value  10  true  index 0  lock  tr
 
 ### withdraw
 
+*if you use [query staking](#QueryStaking) find `Unlocked` not equal zero.*
+```shell
+Staked  1000000000000000000 wei = 1 true Locked  0  wei = 0 true Unlocked  10000000000000000000  wei = 10 true
 ```
-$ impawn --key key/bftkey --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 withdraw
+**use this command**
+```
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 withdraw
 
 ```
 
@@ -132,51 +150,105 @@ This command explain:
  * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
  * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
  * `--value`  want withdraw count true.
- * `--withdraw`  Sub command append represent you want withdraw 10 true to your address .
+ * `withdraw`  Sub command append represent you want withdraw 10 true to your address .
+
+**Output Log**
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxxx': 
+Connect url  http://39.100.84.72:8545  current number  4501013  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+Your wallet balance is  1.7779438190969483348e+07 'true   current Total Stake  700402
+TX data nonce  20  transfer value  0  gasLimit  861784  gasPrice  1000000  chainID  18928
+Please waiting   txHash  0x659dbaf0a920aceed810647d3e2f113b508e8748dd82d2b0dae067f952214449
+Transaction Success  block Number 4501014  block txs 3 blockhash 0x177e1c2af3c6dc1eecc6139c1b438fde86cb5c30f015d611d0191af7e96230de
+Staked  1000000000000000000 wei = 1 true Locked  0  wei = 0 true Unlocked  0  wei = 0 true
+Your wallet balance is  1.7779448190968621564e+07 'true   current Total Stake  700392
+```
 
 ### Append
 
 ```
-$ impawn --key key/bftkey --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 append
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 append
 
 ```
 
-This command will:
+This command explain:
+ * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+ * `--value`  want append count true.
+ * `append`  Sub command append represent you want c6uontinue staking after already having deposit.
 
- * Load private key in key/bftkey file, connect http://39.100.97.xxx:8545 node, and deposit 10 true to staking address.
- * Sub command append represent you want continue staking after already having deposit.  
+**Output Log**
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--7c357530174275dd30e46319b89f71186256e4f7': 
+Connect url  http://39.100.84.72:8545  current number  4501430  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+TX data nonce  22  transfer value  10000000000000000000  gasLimit  821272  gasPrice  1000000  chainID  18928
+Please waiting   txHash  0x01a4d6bb8c85113118b47e27373b92dab5914f8103d3a16e46b3b4a65d15bbd3
+Transaction Success  block Number 4501432  block txs 1 blockhash 0xf78f0d87e4178e22effd6715999368df8af44c1fea08c401cbd2ed23a9d7ccb8
+Staked  11000000000000000000 wei = 11 true Locked  0  wei = 0 true Unlocked  0  wei = 0 true
+```
 
 ### UpdateFee
 
 ```
-$ impawn --key key/bftkey --rpcaddr 39.100.97.xxx --rpcport 8545 --fee 10 updatefee
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --fee 10 updatefee
 
 ```
 
-This command will:
+This command explain:
+ * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+ * `--fee`  fee(0-10000) set to 5000,percent of reward charged for delegate, the rate = fee / 10000.
+ * `updatefee`  Sub command append represent only update validator fee(0-10000), which will influence delegator benefit.
 
- * Load private key in key/bftkey file, connect http://39.100.97.xxx:8545 node.
- * Sub command only update validator fee(0-10000), which will influence delegator benefit.
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--7c357530174275dd30e46319b89f71186256e4f7': 
+Connect url  http://39.100.84.72:8545  current number  4503733  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+Fee 6000
+TX data nonce  25  transfer value  0  gasLimit  821528  gasPrice  1000000  chainID  18928
+Please waiting   txHash  0x9ba1a83f8e4a074d311ef24993cc6a3baf82936c6b73f76b77eac95204bfd772
+Transaction Success  block Number 4503743  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
 
 ### Send
 
 ```
-$ impawn --key key/bftkey --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 --address 0x3f944d3f12e904e1A647E5FF9f531B8deE2346B2 send 
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 --address 0x3f944d3f12e904e1A647E5FF9f531B8deE2346B2 send 
 
 ```
 
 This command will:
 
- * Load private key in key/bftkey file, connect http://39.100.97.xxx:8545 node.
- * Sub command send is send normal transaction not contract,value is transfer value, address is To address.
+This command explain:
+ * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+  * `--address`  to address that you want send.
+ * `--value`  want transfer count true.
+ * `send`  Sub command append represent send normal transaction not contract,value is transfer value.
+
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx': 
+Connect url  http://39.100.84.72:8545  current number  4502701  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+Your wallet balance is  1.7779429190966933964e+07 'true   current Total Stake  700411
+TX data nonce  23  transfer value  10000000000000000000  gasLimit  21000  gasPrice  1000000  chainID  18928
+Please waiting   txHash  0x09b401884282f32f083d75ad537d1b461dc451c77a25e44f2d1fd859410561d0
+Transaction Success  block Number 4502702  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
 
 ### QueryTx
 
 ```
-$ impawn  --rpcaddr 39.100.97.xxx --rpcport 8545 --txhash 0x40c78769add225421c45fa2e9dc206c1d9a03199f78c34644f3c0bf274f3066b querytx
+$ ./impawn  --rpcaddr 39.100.97.xxx --rpcport 8545 --txhash 0x40c78769add225421c45fa2e9dc206c1d9a03199f78c34644f3c0bf274f3066b querytx
 
 ```
 
-This command will:
+This command explain:
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+ * `--txhash`   send transaction hash.
+ * `querytx`  Sub command append represent specify txhash to query.
+ 
+**Output Log**
 
- * Connect http://39.100.97.xxx:8545 node, and use querytx command specify txhash to query.
+```
+Connect url  http://39.100.84.xxx:8545  current number  4501518  address  0x0000000000000000000000000000000000000000
+Transaction Success  block Number 4501432  block txs 1 blockhash 0xf78f0d87e4178e22effd6715999368df8af44c1fea08c401cbd2ed23a9d7ccb8
+```
