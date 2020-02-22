@@ -1,3 +1,5 @@
+# DPoS委员会节点参与教程
+
 ## 编译Getrue
 根据平台在下面链接中选择安装指导。
 
@@ -9,6 +11,7 @@
 * Docker的使用说明
   * [Docker](https://github.com/truechain/truechain-engineering-code/wiki/Running-in-Docker)
 
+或者直接下载[对应平台版本](https://github.com/truechain/truechain-engineering-code/releases)
 ## 编译Impawn-CLI
 
 `初链Impawn CLI` 是一个可以调用质押合约参与pos委员会选举的工具，提供了质押，追加，更新fee，赎回，提取和查询方法。 
@@ -17,7 +20,8 @@
 ### 验证节点配置
 
 * `4 CPU`
-* `RAM 16G  Storage 200G SSD`
+* `RAM 16G `
+* `Storage 200G SSD`
 * `Public IP  4Mbps`
 
 ### 准备
@@ -54,7 +58,8 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 * 由于[impawn](#质押)需要大于2W才可以调用成功，如果质押量小于2W，可以使用[append](#追加)
 * 更新Fee可以调用[更新Fee](#更新Fee)
 
-### 质押
+### 竞选质押
+要参与委员会成员选举，必须发送竞选质押指令，并质押一定量的TRUE（2万个TRUE以上），具体质押命令为：
 ```bash
 $ tree
 .
@@ -134,7 +139,7 @@ Your can withdraw after height 4471006  count value  10  true  index 0  lock  tr
 ```shell
 Staked  1000000000000000000 wei = 1 true Locked  0  wei = 0 true Unlocked  10000000000000000000  wei = 10 true
 ```
-**可以提取提取赎回的true**
+**可以提取赎回的true**
 ```
 $ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 withdraw
 
