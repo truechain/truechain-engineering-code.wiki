@@ -18,7 +18,7 @@ your platform.
 ### Validator Config
 
 * `4 CPU`
-* `RAM 16G  200G ROM`
+* `RAM 16G  Storage 200G SSD`
 * `Public IP  4Mbps`
 
 ### PrePare
