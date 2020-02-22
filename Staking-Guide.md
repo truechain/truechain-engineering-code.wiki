@@ -20,7 +20,7 @@ Follow the appropriate link below to find installation instructions for your pla
 * `Public IP  4Mbps`
 
 ### PrePare
-**start `getrue` to support `rpc`**
+**`getrue` support `rpc`**
 
 ```
 ./getrue  --rpc --rpcaddr 127.0.01 --rpcport 8545 --rpcapi "etrue,net,web3,impawn"  console
@@ -28,7 +28,7 @@ Follow the appropriate link below to find installation instructions for your pla
 
 `getrue` will listen all ip address when giving `--rpcaddr 0.0.0.0`, you can give the exact ip address that want to connect, or `--rpcaddr 127.0.01` only allow running on the host to connect `getrue`.
 
-**start `getrue` to support `BFT`**
+**`getrue` support `BFT`**
 ```
 ./getrue  --bftip 39.98.251.xx console
 ```
@@ -51,7 +51,12 @@ Building `impawn` requires both a Go and a C compiler. Once the dependencies are
 ## Running CLI
   The process of TrueChain Impawn-ClI is divided into three parts. First, on the premise of ensuring the balance of the account, Launch a [Impawn](#Impawn) transaction, 
 only if the amount of deposit(`value`) is greater than 2W `true` can participate in the election of the committee. If you ready to withdraw from the committee's POS consensus next epoch,
-Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 15 days, we need to `actively` launch [withdraw](#withdraw) transaction. The extracted true will be immediately transferred to the specified account.
+Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 15 days, we need to `actively` launch [Withdraw](#Withdraw) transaction. The extracted true will be immediately transferred to the specified account.
+
+* Since [Impawn](#Impawn) needs to be greater than 2W which can invoked successfully, [Append](#Append) can be used if the impawn amount is less than 2W.
+* Update fee can invoke [UpdateFee](#UpdateFee)
+
+
 ### Impawn
 
 ```bash
@@ -130,7 +135,7 @@ Staked  49990000000000000000000 wei = 49990 true Locked  10000000000000000000  w
 Your can withdraw after height 4471006  count value  10  true  index 0  lock  true
 ```
 
-### withdraw
+### Withdraw
 
 *if you use [query staking](#QueryStaking) find `Unlocked` not equal zero.*
 ```shell

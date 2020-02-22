@@ -11,7 +11,7 @@
 
 ## 编译Impawn-CLI
 
-`初链Impawn CLI` 是一个可以调用质押合约参与pos委员会选举的工具，提供了质押，追加，更新fee，赎回，提取和查询的方法。 
+`初链Impawn CLI` 是一个可以调用质押合约参与pos委员会选举的工具，提供了质押，追加，更新fee，赎回，提取和查询方法。 
 [详情](https://github.com/truechain/truechain-engineering-code/wiki/Impawn-CLI).
 
 ### 验证节点配置
@@ -21,14 +21,14 @@
 * `Public IP  4Mbps`
 
 ### 准备
-**启动刚才编译的`getrue`支持`rpc`**
+**`getrue`支持`rpc`**
 ```
 ./getrue  --rpc --rpcaddr 127.0.01 --rpcport 8545 --rpcapi "etrue,net,web3,impawn"  console
 ```
 
 参数是`--rpcaddr 0.0.0.0`，`getrue`将监听所有的地址,也可以指定一个想要连接的地址，设置`--rpcaddr 127.0.01`仅需要本地连接`getrue`.
 
-**启动`getrue`支持`BFT`**
+**`getrue`支持`BFT`**
 ```
 ./getrue   --bftip 39.98.251.xx console
 ```
@@ -48,8 +48,12 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 ```
 
 ## 运行CLI
-  TrueChain质押流程分为3部，首先保证账户有余额的前提下，发起质押交易[deposit](#质押)，质押量(`value`)要大于2W `true`才可参与委员会竞选,如果
-下届准备退出委员会POS共识，在本届发起[cancel](#赎回)交易，等待15天后，需要`主动`发起提取[withdraw](#提取)交易，提取的true会立即到指定的账户。 
+  TrueChain质押流程分为3步，首先保证账户有余额的前提下，发起质押交易[impawn](#质押)，质押量(`value`)要大于2W `true`才可参与委员会竞选,如果
+下届准备退出委员会POS共识，在本届发起[cancel](#赎回)交易，等待15天后，需要`主动`发起提取[withdraw](#提取)交易，提取的true会立即到指定的账户。
+
+* 由于[impawn](#质押)需要大于2W才可以调用成功，如果质押量小于2W，可以使用[append](#追加)
+* 更新Fee可以调用[更新Fee](#更新Fee)
+
 ### 质押
 ```bash
 $ tree
@@ -154,7 +158,7 @@ Staked  1000000000000000000 wei = 1 true Locked  0  wei = 0 true Unlocked  0  we
 Your wallet balance is  1.7779448190968621564e+07 'true   current Total Stake  700392
 ```
 
-### Append
+### 追加
 ```
 $ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --value 10 append
 
@@ -163,8 +167,8 @@ $ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 
 命令解释:
  * `--keystore` 加载私钥从UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx文件里面.
  * `--rpcaddr` `--rpcport`  连接节点的ip + port,这个节点必须是一个验证者节点, 将使用本地的bft pk参与委员会竞选.
- * `--value`  想要追加true的量，不会更改fee.
- * `append`  子命令已经质押过还要继续质押.
+ * `--value`   想要追加true的量，不会更改fee.
+ * `append`    子命令已经质押过还要继续质押.
 
 **输出日志**
 ```shell
