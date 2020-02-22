@@ -59,7 +59,7 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 * 更新Fee可以调用[更新Fee](#更新Fee)
 
 ### 竞选质押
-要参与委员会成员选举，必须发送竞选质押指令，并质押一定量的TRUE（2万个TRUE以上），具体质押命令为：
+
 ```bash
 $ tree
 .
