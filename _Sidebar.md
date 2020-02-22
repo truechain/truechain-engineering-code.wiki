@@ -30,3 +30,5 @@
 [Staking ABI](https://github.com/truechain/truechain-engineering-code/wiki/Staking-ABI)
 
 [Staking Guide](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Guide)
+
+[Staking Guide中文](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Guide_CN)
