@@ -172,10 +172,14 @@
       {
         "type": "uint256",
         "name": "fee"
+      },
+      {
+        "type": "uint256",
+        "name": "value"
       }
     ],
     "constant": false,
-    "payable": true,
+    "payable": false,
     "type": "function"
   },
   {
@@ -194,9 +198,14 @@
   {
     "name": "append",
     "outputs": [],
-    "inputs": [],
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "value"
+      }
+    ],
     "constant": false,
-    "payable": true,
+    "payable": false,
     "type": "function"
   },
   {
@@ -206,10 +215,14 @@
       {
         "type": "address",
         "name": "holder"
+      },
+      {
+        "type": "uint256",
+        "name": "value"
       }
     ],
     "constant": false,
-    "payable": true,
+    "payable": false,
     "type": "function"
   },
   {
@@ -227,6 +240,24 @@
       }
     ],
     "constant": false,
+    "payable": false,
+    "type": "function"
+  },
+  {
+    "name": "lockedBalance",
+    "outputs": [
+      {
+        "type": "uint256",
+        "name": "out"
+      }
+    ],
+    "inputs": [
+      {
+        "type": "address",
+        "name": "owner"
+      }
+    ],
+    "constant": true,
     "payable": false,
     "type": "function"
   },
@@ -277,7 +308,7 @@
         "unit": "wei",
         "name": "unlocked"
       }
-    ],
+	],
     "inputs": [
       {
         "type": "address",
