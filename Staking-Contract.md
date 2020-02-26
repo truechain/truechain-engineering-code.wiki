@@ -32,9 +32,8 @@ the validator can be selected as a candidate.
 | --------- | ------- | ------------------------------------------------------------ |
 | pubkey    | bytes   | BFT public key of 65 bytes                                   |
 | fee       | uint256 | percent of reward charged for delegate, the rate = fee / 10000 |
-| value     | wei     | `true` coin transfered to the deposit contract               |
+| value     | wei     | `true` token to deposit |
 
-The **value** parameter should set in the raw transfer value field.
 
 ### cancel
 
@@ -47,13 +46,11 @@ After the period, validator can withdraw the canceled coins.
 
 ### append
 
-Validator can send extra `true` token to the deposit contract by `append` function.
+Validator can deposit extra `true` token to the deposit contract by `append` function.
 
 | parameter | type | comment                                         |
 | --------- | ---- | ----------------------------------------------- |
-| value     | wei  | amout of coin transfered to the deposit account |
-
-The **value** parameter should set in the raw transfer value field.
+| value     | wei  | amout of coin staked by the deposit account |
 
 ### withdraw
 
@@ -86,7 +83,7 @@ deposit: `staked`, `locked`, `unlocked`
 
 ### delegate
 
-People who do not want to run a validator full node can send their token to a certern
+People who do not want to run a validator full node can deposit their token to a certern
 validator to gain staking reward.
 
 If the holder's own deposit is less than 50000 true, delegtor can not receive any reward as the
@@ -95,9 +92,8 @@ validator would't be elected as a candidate.
 | parameter | type    | comment                                           |
 | --------- | ------- | ------------------------------------------------- |
 | holder    | address | address of a particular validator account                         |
-| value     | wei     | amout of coin transfered to the delegator account |
+| value     | wei     | amout of coin deposit to the delegator account |
 
-The **value** parameter should set in the raw transfer value field.
 
 ### undelegate
 
