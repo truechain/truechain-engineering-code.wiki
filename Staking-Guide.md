@@ -55,6 +55,7 @@ Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 1
 
 * Since [Impawn](#Impawn) needs to be greater than 2W which can invoked successfully, [Append](#Append) can be used if the impawn amount is less than 2W.
 * Update fee can invoke [UpdateFee](#UpdateFee)
+* Query balance or reward info use [QueryStaking](#QueryStaking)
 
 
 ### Impawn

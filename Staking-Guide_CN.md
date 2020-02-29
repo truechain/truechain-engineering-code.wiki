@@ -57,6 +57,7 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 
 * 由于[impawn](#质押)需要大于2W才可以调用成功，如果质押量小于2W，可以使用[append](#追加)
 * 更新Fee可以调用[更新Fee](#更新Fee)
+* 使用[QueryStaking](#查询提取高度)查询余额和奖励信息
 
 ### 竞选质押
 
