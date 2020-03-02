@@ -55,7 +55,7 @@ Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 1
 
 * Since [Impawn](#Impawn) needs to be greater than 2W which can invoked successfully, [Append](#Append) can be used if the impawn amount is less than 2W.
 * Update fee can invoke [UpdateFee](#UpdateFee)
-* Query balance or reward info use [QueryStaking](#QueryStaking)
+* Query balance or reward info use [QueryReward](#QueryReward)
 
 
 ### Impawn
@@ -208,6 +208,26 @@ Fee 6000
 TX data nonce  25  transfer value  0  gasLimit  821528  gasPrice  1000000  chainID  18928
 Please waiting   txHash  0x9ba1a83f8e4a074d311ef24993cc6a3baf82936c6b73f76b77eac95204bfd772
 Transaction Success  block Number 4503743  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
+
+### QueryReward
+
+```
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 queryreward
+
+```
+
+This command explain:
+ * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+ * `queryreward`  print `valid` balance and `lock` balance, and every snail block your reward.
+ 
+**Output Log**
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxxx': 
+Connect url  http://39.100.97.xxx:8545  current number  4468689  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+Your wallet valid balance is  11120.337165556650564 'true   lock balance is  100000 'true
+queryRewardInfo [map[Address:0xa4ab123ab418197ab0b5e3c49269f5d530ef87f0 Amount:2.8086168529799127e+18]]
 ```
 
 ### Send

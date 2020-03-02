@@ -57,7 +57,7 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 
 * 由于[impawn](#质押)需要大于2W才可以调用成功，如果质押量小于2W，可以使用[append](#追加)
 * 更新Fee可以调用[更新Fee](#更新Fee)
-* 使用[QueryStaking](#查询提取高度)查询余额和奖励信息
+* 使用[查询奖励](#查询奖励)查询余额和奖励信息
 
 ### 竞选质押
 
@@ -206,6 +206,26 @@ Fee 6000
 TX data nonce  25  transfer value  0  gasLimit  821528  gasPrice  1000000  chainID  18928
 Please waiting   txHash  0x9ba1a83f8e4a074d311ef24993cc6a3baf82936c6b73f76b77eac95204bfd772
 Transaction Success  block Number 4503743  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
+
+### 查询奖励
+
+```
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 queryreward
+
+```
+
+命令解释:
+ * `--keystore` 加载私钥从UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx文件里面.
+ * `--rpcaddr` `--rpcport`  连接节点的ip + port,这个节点必须是一个验证者节点, 将使用本地的bft pk参与委员会竞选.
+  * `queryreward`  打印可使用(`valid`)的余额和锁定(`lock`)的余额,每一个慢链块的奖励.
+ 
+**输出日志**
+```shell
+Please enter the password for 'UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxxx': 
+Connect url  http://39.100.97.xxx:8545  current number  4468689  address  0x7C357530174275Dd30E46319B89f71186256E4f7
+Your wallet valid balance is  11120.337165556650564 'true   lock balance is  100000 'true
+queryRewardInfo [map[Address:0xa4ab123ab418197ab0b5e3c49269f5d530ef87f0 Amount:2.8086168529799127e+18]]
 ```
 
 ### 转账
