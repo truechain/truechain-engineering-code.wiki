@@ -217,26 +217,34 @@
         - [Parameters](#parameters-51)
         - [Returns](#returns-51)
         - [Example](#example-51)
-      - [impawn_getAllStakingAccount](#impawn_getAllStakingAccount)
+      - [etrue_getRecentChainRewardContent](#etrue_getRecentChainRewardContent)
         - [Parameters](#parameters-52)
         - [Returns](#returns-52)
-        - [Example](#example-52)
-      - [impawn_getStakingAsset](#impawn_getStakingAsset)
+        - [Example](#example-52)        
+      - [etrue_getChainRewardContent](#etrue_getChainRewardContent)
         - [Parameters](#parameters-53)
         - [Returns](#returns-53)
-        - [Example](#example-53)
-      - [impawn_getLockedAsset](#impawn_getLockedAsset)
+        - [Example](#example-53)        
+      - [impawn_getAllStakingAccount](#impawn_getAllStakingAccount)
         - [Parameters](#parameters-54)
         - [Returns](#returns-54)
         - [Example](#example-54)
-      - [impawn_getAllCancelableAsset](#impawn_getAllCancelableAsset)
+      - [impawn_getStakingAsset](#impawn_getStakingAsset)
         - [Parameters](#parameters-55)
         - [Returns](#returns-55)
         - [Example](#example-55)
-      - [impawn_getStakingAccount](#impawn_getStakingAccount)
+      - [impawn_getLockedAsset](#impawn_getLockedAsset)
         - [Parameters](#parameters-56)
         - [Returns](#returns-56)
         - [Example](#example-56)
+      - [impawn_getAllCancelableAsset](#impawn_getAllCancelableAsset)
+        - [Parameters](#parameters-57)
+        - [Returns](#returns-57)
+        - [Example](#example-57)
+      - [impawn_getStakingAccount](#impawn_getStakingAccount)
+        - [Parameters](#parameters-58)
+        - [Returns](#returns-58)
+        - [Example](#example-58)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -2715,6 +2723,143 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getSnailRewardContent", "
 			"0x7c357530174275dd30e46319b89f71186256e4f7": 446591519055275362
 		}]
 	}
+}
+```
+
+***
+
+#### etrue_getRecentChainRewardContent
+
+get snailBlock pos reward imfomation, including snailBlock miner,fruit miner and committee reward for each fruit 
+
+##### Parameters
+none
+
+##### Returns
+- `Number`: `QUANTITY`,      -snailblock number 
+- `blockminer`: `QUANTITY`,  -snailblock miner address and  reward 
+- `committeReward`: `Array`,  -committee member address and reward for all fruit 
+    - `Address`:  `DATA`, 20 Bytes - address of the delegate.
+    - `Amount`: `QUANTITY`, - reward amount
+    - `Staking`:`QUANTITY`, - staking amount when cal reward
+- `foundationReward`:  -foundation reward 
+- `fruitminer`:  -fruit miner address and reward for each fruit
+- `time`:  -miner snail block time
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getRecentChainRewardContent", "params":[],"id":100}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 100,
+	"result": {
+                Number: "0x9b40",
+                blockminer: {
+                  Address: "0x3dd442d92e887700f61b0d29aa73094ecedde7a1",
+                  Amount: 52432209984299000000,
+                  Staking: null
+                },
+                committeReward: [{
+                    Items: [{...}, {...}, {...}]
+                }, {
+              	  Items: [{...}, {...}]
+                }, {
+                    Items: [{...}, {...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }],
+                foundationReward: {
+                  Address: "0xda79b1c2645750c655d848e04c27e2cd9d263c48",
+                  Amount: 0,
+                  Staking: null
+                },
+                fruitminer: [{
+                    Address: "0x3dd442d92e887700f61b0d29aa73094ecedde7a1",
+                    Amount: 26216104992149000000,
+                    Staking: null
+                }],
+                time: "0x5e6036ac"
+              }
+}
+```
+
+***
+
+#### etrue_getChainRewardContent
+
+get snailBlock pos reward imfomation, including snailBlock miner,fruit miner and committee reward for each fruit 
+
+##### Parameters
+
+1. `QUANTITY` - integer of a snail block hex number.
+2. `DATA`, 20 Bytes - address of the validator, when `"0x0000000000000000000000000000000000000000"` query all
+
+
+
+##### Returns
+
+- `Number`: `QUANTITY`,      -snailblock number 
+- `blockminer`: `QUANTITY`,  -snailblock miner address and  reward 
+- `committeReward`: `Array`,  -committee member address and reward for all fruit 
+    - `Address`:  `DATA`, 20 Bytes - address of the delegate.
+    - `Amount`: `QUANTITY`, - reward amount
+    - `Staking`:`QUANTITY`, - staking amount when cal reward
+- `foundationReward`:  -foundation reward 
+- `fruitminer`:  -fruit miner address and reward for each fruit
+- `time`:  -miner snail block time
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0", "method":"etrue_getChainRewardContent", "params":["0x9b44","0x0000000000000000000000000000000000000000"],"id":100}'
+
+// Result
+{
+	"jsonrpc": "2.0",
+	"id": 100,
+	"result": {
+                Number: "0x9b40",
+                blockminer: {
+                  Address: "0x3dd442d92e887700f61b0d29aa73094ecedde7a1",
+                  Amount: 52432209984299000000,
+                  Staking: null
+                },
+                committeReward: [{
+                    Items: [{...}, {...}, {...}]
+                }, {
+              	  Items: [{...}, {...}]
+                }, {
+                    Items: [{...}, {...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }, {
+                    Items: [{...}]
+                }],
+                foundationReward: {
+                  Address: "0xda79b1c2645750c655d848e04c27e2cd9d263c48",
+                  Amount: 0,
+                  Staking: null
+                },
+                fruitminer: [{
+                    Address: "0x3dd442d92e887700f61b0d29aa73094ecedde7a1",
+                    Amount: 26216104992149000000,
+                    Staking: null
+                }],
+                time: "0x5e6036ac"
+              }
 }
 ```
 
