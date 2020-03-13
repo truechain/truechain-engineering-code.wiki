@@ -1,4 +1,4 @@
-public class StakingFunctionEncoder {
+``public class StakingFunctionEncoder {
 
     /**
      * makeDelegate is make delegate function
@@ -228,5 +228,4 @@ public class StakingFunctionEncoder {
         delegateResult.setUnlock((BigInteger) results.get(2).getValue());
         return delegateResult;
     }
-
 }
