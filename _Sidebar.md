@@ -29,8 +29,6 @@
 
 [Staking ABI](https://github.com/truechain/truechain-engineering-code/wiki/Staking-ABI)
 
-[Staking Web3j](https://github.com/truechain/truechain-engineering-code/wiki/Staking-for-Web3j)
-
 [Staking Guide](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Guide)
 
 [Staking Guide中文](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Guide_CN)
