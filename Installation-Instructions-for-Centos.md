@@ -18,7 +18,7 @@ yum install -y build-essential
 Finally, build the `getrue` program using the following command.
 ```shell
 cd truechain-engineering-code
-git checkout release/1.1
+git checkout release/2.0
 make getrue
 ```
 
