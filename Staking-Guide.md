@@ -55,6 +55,7 @@ Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 1
 
 * Since [Impawn](#Impawn) needs to be greater than 2W which can invoked successfully, [Append](#Append) can be used if the impawn amount is less than 2W.
 * Update fee can invoke [UpdateFee](#UpdateFee)
+* Update pk can invoke [UpdatePK](#UpdatePK)
 * Query balance or reward info use [QueryReward](#QueryReward)
 
 
@@ -208,6 +209,29 @@ Fee 6000
 TX data nonce  25  transfer value  0  gasLimit  821528  gasPrice  1000000  chainID  18928
 Please waiting   txHash  0x9ba1a83f8e4a074d311ef24993cc6a3baf82936c6b73f76b77eac95204bfd772
 Transaction Success  block Number 4503743  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
+
+
+### UpdatePK
+```
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --bftkey 647eeeb80193a47a02d31939af29efa006dbe6db45c8806af764c18b262bb90b  updatepk
+
+```
+
+This command explain:
+ * `--keystore` flag show load private key in UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx file.
+ * `--rpcaddr` `--rpcport` flag show connect node ip + port,this node should you run validator node, because of it will use your local bft pk to election.
+ * `--bftkey`   `647eeeb80193a47a02d31939af29efa006dbe6db45c8806af764c18b262bb90b` private key or use `--pubkey` + public key.
+ * `updatepk`   Sub command updatepk represent only update validator pk, committee communication identify.
+
+**Output Log**
+```shell
+Connect url  http://localhost:8545  current number  5048960  address  0xDaa07f97034916517afFF28b672A61B0027346a2
+ Pubkey  045772b765ed192fdd53dd4a579dc53e37682bd975001071ff232f8cdad05734cbbdded8d8fb758845d315115f012e136739f6f3e1e9654eff45b36cb06ce8f9f6
+TX data nonce  9155  transfer value  0  gasLimit  2426136  gasPrice  1000000000  chainID  18928
+Please waiting   txHash  0xe157cbac55796b4a97dd28421fa1621edb562a5b95aadebe5d868879fe51e5e2
+Transaction Success  block Number 5048961  block txs 1 blockhash 0xf55332105a203d92df53fc5609e8465dbae5a0ef166e3548b1c25d5c4d6e473a
+Staked  100020000000000000000000 wei = 100020 true Locked  0  wei = 0 true Unlocked  0  wei = 0 true
 ```
 
 ### QueryReward

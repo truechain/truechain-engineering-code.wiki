@@ -57,6 +57,7 @@ $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  
 
 * 由于[impawn](#质押)需要大于2W才可以调用成功，如果质押量小于2W，可以使用[append](#追加)
 * 更新Fee可以调用[更新Fee](#更新Fee)
+* 更新验证者PK可以调用[更新PK](#更新PK)
 * 使用[查询奖励](#查询奖励)查询余额和奖励信息
 
 ### 竞选质押
@@ -206,6 +207,28 @@ Fee 6000
 TX data nonce  25  transfer value  0  gasLimit  821528  gasPrice  1000000  chainID  18928
 Please waiting   txHash  0x9ba1a83f8e4a074d311ef24993cc6a3baf82936c6b73f76b77eac95204bfd772
 Transaction Success  block Number 4503743  block txs 5 blockhash 0xc3a188dd5da8b47efd239cd0f47fb81ee576242c5c819830cb89fee397fe06fc
+```
+
+### 更新PK
+```
+$ ./impawn --keystore UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx --rpcaddr 39.100.97.xxx --rpcport 8545 --bftkey 647eeeb80193a47a02d31939af29efa006dbe6db45c8806af764c18b262bb90b  updatepk
+
+```
+
+命令解释:
+ * `--keystore`   加载私钥从UTC--2018-09-07T07-45-16.954721700Z--xxxxxxxxxx文件里面.
+ * `--rpcaddr` `--rpcport`  连接节点的ip + port,这个节点必须是一个验证者节点, 将使用本地的bft pk参与委员会竞选.
+ * `--bftkey`   `647eeeb80193a47a02d31939af29efa006dbe6db45c8806af764c18b262bb90b` 私钥或使用`--pubkey`加公钥.
+ * `updatepk`   子命令更新验证者的pk,委员会之间通信的标识.
+
+**输出日志**
+```shell
+Connect url  http://localhost:8545  current number  5048960  address  0xDaa07f97034916517afFF28b672A61B0027346a2
+ Pubkey  045772b765ed192fdd53dd4a579dc53e37682bd975001071ff232f8cdad05734cbbdded8d8fb758845d315115f012e136739f6f3e1e9654eff45b36cb06ce8f9f6
+TX data nonce  9155  transfer value  0  gasLimit  2426136  gasPrice  1000000000  chainID  18928
+Please waiting   txHash  0xe157cbac55796b4a97dd28421fa1621edb562a5b95aadebe5d868879fe51e5e2
+Transaction Success  block Number 5048961  block txs 1 blockhash 0xf55332105a203d92df53fc5609e8465dbae5a0ef166e3548b1c25d5c4d6e473a
+Staked  100020000000000000000000 wei = 100020 true Locked  0  wei = 0 true Unlocked  0  wei = 0 true
 ```
 
 ### 查询奖励
