@@ -1,4 +1,43 @@
-## Building-Truechain
+TrueChain adopts hybrid consensus, fPow + DPoS. The DPoS committee members use pbft protocol to produce fast blocks which include transactions and to confirm the previous snail blocks. The fPoW miners mine fruits (point to fast blocks) and snail blocks (include fruits) to resit the long range attack and to prevent tampering.
+
+## Reward
+The business module of TrueChain is deflation. The staking reward wil deflate 20% every year.
+From March 30th 2020, the annumal reward will be 3,000,000, 2,400,000, 1,920,000, ...
+
+## Validator
+Validators are the DPoS committee members to process transactions. The minimum amount to be validator is 20,000 TRUE.
+
+The recommended specifications for running a validator node is: 
+- 4 cores CPU
+- 16G RAM
+- 200G disk space
+- 4Mpbs bandwidth
+- public ip address  to participate the committee
+
+## Locked Time
+Assets will freeze after staking. And 25,000 fast blocks(about 15 days) need to unfreeze.
+
+## Stake Guide
+Stake/withdraw option is based a system contract, everyone can call the contract functions to do these actions. And the node provide some RPC APIs to request the stake and reward information.
+We also provide a [staking CLI](#Staking-CLI) to stake easily.
+
+### Staking Contract
+Truechain staking contract is deployed at address:
+```
+0x000000000000000000747275657374616b696E67
+```
+[Definitions of all contract functions here](https://github.com/truechain/truechain-engineering-code/wiki/Staking-Contract)
+
+### RPC and SDK
+The RPC APIs definitions are [here](https://github.com/truechain/truechain-engineering-code/wiki/RPC-API)
+
+The java sdk [trueweb3j](https://github.com/truechain/trueWeb3j) provides the [staking encode functions](https://github.com/truechain/trueWeb3j/blob/master/src/main/java/com/trueweb3j/sample/delegate/StakingFunctionEncoder.java)
+
+## Building CLI
+
+`TrueChain Staking CLI` is a tool, which can call deposit contract participate in POS. See [this](https://github.com/truechain/truechain-engineering-code/wiki/Impawn-CLI) page for more information.
+
+### Building-Truechain
 
 Follow the appropriate link below to find installation instructions for your platform.
 * [Installation Instructions for Mac OS X](https://github.com/truechain/truechain-engineering-code/wiki/Installation-Instructions-for-Mac-OS-X)
@@ -9,15 +48,6 @@ Follow the appropriate link below to find installation instructions for your pla
 * Usage instructions for Docker
   * [Docker](https://github.com/truechain/truechain-engineering-code/wiki/Running-in-Docker)
 
-## Building Impawn-CLI
-
-`TrueChain Impawn CLI` is a tool, which can call deposit contract participate in POS. See [this](https://github.com/truechain/truechain-engineering-code/wiki/Impawn-CLI) page for more information.
-
-### Validator Config
-
-* `4 CPU`
-* `RAM 16G  Storage 200G SSD`
-* `Public IP  4Mbps`
 
 ### PrePare
 **`getrue` support `rpc`**
@@ -39,7 +69,7 @@ Follow the appropriate link below to find installation instructions for your pla
 $ ./getrue --datadir data  --bftip "39.98.251.xxx" --rpc --rpcaddr "127.0.0.1"  --rpcapi "eth,etrue,net,web3,impawn"  console 
 ```
 
-## Building the source
+### Building the source
 
 Building `impawn` requires both a Go and a C compiler. Once the dependencies are installed, run
 
@@ -48,8 +78,8 @@ Building `impawn` requires both a Go and a C compiler. Once the dependencies are
     go build -o impawn  main.go query_stake.go impawn.go
 ```
 
-## Running CLI
-  The process of TrueChain Impawn-ClI is divided into three parts. First, on the premise of ensuring the balance of the account, Launch a [Impawn](#Impawn) transaction, 
+## Staking-CLI
+  The process of TrueChain Staking-ClI is divided into three parts. First, on the premise of ensuring the balance of the account, Launch a [Impawn](#Impawn) transaction, 
 only if the amount of deposit(`value`) is greater than 2W `true` can participate in the election of the committee. If you ready to withdraw from the committee's POS consensus next epoch,
 Launch a [Cancel](#cancel) transaction in the current epoch. After waiting for 15 days, we need to `actively` launch [Withdraw](#Withdraw) transaction. The extracted true will be immediately transferred to the specified account.
 
