@@ -25,7 +25,7 @@ The feeRate calculation:
 feeRate = fee / 10000
 ```
 
-After deposit, the node becomes a validator candidate. Only if the deposit balance > 50000(true),
+After deposit, the node becomes a validator candidate. Only if the deposit balance > 20000(true),
 the validator can be selected as a candidate.
 
 | parameter | type    | comment                                                      |
