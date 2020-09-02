@@ -86,7 +86,7 @@ deposit: `staked`, `locked`, `unlocked`
 People who do not want to run a validator full node can deposit their token to a certern
 validator to gain staking reward.
 
-If the holder's own deposit is less than 50000 true, delegtor can not receive any reward as the
+If the holder's own deposit is less than 20000 true, delegtor can not receive any reward as the
 validator would't be elected as a candidate.
 
 | parameter | type    | comment                                           |
