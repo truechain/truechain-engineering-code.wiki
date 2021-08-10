@@ -38,9 +38,10 @@ Then that means that the `setx` command will fail, and proceeding will truncate 
 5 C:\Users\xxx> mkdir src\github.com\truechain
 6 C:\Users\xxx> git clone https://github.com/truechain/truechain-engineering-code src\github.com\truechain\truechain-engineering-code
 7 C:\Users\xxx> cd src\github.com\truechain\truechain-engineering-code
-8 C:\Users\xxx> go get -u -v golang.org/x/net/context
+8 C:\Users\xxx> git checkout release/2.1
+9 C:\Users\xxx> go get -u -v golang.org/x/net/context
 ```
-if the step 8 ran error, can execute the next commands:
+if the step 9 ran error, can execute the next commands:
 ```
 C:\Users\xxx> mkdir -p "%GOPATH%"/src/golang.org/x/
 C:\Users\xxx> cd "%GOPATH%"/src/golang.org/x/
