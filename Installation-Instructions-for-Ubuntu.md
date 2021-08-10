@@ -21,7 +21,7 @@ sudo apt-get install -y build-essential
 Checkout the lasted release branch: 
 ```shell
 cd truechain-engineering-code
-git checkout release/2.0
+git checkout release/2.1
 ```
 
 Finally, build the `getrue` program using the following command.
